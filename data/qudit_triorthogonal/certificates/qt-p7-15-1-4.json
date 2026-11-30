@@ -1,0 +1,58 @@
+{
+ "name": "qt-p7-15-1-4",
+ "file": "data/qudit_triorthogonal/codes/qt-p7-15-1-4.txt",
+ "sha256": "40c4b3f17e41152bf821902767bedb5a0575bda7716de01860deb36558b4ef33",
+ "parameters": "[[15,1,4]]_7",
+ "p": 7,
+ "n": 15,
+ "k": 1,
+ "d": 4,
+ "rows": 5,
+ "stabilizer_rows_r": 4,
+ "rank_H": 5,
+ "rank_A": 4,
+ "rows_independent": true,
+ "coefficients_nonzero": true,
+ "lambda": 6,
+ "conditions_checked": {
+  "single": 4,
+  "pair": 20,
+  "triple": 10
+ },
+ "conditions_total": 34,
+ "violations": [],
+ "z_logicals_by_weight_method1": {
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 792
+ },
+ "z_logicals_by_weight_method2": {
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 792
+ },
+ "A_d": 792,
+ "witness": [
+  4,
+  6,
+  3,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "unit_coefficient_cost": 26,
+ "leading_coefficient_A_d_over_(p-1)^d": "11/18",
+ "certified": true,
+ "verifier": "src/qc_lab/qudit_triorthogonal.py (pure Python, integers mod p)"
+}

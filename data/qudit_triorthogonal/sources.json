@@ -1,0 +1,236 @@
+{
+ "fetched_utc": "2026-11-30T22:31:24+00:00",
+ "sources": {
+  "arXiv:2610.29457v1": {
+   "url": "https://arxiv.org/e-print/2610.29457v1",
+   "eprint_sha256": "58b2b60f8490f1d291d0bfd61f77182e2cd774fe728f37ebbb5d8a3d8cab0868",
+   "quotes": [
+    {
+     "label": "Section 2.2, code, Z-distance and Z-logicals",
+     "lines": [
+      173,
+      180
+     ],
+     "text": "We follow the conventions used by one of us earlier~\\cite{PrakashCyclic}. A matrix $H\\in\\F_p^{m\\times n}$ with independent rows, the first\nof which is the logical row $y$ and the rest of which span the stabilizer space $\\mathcal A$,\ndefines a CSS code with $X$-stabilizers $X(\\mathcal A)$ and $Z$-stabilizers\n$Z(\\mathcal H^\\perp)$, where $\\mathcal H$ is the row space. Its distance is the $Z$-distance\n$d=\\min\\{\\wt(v):v\\in\\mathcal A^\\perp\\setminus\\mathcal H^\\perp\\}$, which by\nSection~\\ref{sec:magic} is the one relevant for distillation, and which for triorthogonal codes is\nalso the distance of the code~\\cite[Lemma~6]{PrakashCyclic}. The vectors of\n$\\mathcal A^\\perp\\setminus\\mathcal H^\\perp$ are the nontrivial \\emph{$Z$-logicals}."
+    },
+    {
+     "label": "Section 2.2, Definition 1 (triorthogonal pair (H, c))",
+     "lines": [
+      182,
+      190
+     ],
+     "text": "\\begin{definition}[\\cite{PrakashCyclic}]\\label{def:tri}\nThe pair $(H,\\mathbf c)$, with logical row $y$, is \\emph{triorthogonal} if\n\\begin{enumerate}\n\\item $\\tau_{\\mathbf c}(h^\\alpha,h^\\beta,h^\\gamma)=0$ for all rows $h^\\alpha,h^\\beta,h^\\gamma$, not\nnecessarily distinct, except $h^\\alpha=h^\\beta=h^\\gamma=y$; and\n\\item $\\lambda:=\\tau_{\\mathbf c}(y,y,y)\\neq0$.\n\\end{enumerate}\nA subspace on which $\\tau_{\\mathbf c}$ vanishes identically is a \\emph{triorthogonal space}.\n\\end{definition}"
+    },
+    {
+     "label": "Section 4.1, a code is a triorthogonal space punctured at one coordinate",
+     "lines": [
+      387,
+      391
+     ],
+     "text": "A triorthogonal matrix $(H,\\mathbf c)$ with one logical row and logical\nexponent $\\lambda$ is a triorthogonal space punctured at one coordinate: appending to $H$ the\ncolumn $e_0=(1,0,\\dots,0)$ with coefficient $-\\lambda$ changes $\\tau(h^0,h^0,h^0)$ by $-\\lambda$ and no\nother value of $\\tau$, so the extended rows span a triorthogonal space, and conversely. Taking the\nlogical row as $g^0$, the restored coordinate is a point at the origin with charge $-\\lambda$."
+    },
+    {
+     "label": "Section 5.2, the open gaps for p = 3 and p = 7",
+     "lines": [
+      926,
+      931
+     ],
+     "text": "Proposition~\\ref{prop:shortest} (Section~\\ref{sec:search}). At distance four, the\nexhaustive search (Table~\\ref{tab:search}) leaves a single open length for $p=5$: no code has\nlength at most $14$, so the concatenated $[[16,1,4]]_5$ code is shortest unless a code of length\n$15$ exists. For $p=3$ and $p=7$ the gaps, between $20$ and $28$ and between $12$ and $20$, remain\nopen. Doubling gives the shortest known codes for $p=3$ at $d=3,4,5,6,8$, for $p=5$ at $d=3$ (a code equivalent to the cyclic one) and $d=5$, and\nfor $p=7$ at $d=4$; elsewhere cyclic codes or concatenations remain shorter."
+    },
+    {
+     "label": "Table 2 (tab:best), row d = 4",
+     "lines": [
+      941,
+      941
+     ],
+     "text": "$4$ & $\\mathbf{28}$ ($8+2\\times10$; $40$) & $16$ (concatenated) & $\\mathbf{20}$ ($6+2\\times7^{\\rm w}$; $28$)\\\\"
+    },
+    {
+     "label": "Table 2 (tab:best), caption",
+     "lines": [
+      948,
+      952
+     ],
+     "text": "\\caption{Shortest known length of an $[[n,1,d']]_p$ triorthogonal code with $d'\\ge d$. Bold: codes of\nthis paper, where $a+2\\times b$ is doubling a seed of length $a$ with a $P$-code of length $b$,\n${}^{\\rm w}$ marks a weighted $P$-code, and the last number is the shortest length\nin~\\cite{PrakashCyclic}; the $[[15,1,3]]_3$ code itself is from~\\cite{prakashGeneration}. $^*$: shortest possible (Proposition~\\ref{prop:shortest}). Reed--Muller (RM),\nReed--Solomon (RS), cyclic and concatenated codes are from~\\cite{CampbellAnwarBrowne,Krishna_2019,PrakashCyclic}.}"
+    },
+    {
+     "label": "Table 3 (tab:perf), rows [[28,1,4]]_3, [[40,1,4]]_3 and [[20,1,4]]_7",
+     "lines": [
+      965,
+      966
+     ],
+     "text": "$[[28,1,4]]_3$ & $7$ & $-1$ & $230$ & $14.4\\,\\epsilon^4$ & $0.212$ & $0.75$\\\\\n$[[40,1,4]]_3$~\\cite{PrakashCyclic} & $10$ & $1$ & $260$ & $16.25\\,\\epsilon^4$ & $0.223$ & $0.67$\\\\"
+    },
+    {
+     "label": "Table 3 (tab:perf), row [[20,1,4]]_7",
+     "lines": [
+      975,
+      975
+     ],
+     "text": "$[[20,1,4]]_7$ & $5$ & $-1$ & $1194$ & $0.921\\,\\epsilon^4$ & $0.376$ & $0.82$\\\\"
+    },
+    {
+     "label": "Table 3 (tab:perf), caption on A_d",
+     "lines": [
+      978,
+      981
+     ],
+     "text": "\\caption{Properties of the seeds and doubled codes. $r$ is the number of stabilizer rows of the triorthogonal matrix $H$, that is, the number of\nrows other than the logical row; $\\lambda$ is the logical exponent, modulo $p$; $A_d$ is the number of\n$Z$-logicals of minimum weight, counted as vectors; and $\\epsilon_{\\rm out}$ is the leading term of\nthe output error. Thresholds and acceptance probabilities are computed exactly from weight"
+    },
+    {
+     "label": "Section 5.2, leading-order output error",
+     "lines": [
+      990,
+      992
+     ],
+     "text": "Table~\\ref{tab:perf} lists the seeds and doubled codes with their distillation properties. To\nleading order the output error is $\\epsilon_{\\rm out}\\approx A_d\\,\\epsilon^d/(p-1)^d$, because each\nnonzero error pattern on $d$ given qudits occurs with probability $(\\epsilon/(p-1))^d$. For example,"
+    },
+    {
+     "label": "Table 5 (tab:search), rows p = 3 and p = 7",
+     "lines": [
+      1090,
+      1093
+     ],
+     "text": "$3$ & $1$ (suffices) & none for $n\\le14$; $n=15$ (unique) & none for $n\\le19$\\\\\n$5$ & $1$ (suffices) & none for $n\\le10$; $n=11$ & none for $n\\le14$\\\\\n$7$ & arbitrary & none for $n\\le6$; $n=7$ & none for $n\\le11$\\\\\n$7$ & $\\pm1$, length $=$ cost & none for $n\\le6$; $n=7$ & none for $n\\le13$\\\\"
+    },
+    {
+     "label": "Table 5 (tab:search), caption",
+     "lines": [
+      1096,
+      1099
+     ],
+     "text": "\\caption{Results of the exhaustive search. For $p=3,5$ unit coefficients suffice. In the last row\nonly unit coefficients are allowed, and length counts qudits, so that a coefficient in the class $\\pm k$\ncosts $k$ qudits (Appendix~\\ref{app:search}). For $d\\ge4$ the table lists the lengths up to which\nthe search is complete; longer lengths were not searched to completion.}"
+    },
+    {
+     "label": "Appendix B, cost of a coefficient for p = 7 (length = cost)",
+     "lines": [
+      1482,
+      1485
+     ],
+     "text": "For $p=7$, a column whose coefficient lies in the class $\\pm k$, $k\\in\\{1,2,3\\}$, can be replaced by $k$ parallel\ncopies with unit coefficients, and no fewer such columns suffice. Replacing a column by copies does not\nlower the distance, so the shortest code with unit coefficients and $d\\ge3$ has length equal to the minimum of\n$\\sum_i\\operatorname{cost}(c_i)+\\sum_l\\operatorname{cost}(w_l)$ over solutions of (a)--(g), where $\\operatorname{cost}(\\pm k)=k$."
+    },
+    {
+     "label": "Table 2 (tab:best), column heads",
+     "lines": [
+      937,
+      937
+     ],
+     "text": "$d$ & $p=3$ & $p=5$ & $p=7$\\\\"
+    },
+    {
+     "label": "Table 2 (tab:best), higher-distance rows d = 5 to 8",
+     "lines": [
+      942,
+      945
+     ],
+     "text": "$5$ & $\\mathbf{37}$ ($15+2\\times11$; $79$) & $\\mathbf{33}$ ($11+2\\times11$; $44$) & $28$ (cyclic)\\\\\n$6$ & $\\mathbf{72}$ ($28+2\\times22$; $79$) & $44$ (concatenated) & $29$ (cyclic)\\\\\n$7$ & $79$ (cyclic) & $64$ (concatenated) & $49$ (cyclic)\\\\\n$8$ & $\\mathbf{118}$ ($72+2\\times23$; $121$) & $64$ (concatenated) & $49$ (concatenated)\\\\"
+    }
+   ],
+   "member": "main.tex",
+   "member_sha256": "31cbe2d478e099cdab7f3772edc28556b430ed3e2191cfc46a46c979935e97d3"
+  },
+  "arXiv:2610.08012v1": {
+   "url": "https://arxiv.org/e-print/2610.08012v1",
+   "eprint_sha256": "d4893492bfede03e24649a0a8dc274c1c0bff8e6f7c2f6e787dcdae4b8e6b626",
+   "quotes": [
+    {
+     "label": "Table 1 (tab:records), row d = 4",
+     "lines": [
+      864,
+      864
+     ],
+     "text": "$4$ & $80$ & $64$ & $40$ (A, B) & $124$ & $16$ & $16^\\dagger$ (A) & $48$ & $36$ & $28$ (B)\\\\"
+    },
+    {
+     "label": "Table 1 (tab:records), caption",
+     "lines": [
+      871,
+      879
+     ],
+     "text": "\\caption{Shortest length $n$ of an $[[n,1,d']]_p$ code with $d'\\ge d$. ``RM'': punctured generalized\nReed--Muller codes $\\mathrm{GRM}_p(r,m)$~\\cite{CampbellAnwarBrowne,campbell2014enhanced,Saha:2025frb}\nof length $p^m-1$, with the largest admissible $r$ ($3r<m(p-1)$) for each $m$; their distances\nfollow from~\\cite{DGM1970}. ``conc.'': the shortest concatenation of\ntwo or three codes from the other two columns, using $d=d_1d_2$. ``cyclic'': the shortest length at\nwhich our search certifies a cyclic code with distance at least $d$ (construction in parentheses);\n$^\\dagger$ marks codes that are themselves concatenations of $[[4,1,2]]_5$\n(Proposition~\\ref{prop:concat}); ``--'': no code with $d'\\ge8$ is certified for $p=7$ in the search range. }\n\\label{tab:records}"
+    },
+    {
+     "label": "Section on p = 7: shortest cyclic codes",
+     "lines": [
+      846,
+      848
+     ],
+     "text": "\\paragraph{$p=7$.} The shortest cyclic codes are $[[7,1,3]]_7$ and $[[28,1,5]]_7$ (B), and\n$[[12,1,3]]_7$ and $[[29,1,6]]_7$ (A); for $3\\le d\\le6$ they are shorter than both\nReed--Muller codes and concatenations. At $d=7$, the $[[49,1,7]]_7$ code (B) has the same"
+    },
+    {
+     "label": "Table 1 (tab:records), column heads",
+     "lines": [
+      859,
+      860
+     ],
+     "text": "& \\multicolumn{3}{c|}{$p=3$} & \\multicolumn{3}{c|}{$p=5$} & \\multicolumn{3}{c}{$p=7$}\\\\\n$d$ & RM & conc. & cyclic & RM & conc. & cyclic & RM & conc. & cyclic\\\\"
+    },
+    {
+     "label": "Table 1 (tab:records), higher-distance rows d = 5 to 8",
+     "lines": [
+      865,
+      868
+     ],
+     "text": "$5$ & $80$ & $152$ & $79$ (B) & $624$ & $44$ & $48$ (A) & $342$ & $42$ & $28$ (B)\\\\\n$6$ & $242$ & $152$ & $79$ (B) & $624$ & $44$ & $64^\\dagger$ (A) & $342$ & $42$ & $29$ (A)\\\\\n$7$ & $242$ & $320$ & $79$ (B) & $624$ & $64$ & $64^\\dagger$ (A) & $2400$ & $49$ & $49$ (B)\\\\\n$8$ & $242$ & $320$ & $121$ (A) & $624$ & $64$ & $64^\\dagger$ (A) & $2400$ & $49$ & --\\\\"
+    }
+   ],
+   "member": "cyclic_triorthogonal_draft.tex",
+   "member_sha256": "b73a4ee0e3a46e77e1b506a91e6f81ab98a057a4d691a19ae1b5c9afeed71bd9"
+  },
+  "arXiv:2403.06228v3": {
+   "url": "https://arxiv.org/e-print/2403.06228v3",
+   "eprint_sha256": "6c7b43a6e69bf8a531283077e6c41c38ceac986f45e513fa83d4af0ff73f773e",
+   "quotes": []
+  },
+  "zenodo:10.5281/zenodo.24684549": {
+   "api": "https://zenodo.org/api/records/24684549",
+   "file_url": "https://zenodo.org/api/records/24684549/files/q12_codes_v4.zip/content",
+   "version": "4.0",
+   "publication_date": "2026-11-30",
+   "title": "Short qudit triorthogonal codes (v4): distance-4 codes for p = 5, 7, 11, 13, 17, 19, 23, [[10,1,4]]_p for p >= 11, and search logs for the p = 5 length bound",
+   "creators": [
+    "Fugsukjit, Vichien"
+   ],
+   "license": "cc-by-4.0",
+   "zip_sha256": "52095c9a92d6e4010aafbb9b7c5dbeae03ac4449c5bb1c1f1b74a5e6e0fb0835",
+   "readme_sha256": "2e660de0a81b0e8b1249680dd9b405991837472213d0c0aaf7197f44d49b3ed8",
+   "code_16_1_4_p7_sha256": "5226411face9dcad2102735a9ea71630040397f35d9f58e81605d750bfb9d789",
+   "quotes": [
+    {
+     "label": "README table row for p = 7",
+     "lines": [
+      105,
+      105
+     ],
+     "text": "| 7 | [[16,1,4]]_7 | 4 | 8 | 2 | 1158 | 0.8935 | shorter than the [[20,1,4]]_7 code of arXiv:2610.29457 (that paper's p = 7, d = 4 code) |"
+    },
+    {
+     "label": "README review status (substring)",
+     "lines": [
+      3,
+      6
+     ],
+     "text": "No human expert has reviewed this work.",
+     "substring_of_lines": true
+    }
+   ]
+  },
+  "github:spdei/qudit-triorthogonal-codes-from-doubling": {
+   "url": "https://github.com/spdei/qudit-triorthogonal-codes-from-doubling.git",
+   "commit": "5ace361154161d3e3e3c8fea2f2c69628ec8cb8d",
+   "commit_date": "2026-10-22T11:01:32+05:30",
+   "files_sha256": {
+    "exhaustive/triorth.c": "78ae79405b72e1b19219a9c214fdf32fdf8101e3bb1b0baa2b7e33acb891972a",
+    "codes/codes.json": "7827701ada642d6c9d0164177808904e562f077c31eeefa0ecba94eb19f8d0e4",
+    "exhaustive/runs/d4_p3_n18.txt": "246dea3ef2248e3443f60c652c6e718600c1d68bbba2ff9040b5eee1d36a48e3",
+    "exhaustive/runs/d4_p3_n19.txt": "ecddcca09256c7ea567770713bd6d4119e015dda5537692ed78d2bdd802cef9f",
+    "exhaustive/runs/d4_p7_weighted_n11.txt": "fe47cef700088a7bdef44dc374cf57f04879ba9b4433462e01355b5b685ddafb",
+    "exhaustive/runs/d4_p7_unit_n07-13.txt": "c887abc0adccd7ce80d22e8e2087dbfdc295610129f037ec1b05026552ca2956"
+   },
+   "quoted_files": {
+    "exhaustive/runs/d4_p3_n18.txt": "p=3 n=18 mode=unit d>=4\nTOTAL p=3 n=18 codes=0 time=0.0s\np=3 n=18 mode=unit d>=4\n  r=4 m=14: nodes=220700989 codes=0 time=2641.1s\nTOTAL p=3 n=18 codes=0 time=2641.1s\np=3 n=18 mode=unit d>=4\n  r=5 m=13: nodes=151899974 codes=0 time=1472.6s\nTOTAL p=3 n=18 codes=0 time=1472.6s\np=3 n=18 mode=unit d>=4\n  r=6 m=12: nodes=24637700 codes=0 time=292.6s\nTOTAL p=3 n=18 codes=0 time=292.6s\np=3 n=18 mode=unit d>=4\n  r=7 m=11: nodes=2320792 codes=0 time=26.3s\nTOTAL p=3 n=18 codes=0 time=26.3s\np=3 n=18 mode=unit d>=4\n  r=8 m=10: nodes=228023 codes=0 time=2.1s\nTOTAL p=3 n=18 codes=0 time=2.1s\n",
+    "exhaustive/runs/d4_p3_n19.txt": "p=3 n=19 mode=unit d>=4\nTOTAL p=3 n=19 codes=0 time=0.0s\np=3 n=19 mode=unit d>=4\n  r=4 m=15: nodes=1354360512 codes=0 time=20681.3s\nTOTAL p=3 n=19 codes=0 time=20681.3s\np=3 n=19 mode=unit d>=4\n  r=5 m=14: nodes=1614520827 codes=0 time=16096.6s\nTOTAL p=3 n=19 codes=0 time=16096.6s\np=3 n=19 mode=unit d>=4\n  r=6 m=13: nodes=409485538 codes=0 time=4050.0s\nTOTAL p=3 n=19 codes=0 time=4050.0s\np=3 n=19 mode=unit d>=4\n  r=7 m=12: nodes=30199404 codes=0 time=382.7s\nTOTAL p=3 n=19 codes=0 time=382.7s\np=3 n=19 mode=unit d>=4\n  r=8 m=11: nodes=2330679 codes=0 time=26.6s\nTOTAL p=3 n=19 codes=0 time=26.6s\np=3 n=19 mode=unit d>=4\n  r=9 m=10: nodes=228024 codes=0 time=2.1s\nTOTAL p=3 n=19 codes=0 time=2.1s\n"
+   }
+  }
+ }
+}
