@@ -4,17 +4,17 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
 
-echo "[1/4] Checking SHA-256 CHECKSUMS.sha256..."
+echo "[1/6] Checking SHA-256 CHECKSUMS.sha256..."
 sha256sum -c --strict CHECKSUMS.sha256 >/dev/null
 echo "[OK] CHECKSUMS.sha256 verified ($(wc -l < CHECKSUMS.sha256) files)."
 
-echo "[2/4] Verifying all exact rational LDL^T certificates & degree-1 swap SOS (python3 -I -B -O)..."
+echo "[2/6] Verifying Phase 1 exact rational LDL^T certificates & degree-1 swap SOS (python3 -I -B -O)..."
 python3 -I -B -O scripts/generate_qmaxcut_swap_l2_certs.py --check
 
-echo "[3/4] Verifying deterministic note render & strict LF/JSON checks (python3 -I -B -O)..."
+echo "[3/6] Verifying Phase 1 deterministic note render & strict LF/JSON checks (python3 -I -B -O)..."
 python3 -I -B -O scripts/render_qmaxcut_swap_l2_note.py --check
 
-echo "[4/4] Verifying 13-graph monotone family inclusions & 8 boundary/29-edge spectral bounds over Q..."
+echo "[4/6] Verifying Phase 1 13-graph monotone family inclusions & 8 boundary/29-edge spectral bounds over Q..."
 python3 -I -B -O - <<'PY'
 import sys
 from fractions import Fraction
@@ -64,4 +64,10 @@ for row in fam["subgraphs_29_edge_of_k9_minus_2k3"]:
 print("[OK] Verified all 13 monotone family inclusions and all 8 exact boundary/29-edge spectral bounds over Q.")
 PY
 
-echo "[ALL PASS] Complete zero-float standalone verification passed."
+echo "[5/6] Verifying Phase 2 complete exact n=9 classification, 4 exact rational degree-2 swap-SOS proofs & 10 deletion classes (python3 -I -B -O)..."
+python3 -I -B -O scripts/generate_qmaxcut_swap_l2_phase2.py --replay
+
+echo "[6/6] Verifying Phase 2 deterministic note render (python3 -I -B -O)..."
+python3 -I -B -O scripts/render_qmaxcut_swap_l2_phase2_note.py --check
+
+echo "[ALL PASS] Complete Phase 1 & Phase 2 zero-float standalone verification passed."

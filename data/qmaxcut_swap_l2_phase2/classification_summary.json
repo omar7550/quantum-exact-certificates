@@ -1,0 +1,739 @@
+{
+  "schema": "qmaxcut_swap_l2_phase2_classification_summary_v1",
+  "convention": "H_G = sum_{(i,j) in E(G)} (I - X_i X_j - Y_i Y_j - Z_i Z_j) = sum_{(i,j) in E(G)} 2 * (I - SWAP_{ij})",
+  "theorem_1_statement": "A 9-vertex simple graph G with lambda_max(H_G) = 48 fails Level-2 of the swap-operator ncSoS hierarchy (L_2^{swap}(G) > 48) if and only if its complement G_bar is isomorphic to a subgraph of {2K_3, K_3 + 2K_2, 4K_2} -- namely, exactly the 14 graphs consisting of K_9 (Z. He 2026) and the 13 non-complete graphs certified in Q21. Every other 9-vertex graph G with lambda_max(H_G) = 48 is Level-2 exact (L_2^{swap}(G) = 48), proved unconditionally over Q by exact rational degree-2 swap-SOS certificates on the four maximal boundary graphs K_9 - F (F in F_min = {K_{1,3}, P_4, 3K_2 + P_3, 2P_3 + K_2}) together with exact degree-1 edge-deletion anti-monotonicity (I - s_e)^2 = 2(I - s_e) in Z[S_9].",
+  "corollary_1_statement": "e_min(9; lambda_max = 48) = 30 unconditionally (improving Q21's upper bound <= 30 to sharp equality), and {K_9 - 2K_3 (30 edges), K_9 - (K_3 + 2K_2) (31 edges), K_9 - 4K_2 (32 edges)} are the unique inclusion-minimal non-exact witnesses among all 9-vertex graphs with lambda_max(H_G) = 48.",
+  "combinatorial_refinement_note": "Q21 conjectured five minimal forbidden complements {K_{1,3}, P_4, 3K_2 + P_3, 2P_3 + K_2, 3P_3}. Exact combinatorial analysis proves that 3P_3 is strictly redundant because deleting one edge from a P_3 component yields 2P_3 + K_2 subsetneq 3P_3 (explicit embedding [0, 1, 2, 3, 4, 5, 6, 7]). Thus the exact minimal forbidden complement antichain has cardinality 4: F_min = {K_{1,3}, P_4, 3K_2 + P_3, 2P_3 + K_2}.",
+  "three_p3_redundancy_embedding": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "minimal_forbidden_complements_4": [
+    {
+      "sos_certificate_id": "k9_minus_k13_sos",
+      "complement_name": "K_{1,3}",
+      "graph_name": "K_9 - K_{1,3}",
+      "num_edges": 33,
+      "exact_lambda_max": "48",
+      "l2_status": "certified_exact_48_over_Q"
+    },
+    {
+      "sos_certificate_id": "k9_minus_p4_sos",
+      "complement_name": "P_4",
+      "graph_name": "K_9 - P_4",
+      "num_edges": 33,
+      "exact_lambda_max": "48",
+      "l2_status": "certified_exact_48_over_Q"
+    },
+    {
+      "sos_certificate_id": "k9_minus_3k2_p3_sos",
+      "complement_name": "3K_2 + P_3",
+      "graph_name": "K_9 - (3K_2 + P_3)",
+      "num_edges": 31,
+      "exact_lambda_max": "48",
+      "l2_status": "certified_exact_48_over_Q"
+    },
+    {
+      "sos_certificate_id": "k9_minus_2p3_k2_sos",
+      "complement_name": "2P_3 + K_2",
+      "graph_name": "K_9 - (2P_3 + K_2)",
+      "num_edges": 31,
+      "exact_lambda_max": "48",
+      "l2_status": "certified_exact_48_over_Q"
+    }
+  ],
+  "generator_one_edge_deletions_10": [
+    {
+      "id": "del_2k3_bridge",
+      "generator": "K_9 - 2K_3",
+      "complement_label": "K_3\\text{-bridge-}K_3",
+      "complement_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "num_edges": 29,
+      "lambda_max_upper_bound": "236/5",
+      "lambda_max_is_exact_48": false,
+      "covered_by_fmin": "K_{1,3}"
+    },
+    {
+      "id": "del_2k3_paw",
+      "generator": "K_9 - 2K_3",
+      "complement_label": "\\mathrm{paw} + K_3",
+      "complement_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "num_edges": 29,
+      "lambda_max_upper_bound": "48",
+      "lambda_max_is_exact_48": true,
+      "covered_by_fmin": "K_{1,3}"
+    },
+    {
+      "id": "del_2k3_k2",
+      "generator": "K_9 - 2K_3",
+      "complement_label": "2K_3 + K_2",
+      "complement_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "num_edges": 29,
+      "lambda_max_upper_bound": "48",
+      "lambda_max_is_exact_48": true,
+      "covered_by_fmin": "2P_3 + K_2"
+    },
+    {
+      "id": "del_k3_2k2_k3_to_k2",
+      "generator": "K_9 - (K_3 + 2K_2)",
+      "complement_label": "(K_3\\text{-edge-}K_2) + K_2",
+      "complement_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "num_edges": 30,
+      "lambda_max_upper_bound": "48",
+      "lambda_max_is_exact_48": true,
+      "covered_by_fmin": "K_{1,3}"
+    },
+    {
+      "id": "del_k3_2k2_paw",
+      "generator": "K_9 - (K_3 + 2K_2)",
+      "complement_label": "\\mathrm{paw} + 2K_2",
+      "complement_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "num_edges": 30,
+      "lambda_max_upper_bound": "48",
+      "lambda_max_is_exact_48": true,
+      "covered_by_fmin": "K_{1,3}"
+    },
+    {
+      "id": "del_k3_2k2_p4",
+      "generator": "K_9 - (K_3 + 2K_2)",
+      "complement_label": "K_3 + P_4",
+      "complement_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "num_edges": 30,
+      "lambda_max_upper_bound": "48",
+      "lambda_max_is_exact_48": true,
+      "covered_by_fmin": "P_4"
+    },
+    {
+      "id": "del_k3_2k2_p3",
+      "generator": "K_9 - (K_3 + 2K_2)",
+      "complement_label": "K_3 + P_3 + K_2",
+      "complement_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "num_edges": 30,
+      "lambda_max_upper_bound": "48",
+      "lambda_max_is_exact_48": true,
+      "covered_by_fmin": "2P_3 + K_2"
+    },
+    {
+      "id": "del_k3_2k2_3k2",
+      "generator": "K_9 - (K_3 + 2K_2)",
+      "complement_label": "K_3 + 3K_2",
+      "complement_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "num_edges": 30,
+      "lambda_max_upper_bound": "48",
+      "lambda_max_is_exact_48": true,
+      "covered_by_fmin": "3K_2 + P_3"
+    },
+    {
+      "id": "del_4k2_p4",
+      "generator": "K_9 - 4K_2",
+      "complement_label": "P_4 + 2K_2",
+      "complement_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "num_edges": 31,
+      "lambda_max_upper_bound": "48",
+      "lambda_max_is_exact_48": true,
+      "covered_by_fmin": "P_4"
+    },
+    {
+      "id": "del_4k2_p3",
+      "generator": "K_9 - 4K_2",
+      "complement_label": "3K_2 + P_3",
+      "complement_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          0,
+          8
+        ]
+      ],
+      "num_edges": 31,
+      "lambda_max_upper_bound": "48",
+      "lambda_max_is_exact_48": true,
+      "covered_by_fmin": "3K_2 + P_3"
+    }
+  ],
+  "frontier_summary_statement": "As an exploratory numerical extension beyond Q21's 9-vertex classification questions, we ran Full-Aut(G) Wedderburn-reduced Clarabel Level-2 swap SDP screening across the 36 recorded graphs below spanning n = 8 (7 graphs), sparse/regular/near-complete n = 9 outside the 14-graph family (12 graphs, including all four 6-regular graphs on 9 vertices, Paley-9, 4-regular circulants, C_9, W_9, bowtie K_5 vee_1 K_5, K_9 - (K_3-bridge-K_3), and K_8 + 1e), and connected sparse/regular/near-complete n = 10 graphs (17 graphs, including Petersen, K_10 - Petersen, K_{5,5}, K_5 x K_2, K_{4,6}, K_{3,7}, K_{3,3,4}, K_10 - 5K_2, K_10 - 2C_5, K_10 - 3K_3, K_10 - e, 2K_5 + bridge, and the bridge family K_9 + k edges for k = 1..5). Theoretically L_2^{swap}(G) >= lambda_max(H_G) always holds; across all 36 recorded Clarabel numerical screens the signed solver residual L_2^{num} - lambda_max lies in [-8.09e-06, +3.72e-09] (|L_2^{num} - lambda_max| < 10^{-5}). Only the two n = 9, lambda_max = 48 rows (K_{3,3,3} and K_9 - (C_4 + C_5)) are proved exact over Q by Theorem 1; all remaining 34 rows are numerical screening evidence only (no exact degree-2 swap-SOS certificate at n = 8 or n = 10).",
+  "frontier_structural_findings": [
+    "Exploratory n = 8 numerical screen (7 recorded graphs): Cube Q_3, Wagner M_8, Circ(8,[1,2]), K_{4,4}, K_8 - C_8, K_8 - 4K_2, and Wheel W_8 all exhibit numerical residuals in [-7.02e-07, +3.72e-09], consistent with Bene Watts et al. (2024) Proposition 4.14 (numerical screening only).",
+    "Exploratory n = 9 screen outside the 14-graph family (12 recorded graphs): Two rows with lambda_max = 48 (K_{3,3,3} and K_9 - (C_4 + C_5)) are proved exact over Q by Theorem 1; the remaining 10 recorded sparse/regular/lambda_max < 48 graphs -- including K_9 - C_9, K_9 - (C_3 + C_6), Paley-9 = K_3 x K_3, Circ(9,[1,2]), Circ(9,[1,3]), C_9, Wheel W_9, bowtie K_5 vee_1 K_5, K_8 + 1e, and K_9 - (K_3-bridge-K_3) (lambda_max = 43 + sqrt(17) < 48) -- all show numerical residuals in [-6.22e-06, -8.60e-08] (numerical screening only).",
+    "Exploratory n = 10 connected screen (17 recorded graphs): While disconnected K_9 + K_1 inherits K_9's +3/2 Level-2 gap (L_2 = 99/2 > 48), attaching a single pendant edge (K_9 + 1e, 37 edges) allows a singlet on the pendant edge tensored with an S = 0 state on the remaining 8 vertices to attain the physical upper bound lambda_max = 52; Clarabel screening across all 17 recorded connected n = 10 graphs (including Petersen, K_10 - Petersen, K_10 - 2C_5, K_10 - 5K_2, K_5 x K_2, K_{5,5}, K_{4,6}, K_{3,7}, K_{3,3,4}, K_9 + 1..5 edges, K_10 - e, and 2K_5 + bridge) yields numerical residuals in [-8.09e-06, +3.43e-09] (numerical screening only; no exact degree-2 SOS proof at n = 10)."
+  ],
+  "frontier_screen_results": [
+    {
+      "regime": "n=8",
+      "graph": "Cube $Q_3$ (3-reg)",
+      "num_edges": 12,
+      "lambda_max_dec": "31.280357",
+      "l2_clarabel_dec": "31.280357",
+      "gap_dec": "-6.45e-07",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=8",
+      "graph": "Wagner $M_8$ (3-reg)",
+      "num_edges": 12,
+      "lambda_max_dec": "29.553959",
+      "l2_clarabel_dec": "29.553959",
+      "gap_dec": "-4.82e-07",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=8",
+      "graph": "$\\mathrm{Circ}(8,[1,2])$ (4-reg)",
+      "num_edges": 16,
+      "lambda_max_dec": "32.513676",
+      "l2_clarabel_dec": "32.513676",
+      "gap_dec": "-3.38e-07",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=8",
+      "graph": "$K_{4,4}$ (4-reg)",
+      "num_edges": 16,
+      "lambda_max_dec": "40.000000",
+      "l2_clarabel_dec": "40.000000",
+      "gap_dec": "+3.72e-09",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=8",
+      "graph": "$K_8 - C_8$ (5-reg)",
+      "num_edges": 20,
+      "lambda_max_dec": "37.842019",
+      "l2_clarabel_dec": "37.842019",
+      "gap_dec": "-7.02e-07",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=8",
+      "graph": "$K_8 - 4K_2$ (6-reg)",
+      "num_edges": 24,
+      "lambda_max_dec": "40.000000",
+      "l2_clarabel_dec": "40.000000",
+      "gap_dec": "-4.74e-09",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=8",
+      "graph": "Wheel $W_8$",
+      "num_edges": 14,
+      "lambda_max_dec": "28.420717",
+      "l2_clarabel_dec": "28.420717",
+      "gap_dec": "-3.76e-07",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=9 (sparse/reg)",
+      "graph": "$C_9$ (2-reg)",
+      "num_edges": 9,
+      "lambda_max_dec": "24.189199",
+      "l2_clarabel_dec": "24.189198",
+      "gap_dec": "-1.33e-06",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=9 (sparse/reg)",
+      "graph": "Wheel $W_9$",
+      "num_edges": 16,
+      "lambda_max_dec": "32.513676",
+      "l2_clarabel_dec": "32.513675",
+      "gap_dec": "-9.97e-07",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=9 (sparse/reg)",
+      "graph": "Paley-9 $= K_3 \\square K_3$ (4-reg)",
+      "num_edges": 18,
+      "lambda_max_dec": "33.876007",
+      "l2_clarabel_dec": "33.876007",
+      "gap_dec": "-4.88e-07",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=9 (sparse/reg)",
+      "graph": "$\\mathrm{Circ}(9,[1,2])$ (4-reg)",
+      "num_edges": 18,
+      "lambda_max_dec": "33.835763",
+      "l2_clarabel_dec": "33.835762",
+      "gap_dec": "-8.33e-07",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=9 (sparse/reg)",
+      "graph": "$\\mathrm{Circ}(9,[1,3])$ (4-reg)",
+      "num_edges": 18,
+      "lambda_max_dec": "38.443082",
+      "l2_clarabel_dec": "38.443080",
+      "gap_dec": "-2.25e-06",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=9 (sparse/reg)",
+      "graph": "$K_5 \\vee_1 K_5$ (bowtie)",
+      "num_edges": 20,
+      "lambda_max_dec": "32.000000",
+      "l2_clarabel_dec": "32.000000",
+      "gap_dec": "-8.60e-08",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=9 (sparse/reg)",
+      "graph": "$K_{3,3,3} = K_9 - 3K_3$ (6-reg)",
+      "num_edges": 27,
+      "lambda_max_dec": "48.000000",
+      "l2_clarabel_dec": "47.999993",
+      "gap_dec": "-7.42e-06",
+      "outcome": "Exact (proved by Thm. 1 + screen)"
+    },
+    {
+      "regime": "n=9 (sparse/reg)",
+      "graph": "$K_9 - C_9$ (6-reg)",
+      "num_edges": 27,
+      "lambda_max_dec": "46.003313",
+      "l2_clarabel_dec": "46.003313",
+      "gap_dec": "-2.04e-07",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=9 (sparse/reg)",
+      "graph": "$K_9 - (C_3 + C_6)$ (6-reg)",
+      "num_edges": 27,
+      "lambda_max_dec": "46.000000",
+      "l2_clarabel_dec": "46.000000",
+      "gap_dec": "-3.69e-07",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=9 (sparse/reg)",
+      "graph": "$K_9 - (C_4 + C_5)$ (6-reg)",
+      "num_edges": 27,
+      "lambda_max_dec": "48.000000",
+      "l2_clarabel_dec": "47.999999",
+      "gap_dec": "-5.99e-07",
+      "outcome": "Exact (proved by Thm. 1 + screen)"
+    },
+    {
+      "regime": "n=9 (sparse/reg)",
+      "graph": "$K_9 - (K_3\\text{-bridge-}K_3)$ (29e)",
+      "num_edges": 29,
+      "lambda_max_dec": "47.123106",
+      "l2_clarabel_dec": "47.123099",
+      "gap_dec": "-6.22e-06",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=9 (sparse/reg)",
+      "graph": "$K_8 + 1$ edge (29e)",
+      "num_edges": 29,
+      "lambda_max_dec": "42.000000",
+      "l2_clarabel_dec": "41.999998",
+      "gap_dec": "-1.69e-06",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=10 (connected)",
+      "graph": "Petersen (3-reg)",
+      "num_edges": 15,
+      "lambda_max_dec": "32.357817",
+      "l2_clarabel_dec": "32.357817",
+      "gap_dec": "-6.83e-09",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=10 (connected)",
+      "graph": "$2K_5 + \\text{bridge}$",
+      "num_edges": 21,
+      "lambda_max_dec": "36.000000",
+      "l2_clarabel_dec": "36.000000",
+      "gap_dec": "-3.59e-08",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=10 (connected)",
+      "graph": "$K_{3,7}$ ($S = 2$)",
+      "num_edges": 21,
+      "lambda_max_dec": "48.000000",
+      "l2_clarabel_dec": "47.999992",
+      "gap_dec": "-8.09e-06",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=10 (connected)",
+      "graph": "$K_{4,6}$ ($S = 1$)",
+      "num_edges": 24,
+      "lambda_max_dec": "56.000000",
+      "l2_clarabel_dec": "55.999996",
+      "gap_dec": "-4.47e-06",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=10 (connected)",
+      "graph": "$K_{5,5}$ (5-reg)",
+      "num_edges": 25,
+      "lambda_max_dec": "60.000000",
+      "l2_clarabel_dec": "60.000000",
+      "gap_dec": "-3.70e-08",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=10 (connected)",
+      "graph": "$K_5 \\square K_2$ (5-reg)",
+      "num_edges": 25,
+      "lambda_max_dec": "46.828892",
+      "l2_clarabel_dec": "46.828892",
+      "gap_dec": "-2.45e-07",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=10 (connected)",
+      "graph": "$K_{10} - \\mathrm{Petersen}$ (6-reg)",
+      "num_edges": 30,
+      "lambda_max_dec": "50.357817",
+      "l2_clarabel_dec": "50.357817",
+      "gap_dec": "-6.31e-08",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=10 (connected)",
+      "graph": "$K_{3,3,4}$",
+      "num_edges": 33,
+      "lambda_max_dec": "60.000000",
+      "l2_clarabel_dec": "60.000000",
+      "gap_dec": "-3.36e-07",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=10 (connected)",
+      "graph": "$K_{10} - 2C_5$ (7-reg)",
+      "num_edges": 35,
+      "lambda_max_dec": "60.000000",
+      "l2_clarabel_dec": "60.000000",
+      "gap_dec": "-4.92e-07",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=10 (connected)",
+      "graph": "$K_{10} - 3K_3$",
+      "num_edges": 36,
+      "lambda_max_dec": "60.000000",
+      "l2_clarabel_dec": "60.000000",
+      "gap_dec": "-1.78e-08",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=10 (connected)",
+      "graph": "$K_9 + 1$ edge (pendant)",
+      "num_edges": 37,
+      "lambda_max_dec": "52.000000",
+      "l2_clarabel_dec": "52.000000",
+      "gap_dec": "+3.43e-09",
+      "outcome": "Exact (numerical screen; physical singlet pairing attains $\\lambda_{\\max}=52$)"
+    },
+    {
+      "regime": "n=10 (connected)",
+      "graph": "$K_9 + 2$ edges",
+      "num_edges": 38,
+      "lambda_max_dec": "54.000000",
+      "l2_clarabel_dec": "54.000000",
+      "gap_dec": "-6.58e-08",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=10 (connected)",
+      "graph": "$K_9 + 3$ edges",
+      "num_edges": 39,
+      "lambda_max_dec": "56.000000",
+      "l2_clarabel_dec": "56.000000",
+      "gap_dec": "-1.14e-07",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=10 (connected)",
+      "graph": "$K_9 + 4$ edges",
+      "num_edges": 40,
+      "lambda_max_dec": "58.000000",
+      "l2_clarabel_dec": "58.000000",
+      "gap_dec": "-7.67e-08",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=10 (connected)",
+      "graph": "$K_{10} - 5K_2$ (8-reg)",
+      "num_edges": 40,
+      "lambda_max_dec": "60.000000",
+      "l2_clarabel_dec": "60.000000",
+      "gap_dec": "-2.18e-08",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=10 (connected)",
+      "graph": "$K_9 + 5$ edges",
+      "num_edges": 41,
+      "lambda_max_dec": "60.000000",
+      "l2_clarabel_dec": "60.000000",
+      "gap_dec": "-4.68e-07",
+      "outcome": "Exact (numerical screen)"
+    },
+    {
+      "regime": "n=10 (connected)",
+      "graph": "$K_{10} - e$",
+      "num_edges": 44,
+      "lambda_max_dec": "60.000000",
+      "l2_clarabel_dec": "60.000000",
+      "gap_dec": "-8.44e-08",
+      "outcome": "Exact (numerical screen)"
+    }
+  ]
+}
