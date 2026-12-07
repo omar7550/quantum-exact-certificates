@@ -1,0 +1,12 @@
+# qt-p7-15-1-4: triorthogonal [[15,1,4]]_7 code (Definition 1 of arXiv:2610.29457v1)
+# row 0 = logical row y, rows 1-4 = stabilizer rows; c = coefficient vector (one entry per column)
+# construction: puncture of the 16-point complete intersection of four quadrics in PG(4,7)
+# found by scripts/qudit_triorth_eigen_search.py 600 31 (trial 532, puncture index 15)
+p 7
+c 5 2 5 2 1 3 5 2 6 5 4 1 2 1 4
+H
+0 2 4 2 1 0 4 3 5 5 3 5 6 1 5
+1 5 1 4 4 2 3 5 4 5 4 2 3 3 2
+0 5 3 5 0 1 4 5 3 3 5 3 2 0 3
+0 5 2 5 2 2 3 1 5 6 3 0 2 0 1
+0 2 1 0 4 0 4 5 0 6 4 2 4 1 0
