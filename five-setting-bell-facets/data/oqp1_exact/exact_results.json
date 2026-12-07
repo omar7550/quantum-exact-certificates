@@ -1,0 +1,156 @@
+{
+ "p1_p2": [
+  {
+   "class": 2,
+   "field": "Q(sqrt 2)",
+   "strategy_dims": [
+    2,
+    2
+   ],
+   "strategy_projective_and_complete": true,
+   "strategy_value": [
+    "1/2",
+    "-1/2"
+   ],
+   "strategy_value_equals_target": true,
+   "certificate_level": "1+A+B",
+   "certificate_gram_size": 7,
+   "certificate_lam": [
+    "1/2",
+    "-1/2"
+   ],
+   "certificate_verified": true,
+   "certificate_message": "identity exact over Q(sqrt 2) and Gram matrix PSD (PSD verified exactly over Q(sqrt 2) (rank 2 of 7))",
+   "target": [
+    "1/2",
+    "-1/2"
+   ],
+   "lam_equals_target": true,
+   "proved_min_equals_target": true
+  },
+  {
+   "class": 4,
+   "field": "Q(sqrt 2)",
+   "strategy_dims": [
+    2,
+    2
+   ],
+   "strategy_projective_and_complete": true,
+   "strategy_value": [
+    "1/1",
+    "-1/1"
+   ],
+   "strategy_value_equals_target": true,
+   "certificate_level": "1+A+B+AB",
+   "certificate_gram_size": 20,
+   "certificate_lam": [
+    "1/1",
+    "-1/1"
+   ],
+   "certificate_verified": true,
+   "certificate_message": "identity exact over Q(sqrt 2) and Gram matrix PSD (PSD verified exactly over Q(sqrt 2) (rank 16 of 20))",
+   "target": [
+    "1/1",
+    "-1/1"
+   ],
+   "lam_equals_target": true,
+   "proved_min_equals_target": true
+  },
+  {
+   "class": 6,
+   "field": "Q(sqrt 2)",
+   "strategy_dims": [
+    2,
+    2
+   ],
+   "strategy_projective_and_complete": true,
+   "strategy_value": [
+    "1/1",
+    "-1/1"
+   ],
+   "strategy_value_equals_target": true,
+   "certificate_level": "1+A+B+AB",
+   "certificate_gram_size": 25,
+   "certificate_lam": [
+    "1/1",
+    "-1/1"
+   ],
+   "certificate_verified": true,
+   "certificate_message": "identity exact over Q(sqrt 2) and Gram matrix PSD (PSD verified exactly over Q(sqrt 2) (rank 21 of 25))",
+   "target": [
+    "1/1",
+    "-1/1"
+   ],
+   "lam_equals_target": true,
+   "proved_min_equals_target": true
+  },
+  {
+   "class": 8,
+   "field": "Q(sqrt 2)",
+   "strategy_dims": [
+    2,
+    2
+   ],
+   "strategy_projective_and_complete": true,
+   "strategy_value": [
+    "1/1",
+    "-1/1"
+   ],
+   "strategy_value_equals_target": true,
+   "certificate_level": "1+A+B+AB",
+   "certificate_gram_size": 25,
+   "certificate_lam": [
+    "1/1",
+    "-1/1"
+   ],
+   "certificate_verified": true,
+   "certificate_message": "identity exact over Q(sqrt 2) and Gram matrix PSD (PSD verified exactly over Q(sqrt 2) (rank 21 of 25))",
+   "target": [
+    "1/1",
+    "-1/1"
+   ],
+   "lam_equals_target": true,
+   "proved_min_equals_target": true
+  },
+  {
+   "class": 10,
+   "field": "Q(sqrt 2)",
+   "strategy_dims": [
+    2,
+    2
+   ],
+   "strategy_projective_and_complete": true,
+   "strategy_value": [
+    "1/1",
+    "-1/1"
+   ],
+   "strategy_value_equals_target": true,
+   "certificate_level": "1+A+B+AB",
+   "certificate_gram_size": 30,
+   "certificate_lam": [
+    "1/1",
+    "-1/1"
+   ],
+   "certificate_verified": true,
+   "certificate_message": "identity exact over Q(sqrt 2) and Gram matrix PSD (PSD verified exactly over Q(sqrt 2) (rank 26 of 30))",
+   "target": [
+    "1/1",
+    "-1/1"
+   ],
+   "lam_equals_target": true,
+   "proved_min_equals_target": true
+  }
+ ],
+ "p3_equality": {
+  "T": {
+   "identity_on_all_deterministic_strategies": true,
+   "n_checked": 288
+  },
+  "T_prime": {
+   "identity_on_all_deterministic_strategies": true,
+   "n_checked": 288
+  },
+  "equal_quantum_minima_classes_3_5": true
+ },
+ "rational_certificates": []
+}

@@ -1,0 +1,21 @@
+{
+ "class": 7,
+ "dims": [
+  5,
+  5
+ ],
+ "dps": 110,
+ "iterations": 151,
+ "value": "-0.306279983160530009612627390639193408807952787157859333947030273807310409652701786668232216100911861658367",
+ "digits_stable_last_step": 102,
+ "findpoly_first_hit": {},
+ "max_degree": 16,
+ "max_coeff": 10000,
+ "evidence_class": "numerical evidence only",
+ "additional_search": {
+  "max_degree": 12,
+  "max_coeff": 10000000,
+  "dps": 105,
+  "findpoly_first_hit": {}
+ }
+}

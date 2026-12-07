@@ -1,0 +1,200 @@
+{
+ "description": "Representative matrices of the three (2,3,3,2) classes of Cope and Colbeck other than positivity and CHSH; inequality tr(I^T Pi) >= 1, rows (x,a) with x in {1,2}, a in three outcomes; columns (y,b) with y in {1,2,3}, b in two outcomes.",
+ "source": {
+  "arxiv_id": "1812.10017",
+  "version": "v3",
+  "reference": "T. Cope and R. Colbeck, Bell inequalities from no-signaling distributions, Phys. Rev. A 100, 022114 (2019)",
+  "location": "Section IV.C '(2,3,3,2) scenario' (matrices I^1_2332, I^2_2332, I^3_2332) and Table III (facet counts per class)",
+  "eprint_url": "https://arxiv.org/e-print/1812.10017v3",
+  "retrieved": "2026-11-30",
+  "eprint_sha256": "f0f66add8b33eb55b551eaade227279658a52a7f17fd1fce9949715f0e7c3f8f",
+  "tex_sha256": "d8e76f0c364dbb8eba98636a8c17e82ee4bd8a16df1ea5b93a6a195bf31ac3c8",
+  "pdf_sha256": "1964c3eb8a38cf17f2649bd41cbf72c8cc685ae333d8610bb53de5fc19b6a7a3",
+  "tex_lines": {
+   "I1": [
+    924,
+    925,
+    926,
+    928,
+    929,
+    930
+   ],
+   "I2": [
+    934,
+    935,
+    936,
+    938,
+    939,
+    940
+   ],
+   "I3": [
+    945,
+    946,
+    947,
+    949,
+    950,
+    951
+   ]
+  }
+ },
+ "matrices": {
+  "I1": [
+   [
+    "0",
+    "1/2",
+    "0",
+    "1/2",
+    "1",
+    "0"
+   ],
+   [
+    "0",
+    "1/2",
+    "1",
+    "0",
+    "0",
+    "1/2"
+   ],
+   [
+    "1",
+    "0",
+    "0",
+    "1/2",
+    "0",
+    "1/2"
+   ],
+   [
+    "1/2",
+    "0",
+    "1/2",
+    "0",
+    "1/2",
+    "0"
+   ],
+   [
+    "0",
+    "1",
+    "0",
+    "1",
+    "0",
+    "1"
+   ],
+   [
+    "0",
+    "1",
+    "0",
+    "1",
+    "0",
+    "1"
+   ]
+  ],
+  "I2": [
+   [
+    "0",
+    "1/2",
+    "0",
+    "1",
+    "1/2",
+    "0"
+   ],
+   [
+    "1",
+    "0",
+    "1/2",
+    "0",
+    "1/2",
+    "0"
+   ],
+   [
+    "0",
+    "1/2",
+    "1/2",
+    "0",
+    "0",
+    "1"
+   ],
+   [
+    "0",
+    "1",
+    "1",
+    "0",
+    "1",
+    "0"
+   ],
+   [
+    "1/2",
+    "0",
+    "0",
+    "1/2",
+    "0",
+    "1/2"
+   ],
+   [
+    "1/2",
+    "0",
+    "0",
+    "1/2",
+    "0",
+    "1/2"
+   ]
+  ],
+  "I3": [
+   [
+    "1",
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "1",
+    "0",
+    "0",
+    "1",
+    "0",
+    "1"
+   ],
+   [
+    "1",
+    "0",
+    "1",
+    "0",
+    "1",
+    "0"
+   ],
+   [
+    "0",
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "0",
+    "0",
+    "0",
+    "1",
+    "1",
+    "0"
+   ],
+   [
+    "0",
+    "0",
+    "1",
+    "0",
+    "0",
+    "1"
+   ]
+  ]
+ },
+ "table_III_facet_counts": {
+  "Positivity": 36,
+  "CHSH": 216,
+  "I1": 288,
+  "I2": 288,
+  "I3": 432
+ },
+ "table_III_total": 1260
+}

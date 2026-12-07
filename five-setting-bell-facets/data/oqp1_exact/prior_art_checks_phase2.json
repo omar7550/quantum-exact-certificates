@@ -1,0 +1,33 @@
+{
+ "description": "Prior-art checks repeated for the phase on exact values (generic client name in all requests).",
+ "checks": [
+  {
+   "id": "phase2_arxiv_abs",
+   "date": "2026-11-30",
+   "url": "https://arxiv.org/abs/2611.37893",
+   "what": "arXiv abstract page of arXiv:2611.37893, submission history (phase-2 check)",
+   "found": "Still only v1 (Fri, 27 Nov 2026 18:42:29 UTC).",
+   "sha256": "c164e48bcf9ccfa0ac5acf5135a58d85bc1fbb468d288bc60efa65e1f064732d"
+  },
+  {
+   "id": "phase2_arxiv_api",
+   "date": "2026-11-30",
+   "url": "https://export.arxiv.org/api/query (sortBy=submittedDate, descending, max_results=4)",
+   "what": "arXiv API searches all:2611.37893; au:Zambrini_Cruzeiro; all:\"tight Bell inequality\" (phase-2 check)",
+   "found": "Newest hits: 2611.37893v1 itself; by the first author 2611.37926v1 (prepare-and-measure facets) and 2611.36617v1; older papers for the phrase search. No follow-up with quantum values of the (2,5,3,2) classes.",
+   "sha256": {
+    "id_query": "930ee7f45b5192a826b444d9c64bcc78292dc5e0a16e74020285b7fcb273ba59",
+    "phrase_query": "d2a0521fe4a0b05d7a50c1de5952bd3976777248e6224249bfc168c663f604ad",
+    "author_query": "857b6c344bd7f31ce9fe064ee347a5bea50d36a8e99e38894a85b6b3a0213e62"
+   }
+  },
+  {
+   "id": "phase2_trureturing",
+   "date": "2026-11-30",
+   "url": "https://api.github.com/search/issues (repo:the-omega-institute/trureturing)",
+   "what": "Issue search with the keywords 'Bell facet', '2611.37893', 'Zambrini', 'quantum minimum Bell', 'tight Bell inequality settings', 'Tsirelson facet' (phase-2 check)",
+   "found": "'Bell facet': 12 items, the same as in phase 1; '2611.37893': 0; 'Zambrini': 2 (HTMB noncontextuality #25326/#25436); 'quantum minimum Bell': 54 items, none about the (2,5,3,2) scenario or arXiv:2611.37893 (all titles scanned; the titles matching 'facet', 'Gisin', 'tight' or 'setting' are #16558, #14159, #12317 and #14119, about other problems); 'tight Bell inequality settings': 3 unrelated (#26256, #12316, #12418); 'Tsirelson facet': 0.",
+   "sha256": {"quantum_minimum_bell_titles": "7ecfe183013755fae5cc4d3b336201c45c1fbc374631267733cd1d4b0027d5a7"}
+  }
+ ]
+}

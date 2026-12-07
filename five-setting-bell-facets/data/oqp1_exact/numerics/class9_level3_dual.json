@@ -1,0 +1,9 @@
+{
+ "class": 9,
+ "level": "1+A+B+AA+AB+BB+AAB+ABB",
+ "gram_size": 178,
+ "solver": "Clarabel (multithreaded direct solver), via scripts/oqp1_class9_level3.py",
+ "lam_star_float": -0.4142228412078444,
+ "status": "optimal_inaccurate",
+ "evidence_class": "numerical evidence only"
+}

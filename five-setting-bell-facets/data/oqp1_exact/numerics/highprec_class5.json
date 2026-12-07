@@ -1,0 +1,19 @@
+{
+ "class": 5,
+ "dims": [
+  3,
+  3
+ ],
+ "dps": 50,
+ "iterations": 19,
+ "value": "-0.253197264742180826185942419921571037857585995",
+ "digits_stable_last_step": 43,
+ "findpoly_first_hit": {
+  "2": [
+   -15,
+   12,
+   4
+  ]
+ },
+ "evidence_class": "numerical evidence only"
+}

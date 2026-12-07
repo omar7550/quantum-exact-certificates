@@ -1,0 +1,103 @@
+{
+ "pironio2014_eq3": {
+  "constant_variants": {
+   "printed": {
+    "constant": "0",
+    "max_over_deterministic": "2",
+    "min_over_deterministic": "0"
+   }
+  },
+  "n_maps_searched": 576,
+  "n_maps_with_identity_on_all_288_deterministic_strategies": 6,
+  "first_map": {
+   "alice_second_setting_outcome0_to": 1,
+   "alice_second_setting_outcomes12_to": 2,
+   "alice_first_setting_outcomes_0_1_2_to": [
+    1,
+    2,
+    3
+   ],
+   "bob_settings_1_2_3_to": [
+    "1",
+    "2",
+    "3"
+   ],
+   "bob_outcome_flips": [
+    1,
+    1,
+    1
+   ]
+  },
+  "requires_output_lifting": true,
+  "identified": true
+ },
+ "brunner2008_eq5": {
+  "constant_variants": {
+   "printed": {
+    "constant": "1",
+    "max_over_deterministic": "2",
+    "min_over_deterministic": "0"
+   },
+   "minus_one": {
+    "constant": "-1",
+    "max_over_deterministic": "0",
+    "min_over_deterministic": "-2"
+   }
+  },
+  "n_maps_searched": 576,
+  "n_maps_with_identity_on_all_288_deterministic_strategies": 6,
+  "first_map": {
+   "alice_second_setting_outcome0_to": 1,
+   "alice_second_setting_outcomes12_to": 0,
+   "alice_first_setting_outcomes_0_1_2_to": [
+    0,
+    1,
+    2
+   ],
+   "bob_settings_1_2_3_to": [
+    "0",
+    "1",
+    "2"
+   ],
+   "bob_outcome_flips": [
+    1,
+    1,
+    1
+   ]
+  },
+  "requires_output_lifting": true,
+  "identified": true
+ },
+ "class3_as_pironio2014_eq3": {
+  "constant_variants": {
+   "printed": {
+    "constant": "0",
+    "max_over_deterministic": "2",
+    "min_over_deterministic": "0"
+   }
+  },
+  "n_maps_searched": 576,
+  "n_maps_with_identity_on_all_288_deterministic_strategies": 6,
+  "first_map": {
+   "alice_second_setting_outcome0_to": 2,
+   "alice_second_setting_outcomes12_to": 1,
+   "alice_first_setting_outcomes_0_1_2_to": [
+    1,
+    2,
+    3
+   ],
+   "bob_settings_1_2_3_to": [
+    "1",
+    "2",
+    "3"
+   ],
+   "bob_outcome_flips": [
+    0,
+    0,
+    0
+   ]
+  },
+  "requires_output_lifting": true,
+  "identified": true
+ }
+}

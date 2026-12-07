@@ -1,0 +1,161 @@
+{
+ "description": "Facet class representatives of the (X,Y,A,B)=(2,5,3,2) local polytope, transcribed from arXiv:2611.37893v1.",
+ "source": {
+  "arxiv_id": "2611.37893",
+  "version": "v1",
+  "title": "How many settings can a tight Bell inequality require?",
+  "authors": "E. Zambrini Cruzeiro and N. Gisin",
+  "abs_url": "https://arxiv.org/abs/2611.37893v1",
+  "eprint_url": "https://arxiv.org/e-print/2611.37893v1",
+  "pdf_url": "https://arxiv.org/pdf/2611.37893v1",
+  "retrieved": "2026-11-30",
+  "eprint_sha256": "7b46396d6f2f242c30fc4b8d28b8425822cc150ca8672b313a058042b4227402",
+  "tex_file": "main_Bell.tex",
+  "tex_sha256": "2351e197ebca2d444afc20705e9896b41236a5d2457b253e36958ab341223562",
+  "pdf_sha256": "dad1ee7d7eda3ab9e6d97bdc7320aac964a851c968dd9ed3d0faf4fc91aa7681",
+  "table_location": "Table 2 of the v1 PDF (LaTeX label tab:ternaryclasses), Section 8.6 'Complete classification for two ternary Alice settings'; tabular rows on lines 1425-1434 of main_Bell.tex",
+  "table_numbering_note": "In the v1 PDF the class table is captioned Table 2; Table 1 of the PDF lists the saturating strategies of the five-setting binary example (Section 7.5, label tab:saturating).",
+  "convention_quote": "To read a row, write $r_i=\\ind{\\alpha_1=i}$ and $c_j=\\ind{\\alpha_2=j}$ for $i,j\\in\\{0,1,2\\}$. As above, $r=r_1+r_2$ and $c=c_1+c_2$. The row denotes the inequality F(alpha,b)=g(alpha)+sum_{y=1}^m b_y l_y(alpha) >= 0. For example, $b_y r_i$ contributes $p(i,1|1,y)$ and $b_y c_j$ contributes $p(j,1|2,y)$."
+ },
+ "scenario": {
+  "X": 2,
+  "Y": 5,
+  "A": 3,
+  "B": 2,
+  "alice_outcomes": [
+   0,
+   1,
+   2
+  ],
+  "bob_outcomes": [
+   0,
+   1
+  ]
+ },
+ "classes": [
+  {
+   "class": 1,
+   "m": 1,
+   "g_tex": "0",
+   "ells_tex": [
+    "c_0"
+   ],
+   "tex_line_number": 1425,
+   "tex_line_verbatim": "1 & 1 & $0$ & $c_0$ \\\\"
+  },
+  {
+   "class": 2,
+   "m": 2,
+   "g_tex": "c_0",
+   "ells_tex": [
+    "1-r_0-c_0",
+    "r_0-c_0"
+   ],
+   "tex_line_number": 1426,
+   "tex_line_verbatim": "2 & 2 & $c_0$ & $1-r_0-c_0,\\; r_0-c_0$ \\\\"
+  },
+  {
+   "class": 3,
+   "m": 3,
+   "g_tex": "2c_0",
+   "ells_tex": [
+    "r_0-c_0",
+    "r_1-c_0",
+    "r_2-c_0"
+   ],
+   "tex_line_number": 1427,
+   "tex_line_verbatim": "3 & 3 & $2c_0$ & $r_0-c_0,\\; r_1-c_0,\\; r_2-c_0$ \\\\"
+  },
+  {
+   "class": 4,
+   "m": 3,
+   "g_tex": "2r_1+r_2",
+   "ells_tex": [
+    "1-r_2-c_0",
+    "r_0-r_1+c_1-c_2",
+    "r_0-r_1-c_1+c_2"
+   ],
+   "tex_line_number": 1428,
+   "tex_line_verbatim": "4 & 3 & $2r_1+r_2$ & $1-r_2-c_0,\\; r_0-r_1+c_1-c_2,\\; r_0-r_1-c_1+c_2$ \\\\"
+  },
+  {
+   "class": 5,
+   "m": 3,
+   "g_tex": "c_0",
+   "ells_tex": [
+    "1-r_0-c_0",
+    "1-r_1-c_0",
+    "1-r_2-c_0"
+   ],
+   "tex_line_number": 1429,
+   "tex_line_verbatim": "5 & 3 & $c_0$ & $1-r_0-c_0,\\; 1-r_1-c_0,\\; 1-r_2-c_0$ \\\\"
+  },
+  {
+   "class": 6,
+   "m": 4,
+   "g_tex": "2c_0+c_1",
+   "ells_tex": [
+    "-r_0+c_2",
+    "1-r_1-c_1",
+    "r_0-r_2-c_0+c_2",
+    "r_2-c_0"
+   ],
+   "tex_line_number": 1430,
+   "tex_line_verbatim": "6 & 4 & $2c_0+c_1$ & $-r_0+c_2,\\; 1-r_1-c_1,\\; r_0-r_2-c_0+c_2,\\; r_2-c_0$ \\\\"
+  },
+  {
+   "class": 7,
+   "m": 4,
+   "g_tex": "1-r_0",
+   "ells_tex": [
+    "1-r_1-c_0",
+    "1-r_2-c_0",
+    "r_0-c_1",
+    "r_0-c_2"
+   ],
+   "tex_line_number": 1431,
+   "tex_line_verbatim": "7 & 4 & $1-r_0$ & $1-r_1-c_0,\\; 1-r_2-c_0,\\; r_0-c_1,\\; r_0-c_2$ \\\\"
+  },
+  {
+   "class": 8,
+   "m": 4,
+   "g_tex": "1",
+   "ells_tex": [
+    "-r_0+c_0",
+    "-r_1+c_1",
+    "r_0-c_1",
+    "r_1-c_0"
+   ],
+   "tex_line_number": 1432,
+   "tex_line_verbatim": "8 & 4 & $1$ & $-r_0+c_0,\\; -r_1+c_1,\\; r_0-c_1,\\; r_1-c_0$ \\\\"
+  },
+  {
+   "class": 9,
+   "m": 5,
+   "g_tex": "1-r_0",
+   "ells_tex": [
+    "1-r_1-c_0",
+    "1-r_1-c_1",
+    "1-r_2-c_0",
+    "1-r_2-c_1",
+    "r_0-c_2"
+   ],
+   "tex_line_number": 1433,
+   "tex_line_verbatim": "9 & 5 & $1-r_0$ & $1-r_1-c_0,\\; 1-r_1-c_1,\\; 1-r_2-c_0,\\; 1-r_2-c_1,\\; r_0-c_2$ \\\\"
+  },
+  {
+   "class": 10,
+   "m": 5,
+   "g_tex": "1+r-c",
+   "ells_tex": [
+    "-r_1+c_1",
+    "-r_1+c_2",
+    "-r_2+c_1",
+    "-r_2+c_2",
+    "r+c-1"
+   ],
+   "tex_line_number": 1434,
+   "tex_line_verbatim": "10 & 5 & $1+r-c$ & $-r_1+c_1,\\; -r_1+c_2,\\; -r_2+c_1,\\; -r_2+c_2,\\; r+c-1$ \\\\"
+  }
+ ]
+}

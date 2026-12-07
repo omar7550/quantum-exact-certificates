@@ -1,0 +1,81 @@
+{
+ "description": "Prior-art checks of phase 3 (start of the phase); generic client name in all requests.",
+ "checks": [
+  {
+   "id": "phase3_arxiv_abs",
+   "date": "2026-11-30",
+   "url": "https://arxiv.org/abs/2611.37893",
+   "what": "arXiv abstract page of arXiv:2611.37893 (phase-3 check)",
+   "found": "Still only v1 (Fri, 27 Nov 2026 18:42:29 UTC).",
+   "sha256": "c164e48bcf9ccfa0ac5acf5135a58d85bc1fbb468d288bc60efa65e1f064732d"
+  },
+  {
+   "id": "phase3_papers_class5",
+   "date": "2026-11-30",
+   "url": "https://arxiv.org/abs/0802.0760 ; https://arxiv.org/abs/1402.6914 ; https://arxiv.org/abs/1412.0924",
+   "what": "The three papers named for class 5 (sources pinned in data/oqp1_exact/literature_class5.json)",
+   "found": "0802.0760 has v1 and v2 (v2 used); 1402.6914 has v1 and v2 (v2 used); 1412.0924 has v1 only. The inequality is Eq. (5) of the 0802.0760v2 PDF and Eq. (3) of the 1402.6914v2 PDF (Eq. (4) there is its n-setting generalisation); 1412.0924v1 discusses it in the text only. Stated values: two-qutrit maximum 0.2532 (or -0.2532 in the >= 0 form) and two-qubit maximum 1/sqrt(2) - 1/2 = 0.2071, numerical.",
+   "sha256": {
+    "abs_0802": "see literature_class5.json",
+    "abs_1402": "see literature_class5.json",
+    "abs_1412": "see literature_class5.json"
+   }
+  },
+  {
+   "id": "phase3_jesus2023",
+   "date": "2026-11-30",
+   "url": "https://arxiv.org/abs/2212.03212",
+   "what": "J. Jesus and E. Zambrini Cruzeiro, Tight Bell inequalities from polytope slices, Phys. Rev. A 108, 052220 (2023), arXiv:2212.03212v3 (versions v1, v2, v3; v3 used), found by a web search for the value 0.2532; Tables X, XI, XII (scenario (3,3,3,2), qubits, qutrits, ququarts)",
+   "found": "Rows 2 and 3, named I_[[2,3],[2,2,2]], have L = 0.0, Q = 0.2071 (d = 2), 0.2532 (d = 3, 4) and Q_NPA = 0.2532 (NPA level 2 by the text of the paper); row 4, named I_2332, has L = 0.0, Q = Q_NPA = 0.4142 for d = 2, 3, 4. The paper does not display the coefficients of these rows; the section states that its (3,3,3,2) list of classes was presented before by Cope and Colbeck. Numerical values.",
+   "sha256": {
+    "eprint": "46b11614eaf55fb275efe512460e58f9298aa73e3c43bc4ff25f3d259ac507ad",
+    "tex": "d58bf5f93e688a61ed0df5944c10cbad91b0c4936f2f330b4c188f69368f74d3",
+    "pdf": "2884b63a3186fa7e7a6a9b9dbc72983a9587b912d7c0e75322aeef5de11ba4cc",
+    "abs": "00185274d51287e2dbd40978b30b8e6c95552251756a14e6e334f07f5bb9e888"
+   }
+  },
+  {
+   "id": "phase3_citing_literature",
+   "date": "2026-11-30",
+   "url": "https://api.semanticscholar.org/graph/v1/paper/arXiv:{0802.0760, 1402.6914}/citations",
+   "what": "Citing papers of 0802.0760 and 1402.6914 as returned by the Semantic Scholar API (titles scanned for qutrit, dimension witness, analytic, ternary, three-outcome, 2332, tight Bell, facet)",
+   "found": "The API returned 17 citing records for 0802.0760 and 27 for 1402.6914 (fewer than the citation counts shown by publishers, so this list is incomplete). Title hits: arXiv:1811.11820 (four binary settings) and arXiv:1511.05253 (three ternary measurements), both about other scenarios.",
+   "sha256": {
+    "cit_0802": "bda5c6127ab95e4e6467d291144184531893ff71da27cc870f905182140f6597",
+    "cit_1402": "ed5b176aee6b7c8656207c97d7dec65768475e65cd8676eb631b2f024e4f41c6"
+   }
+  },
+  {
+   "id": "phase3_web_searches",
+   "date": "2026-11-30",
+   "url": "web search (three queries)",
+   "what": "(1) '\"0.2532\" Pironio Bell inequality qutrit maximal quantum violation analytic value'; (2) '\"6-4\\sqrt{6}\" OR \"4\\sqrt{6}-6\" Bell inequality qutrit quantum maximum dimension witness'; (3) 'Bell inequalities two ternary measurements Alice binary measurements Bob facets quantum violation (2,4,3,2) OR \"four binary settings\" ternary'",
+   "found": "(1) M. Navascues, A. Feix, M. Araujo and T. Vertesi, Phys. Rev. A 92, 042117 (2015), arXiv:1507.07521 (snippet: quantum maximum without dimension constraints 0.2532, two-qutrit), a thesis repeating 0.2532, arXiv:1412.0924, arXiv:1402.6914, arXiv:2212.03212; no closed form of the two-qutrit value. (2) no results. (3) Cope and Colbeck (arXiv:1812.10017) and C. Jebarathinam et al., Phys. Rev. Research 1, 033073 (2019); nothing on facets with four or five binary Bob settings and two ternary Alice settings."
+  },
+  {
+   "id": "phase3_trureturing",
+   "date": "2026-11-30",
+   "url": "https://api.github.com/search/issues (repo:the-omega-institute/trureturing)",
+   "what": "Issue searches 'Bell facet', '2611.37893', 'Zambrini', 'Pironio inequality', 'dimension witness qutrit', '0.2532', '2332', 'Brunner Pironio'",
+   "found": "'Bell facet' 12 (unchanged); '2611.37893' 0; 'Zambrini' 2 (HTMB, unrelated); 'Pironio inequality' 7, none about this inequality (#22788, #16628, #17895, #23268, #15572, #15186, ...); 'dimension witness qutrit' 116, all titles scanned, none about Bell inequalities of this scenario; '0.2532' 0; '2332' 4 unrelated (#2332 is an issue number); 'Brunner Pironio' 2 unrelated (#15638, #23268).",
+   "sha256": {
+    "dimension_witness_titles": "768341aed007a369b858d8dec7a7e72ac5e9d33fa7ecb691dc407e7258121507"
+   }
+  },
+  {
+   "id": "phase3_recheck_before_report",
+   "date": "2026-11-30",
+   "url": "https://arxiv.org/abs/2611.37893 ; https://export.arxiv.org/api/query?search_query=au:Zambrini_Cruzeiro ; https://arxiv.org/abs/{0802.0760, 1402.6914, 1412.0924, 2212.03212} ; https://api.github.com/search/issues (repo:the-omega-institute/trureturing)",
+   "what": "Repeat, before the report, of the version checks of arXiv:2611.37893 and of the four papers of the class-5 identification, the author listing, and the tracker searches 'Bell facet', '2611.37893', 'Pironio inequality', '0.2532'",
+   "found": "arXiv:2611.37893 still only v1; newest author listing entries 2611.37926v1, 2611.37893v1, 2611.36617v1 (no follow-up); versions unchanged: 0802.0760 v1-v2, 1402.6914 v1-v2, 1412.0924 v1, 2212.03212 v1-v3; tracker counts unchanged: 12, 0, 7, 0.",
+   "sha256": {
+    "abs_2611": "c164e48bcf9ccfa0ac5acf5135a58d85bc1fbb468d288bc60efa65e1f064732d",
+    "author_listing": "93c733e33dffeb067f61db8d0559032390dc2a58a66146fffc881b9764cf3637",
+    "abs_0802": "b4214353f073519b62ae70a1f2695b8bd461870d492bc3ac4117fd132048a5da",
+    "abs_1402": "aacbaa522a0f88a7d45cd015541ce3fbe287b8419a986d15b4cebb8cd71886c5",
+    "abs_1412": "94b78fc6b93b780bb36922bf8909d356066c8bbf18e86ea39386343b23449ede",
+    "abs_2212": "00185274d51287e2dbd40978b30b8e6c95552251756a14e6e334f07f5bb9e888"
+   }
+  }
+ ]
+}

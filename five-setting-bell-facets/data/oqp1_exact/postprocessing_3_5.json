@@ -1,0 +1,5 @@
+{
+ "description": "Local classical post-processing maps relating classes 3 and 5 of Table 2 (arXiv:2611.37893v1). alice[x][a] is the new outcome of Alice's raw outcome a at setting x+1; bob[y][b] likewise for Bob's setting y+1. Both maps relabel Alice's second setting as 0 -> 1, 1 -> 0, 2 -> 0 (so the new indicator c_0 equals 1 - c_0) and flip Bob's outcomes at settings 1, 2, 3.",
+ "T": {"maps": "class 3 -> class 5: F5(T(p)) = F3(p)", "alice": [[0, 1, 2], [1, 0, 0]], "bob": [[1, 0], [1, 0], [1, 0], [0, 1], [0, 1]]},
+ "T_prime": {"maps": "class 5 -> class 3: F3(T'(p)) = F5(p)", "alice": [[0, 1, 2], [1, 0, 0]], "bob": [[1, 0], [1, 0], [1, 0], [0, 1], [0, 1]]}
+}

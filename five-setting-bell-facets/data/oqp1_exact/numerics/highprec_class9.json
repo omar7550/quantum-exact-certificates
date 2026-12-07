@@ -1,0 +1,13 @@
+{
+ "class": 9,
+ "dims": [
+  6,
+  6
+ ],
+ "dps": 40,
+ "iterations": 200,
+ "value": "-0.41422286520028545028407536137662285",
+ "digits_stable_last_step": 11,
+ "findpoly_first_hit": {},
+ "evidence_class": "numerical evidence only"
+}

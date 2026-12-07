@@ -1,0 +1,73 @@
+{
+ "class": 9,
+ "runs": [
+  {
+   "level": "1+A+B+AA+AB+BB+AAB+ABB",
+   "gram_size": 178,
+   "block_sizes": [
+    48,
+    44,
+    44,
+    42
+   ],
+   "polished_before_rounding": false,
+   "dual_status": "optimal_inaccurate",
+   "dual_lam_float": "-0.4142228341229",
+   "attempts": [
+    {
+     "target": "-0.4142229",
+     "margin": -1.651e-09,
+     "margin_status": "optimal_inaccurate",
+     "exact_check": null
+    },
+    {
+     "target": "-0.41422295",
+     "margin": -1.256e-09,
+     "margin_status": "optimal_inaccurate",
+     "exact_check": null
+    },
+    {
+     "target": "-0.4142231",
+     "margin": 1.956e-09,
+     "margin_status": "optimal_inaccurate",
+     "exact_check": false
+    },
+    {
+     "target": "-0.4142233",
+     "margin": 7.937e-10,
+     "margin_status": "optimal_inaccurate",
+     "exact_check": false
+    },
+    {
+     "target": "-0.4142236",
+     "margin": 4.571e-09,
+     "margin_status": "optimal_inaccurate",
+     "exact_check": true
+    }
+   ]
+  },
+  {
+   "level": "1+A+B+AA+AB+BB+AAB+ABB+AAA",
+   "gram_size": 194,
+   "block_sizes": [
+    52,
+    48,
+    48,
+    46
+   ],
+   "polished_before_rounding": true,
+   "dual_status": "optimal_inaccurate",
+   "dual_lam_float": "-0.4142228556146",
+   "attempts": [
+    {
+     "target": "-0.41422293",
+     "margin": 3.305e-10,
+     "margin_status": "optimal_inaccurate",
+     "exact_check": true
+    }
+   ]
+  }
+ ],
+ "evidence_class": "numerical evidence only (solver output); the exact checks themselves are exact",
+ "conclusion": "Without polishing, at the targets closest to the strategy value the margin was at the solver's accuracy (a few 1e-9) and the exact checks failed. With the AAA words added and the blocks projected onto the identities by least squares before rounding (largest residual 1.1e-10 reduced to 2.2e-16, smallest block eigenvalue 1.6e-11 after the projection), the certificate at -0.41422293 passed the exact check and is committed."
+}

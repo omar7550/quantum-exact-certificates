@@ -1,0 +1,80 @@
+{
+ "description": "Published inequalities identified with class 5 of Table 2 of arXiv:2611.37893v1, transcribed from the pinned arXiv sources, with the quantum values those sources state (numerical values published by others).",
+ "sources": {
+  "pironio2014": {
+   "reference": "S. Pironio, All Clauser-Horne-Shimony-Holt polytopes, J. Phys. A 47, 424020 (2014)",
+   "arxiv": "1402.6914v2",
+   "retrieved": "2026-11-30",
+   "eprint_sha256": "02f85cb4dd7a1bf38d9a201582f9a29572bc751c5e45812c0bbb08f3666c4872",
+   "tex_sha256": "89e468fe0c31146a4c540e5a36d711bd9ec1b473de3bdd9f383ed41222fc5145",
+   "pdf_sha256": "352a1a366bc7b62b7ef2dcfc7b5d0eadebb4965e4f87686e8d09b39d5f311ea1",
+   "location": "Eq. (3) of the arXiv v2 PDF (LaTeX label newineq), the facet of [(2 3),(2 2 2)] that is not of the CHSH form; Eq. (4) of the arXiv v2 PDF is its generalisation to [(2 n),(2 ... 2)], which gives Eq. (3) for n = 3",
+   "quantum_values_stated": "text after Eq. (3): 'the maximal quantum violation of the above inequality is -0.2532, which is obtained by measuring a partially entangled state of two qutrits. The maximal quantum violation with qubits, however, is -0.2071'"
+  },
+  "brunner2008": {
+   "reference": "N. Brunner, S. Pironio, A. Acin, N. Gisin, A. A. Methot, V. Scarani, Testing the dimension of Hilbert spaces, Phys. Rev. Lett. 100, 210503 (2008)",
+   "arxiv": "0802.0760v2",
+   "retrieved": "2026-11-30",
+   "eprint_sha256": "eb86a5ee392700987228a76bbbfd45776cd0b7e65a46d5cbe2029812166795c5",
+   "tex_sha256": "0b7d0d7104a1a3110815abfdb9403fcfa623ee95d81417b11e99b227d01992e4",
+   "pdf_sha256": "7b7dc656befc9b8cd6641dc93c029b6e352bd41dc9eaf6fd9c9c1ff77bf99b55",
+   "location": "Eq. (5) of the arXiv v2 PDF (LaTeX label Istef)",
+   "quantum_values_stated": "text after Eq. (5): 'The maximal quantum violation E^q = 0.2532 can be found using the method of [15] and is achieved for a partially entangled state of two-qutrits'; 'The maximal qubit violation of (5) is thus equal to E^(2) = 1/sqrt(2) - 1/2 approx 0.2071' (qubit value from Lasserre-type SDP upper bounds that coincide numerically with the CHSH reduction)"
+  },
+  "navascues_vertesi2015": {
+   "reference": "M. Navascues and T. Vertesi, Bounding the set of finite dimensional quantum correlations, Phys. Rev. Lett. 115, 020501 (2015)",
+   "arxiv": "1412.0924v1",
+   "retrieved": "2026-11-30",
+   "eprint_sha256": "c4486a4855f252f7554ebcbdf162b54084cd37a145f603c1369b12189491656b",
+   "tex_sha256": "63eee0258d0149da0f63be5676b80d1e1b2dc52f870d84fd72648b3b73d0bfde",
+   "pdf_sha256": "9a8556160c93f377b3bf5dc941ba4e542078d906fdc513ea632e3a14fba133f8",
+   "location": "text only, no displayed equation: the paragraph on the 'Pironio-Bell inequality' (parties exchanged: Alice three binary settings, Bob one binary and one ternary setting)",
+   "quantum_values_stated": "'we recover the two-qubit quantum maximum (sqrt 2 - 1)/2 approx 0.2071 up to 8-digit precision on level 3 of the hierarchy. Note the overall quantum maximum is a larger value of 0.2532 which can be attained with two-qutrit systems'"
+  }
+ },
+ "inequalities": {
+  "pironio2014_eq3": {
+   "source": "pironio2014",
+   "form": "expr >= 0",
+   "direction": 1,
+   "constants": {"printed": "0"},
+   "valid_constant": "printed",
+   "alice_outcomes": {"1": [1, 2], "2": [1, 2, 3]},
+   "bob_outcomes": {"1": [1, 2], "2": [1, 2], "3": [1, 2]},
+   "binary_alice_setting": "1",
+   "ternary_alice_setting": "2",
+   "terms": [
+    {"kind": "PA", "coef": 1, "a": 1, "x": "1"},
+    {"kind": "PB", "coef": 1, "b": 1, "y": "1"},
+    {"kind": "PB", "coef": 1, "b": 1, "y": "2"},
+    {"kind": "P", "coef": -1, "a": 1, "b": 1, "x": "1", "y": "1"},
+    {"kind": "P", "coef": -1, "a": 1, "b": 1, "x": "1", "y": "2"},
+    {"kind": "P", "coef": -1, "a": 1, "b": 1, "x": "2", "y": "1"},
+    {"kind": "P", "coef": -1, "a": 2, "b": 1, "x": "2", "y": "2"},
+    {"kind": "P", "coef": -1, "a": 1, "b": 1, "x": "1", "y": "3"},
+    {"kind": "P", "coef": 1, "a": 1, "b": 1, "x": "2", "y": "3"},
+    {"kind": "P", "coef": 1, "a": 2, "b": 1, "x": "2", "y": "3"}
+   ]
+  },
+  "brunner2008_eq5": {
+   "source": "brunner2008",
+   "form": "E <= 0 with E = expr + constant; G = -E",
+   "direction": -1,
+   "constants": {"printed": "1", "minus_one": "-1"},
+   "valid_constant": "minus_one",
+   "alice_outcomes": {"0": [0, 1], "1": [0, 1, 2]},
+   "bob_outcomes": {"0": [0, 1], "1": [0, 1], "2": [0, 1]},
+   "binary_alice_setting": "0",
+   "ternary_alice_setting": "1",
+   "terms": [
+    {"kind": "PA", "coef": 1, "a": 0, "x": "0"},
+    {"kind": "P", "coef": -1, "a": 0, "b": 0, "x": "0", "y": "0"},
+    {"kind": "P", "coef": -1, "a": 0, "b": 0, "x": "0", "y": "1"},
+    {"kind": "P", "coef": -1, "a": 0, "b": 0, "x": "0", "y": "2"},
+    {"kind": "P", "coef": 1, "a": 0, "b": 0, "x": "1", "y": "0"},
+    {"kind": "P", "coef": 1, "a": 1, "b": 0, "x": "1", "y": "1"},
+    {"kind": "P", "coef": 1, "a": 2, "b": 0, "x": "1", "y": "2"}
+   ]
+  }
+ }
+}

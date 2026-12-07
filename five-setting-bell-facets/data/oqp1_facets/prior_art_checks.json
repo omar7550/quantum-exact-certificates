@@ -1,0 +1,93 @@
+{
+ "description": "Prior-art checks for the quantum values of the facet classes of (2,5,3,2) and for the five-versus-four question of arXiv:2611.37893v1. Requests used a generic client name. 'found' records what the source contains on the date of the check.",
+ "checks": [
+  {
+   "id": "arxiv_abs_2611.37893",
+   "date": "2026-11-30",
+   "url": "https://arxiv.org/abs/2611.37893",
+   "what": "arXiv abstract page, submission history",
+   "found": "Only v1 (Fri, 27 Nov 2026 18:42:29 UTC); no v2.",
+   "sha256": "c164e48bcf9ccfa0ac5acf5135a58d85bc1fbb468d288bc60efa65e1f064732d"
+  },
+  {
+   "id": "arxiv_api_followups",
+   "date": "2026-11-30",
+   "url": "https://export.arxiv.org/api/query (search_query, sortBy=submittedDate, descending, max_results=6)",
+   "what": "arXiv API searches: all:\"tight Bell inequality\"; au:Zambrini_Cruzeiro; all:\"Bell inequality\" AND all:settings AND all:indispensable; all:2611.37893; abs:\"Bob's settings\" AND abs:facet",
+   "found": "Newest hit of every query is 2611.37893v1 itself or older; the only later-or-same-day paper by the first author is 2611.37926v1 (prepare-and-measure facets, not a Bell scenario). No follow-up giving quantum values for the (2,5,3,2) facets or answering the five-versus-four question was returned.",
+   "sha256": {
+    "q1_tight_bell_inequality": "983ef6434a82d1baf42c4d3623003b81842538807c7b66bed7d8114eabaf2717",
+    "q2_author": "eca8fe723109922806e18862b5db31436f18d6d14f93a4e5aabdc9b3fa51bb3a",
+    "q3_indispensable": "3a8a54aae9d0af24ad44a0482f14375bcb5052dbaab80787582445c8ba3f9e55",
+    "q4_id": "184ad64605aa82a2e73966302b8feb43e3d53d975bc5fbbd093d1feb7a90eb1f",
+    "q5_bob_settings_facet": "043d901a3d941fa75bbc6e27f716a8b0b475fb6e102c3f144672083ca1c62215"
+   }
+  },
+  {
+   "id": "cope_colbeck_paper_v3",
+   "date": "2026-11-30",
+   "url": "https://arxiv.org/e-print/1812.10017v3",
+   "what": "LaTeX source of T. Cope and R. Colbeck, arXiv:1812.10017v3 (Phys. Rev. A 100, 022114 (2019)), Section IV.C '(2,3,3,2) scenario' and Table III",
+   "found": "Representative matrices I^1, I^2, I^3 of the three (2,3,3,2) classes other than positivity and CHSH and facet counts per class (Table III: 36, 216, 288, 288, 432; total 1260). No quantum value of these classes is given in the paper.",
+   "sha256": {
+    "eprint": "f0f66add8b33eb55b551eaade227279658a52a7f17fd1fce9949715f0e7c3f8f",
+    "pdf_v3": "1964c3eb8a38cf17f2649bd41cbf72c8cc685ae333d8610bb53de5fc19b6a7a3"
+   }
+  },
+  {
+   "id": "cope_colbeck_supplementary",
+   "date": "2026-11-30",
+   "url": "http://www-users.york.ac.uk/~rc973/Bell",
+   "what": "Supplementary files: index page, (2,3,3,2) page, Read_Me_Inequalities.txt, Inequalities_Only_2332_Raw, Indexed_Raw_2332, Distinct_Prelifted_Bells_2332",
+   "found": "Lists of inequality matrices only; the word 'quantum' does not occur in any of the six fetched files; no quantum values for the (2,3,3,2) classes.",
+   "sha256": {
+    "index": "16a87af61077627a0722f64f7227a4f09566e6295d802584abbb64a0563c87a2",
+    "page_2332": "5e8ae39aca2aa180c734e9ab434b12942ed82efa0bb49023b94f5443c9da3e4e",
+    "readme": "4a92e36ff51278f362856205b69e007542dcb6e8e5c30eeec6f8192417245514",
+    "Inequalities_Only_2332_Raw": "abad1e00a40ab6ca8cbefd916fbb0463d148347c96a3a17b9ab0c232206326cc",
+    "Indexed_Raw_2332": "6c5d61288f668ab1dde0d678f7e75c9d7263876b9724602aecd0289e25743721",
+    "Distinct_Prelifted_Bells_2332": "60d64a8e5855966aa79b93d0ba5b7470cdba9714f1a8b5d6685961d4948f56b7"
+   }
+  },
+  {
+   "id": "faacets_site",
+   "date": "2026-11-30",
+   "url": "https://faacets.com",
+   "what": "Faacets website (https and http, with and without www)",
+   "found": "Connection refused on ports 443 and 80; site not reachable on the date of the check."
+  },
+  {
+   "id": "faacets_data_repository",
+   "date": "2026-11-30",
+   "url": "https://github.com/denisrosset/faacets-data/tree/2de89ce03c5d6895beea9bca13b4bb864af528a1/solved/L222_33",
+   "what": "Faacets database files solved/L222_33/1.yaml to 5.yaml (scenario {[2 2 2] [3 3]}, i.e. (2,3,3,2) with the parties exchanged), HEAD commit 2de89ce03c5d6895beea9bca13b4bb864af528a1 (2014-02-05)",
+   "found": "Only local bounds ('bounds: {local: ...}'); numberOfRepresentatives 36, 288, 432, 288, 216 (total 1260); no quantum or NPA bound.",
+   "sha256": {
+    "1.yaml": "909fe9d631b3526bc90c8fbaaa10cf22c09e7be0c3e0b59a535cb12d9cf599ee",
+    "2.yaml": "a70896babb54d14195e53a4fddc35678102aea07f957693234464baf32eee915",
+    "3.yaml": "7f3bd1f932220b77925350426e5d0391e14a4817d6a45ccbafcfff5e366aa3a8",
+    "4.yaml": "dab4e479a69f6bba5e852e3dbbc4c95c16bba12698fd025c187e6d718dfd01fd",
+    "5.yaml": "00d76ca8a9767a69c75a34f039ed4939342431ecc5b7405aafbb5a85f06df390"
+   }
+  },
+  {
+   "id": "trureturing_issue_tracker",
+   "date": "2026-11-30",
+   "url": "https://api.github.com/search/issues",
+   "what": "GitHub issue search in the-omega-institute/trureturing: 'Bell facet'; '2611.37893'; 'Zambrini'; '\"tight Bell\"'; 'Cope Colbeck'",
+   "found": "'Bell facet': 12 items (Mermin-CGLMP facets #13574/#13662, three-outcome PI inequalities #15121/#15193, symmetric cross-polytope #15186/#15356/#15594, signaling dimension #23056/#23150, #12317, #16872, #24638), none about the (2,5,3,2) scenario; '2611.37893': 0 items; 'Zambrini': 2 items (HTMB noncontextuality #25326/#25436); '\"tight Bell\"': 3 unrelated items (#990, #13574, #26256); 'Cope Colbeck': 1 unrelated item (#15572, detection threshold)."
+  },
+  {
+   "id": "recheck_before_report",
+   "date": "2026-11-30",
+   "url": "https://arxiv.org/abs/2611.37893 ; https://export.arxiv.org/api/query?search_query=au:Zambrini_Cruzeiro ; https://api.github.com/search/issues (repo:the-omega-institute/trureturing)",
+   "what": "Repeat, before the report, of the version check, the author listing and the issue-tracker searches 'Bell facet' and '2611.37893'",
+   "found": "Still only v1 of arXiv:2611.37893; the newest author listing entries are 2611.37926v1, 2611.37893v1 and 2611.36617v1 (no follow-up); trureturing: 'Bell facet' 12 items (unchanged), '2611.37893' 0 items.",
+   "sha256": {
+    "abs": "c164e48bcf9ccfa0ac5acf5135a58d85bc1fbb468d288bc60efa65e1f064732d",
+    "author_listing": "55fd9559c5d889e8def6c4de3fc1e09ecdf7807a770a9712bc8553e52a442b68"
+   }
+  }
+ ],
+ "baseline_consequence": "No published quantum value of the three-setting classes 3, 4, 5 of Table 2 was found in the pinned sources above, so the quantum-value baseline of T0 is run on class 2 (lifted CHSH), whose quantum minimum follows from Tsirelson's bound 2*sqrt(2) for CHSH (B. S. Cirel'son, Lett. Math. Phys. 4, 93 (1980)) through the identity 4F = 2 - A1B1 + A2B1 + A1B2 + A2B2 of arXiv:2611.37893v1, Section 8.5."
+}

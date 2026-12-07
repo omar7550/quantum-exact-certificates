@@ -1,0 +1,1051 @@
+{
+ "source_table": "Table 2 of the v1 PDF (LaTeX label tab:ternaryclasses), Section 8.6 'Complete classification for two ternary Alice settings'; tabular rows on lines 1425-1434 of main_Bell.tex",
+ "source_tex_sha256": "2351e197ebca2d444afc20705e9896b41236a5d2457b253e36958ab341223562",
+ "scenario": "(X,Y,A,B) = (2,5,3,2)",
+ "dimension_D_2532": 29,
+ "n_rows_table2": 10,
+ "n_nontrivial_rows_table2": 9,
+ "all_rows_facets_of_2532": true,
+ "all_rows_facets_of_2m32": true,
+ "m_matches_table": true,
+ "class_counts_by_m": {
+  "1": 1,
+  "2": 1,
+  "3": 3,
+  "4": 3,
+  "5": 2
+ },
+ "class_counts_by_m_published": {
+  "1": 1,
+  "2": 1,
+  "3": 3,
+  "4": 3,
+  "5": 2
+ },
+ "saturating_counts_classes_9_10": {
+  "9": 50,
+  "10": 64
+ },
+ "saturating_counts_classes_9_10_published": {
+  "9": 50,
+  "10": 64
+ },
+ "value_histograms_pairwise_distinct": true,
+ "cope_colbeck_2332": {
+  "source": {
+   "arxiv_id": "1812.10017",
+   "version": "v3",
+   "reference": "T. Cope and R. Colbeck, Bell inequalities from no-signaling distributions, Phys. Rev. A 100, 022114 (2019)",
+   "location": "Section IV.C '(2,3,3,2) scenario' (matrices I^1_2332, I^2_2332, I^3_2332) and Table III (facet counts per class)",
+   "eprint_url": "https://arxiv.org/e-print/1812.10017v3",
+   "retrieved": "2026-11-30",
+   "eprint_sha256": "f0f66add8b33eb55b551eaade227279658a52a7f17fd1fce9949715f0e7c3f8f",
+   "tex_sha256": "d8e76f0c364dbb8eba98636a8c17e82ee4bd8a16df1ea5b93a6a195bf31ac3c8",
+   "pdf_sha256": "1964c3eb8a38cf17f2649bd41cbf72c8cc685ae333d8610bb53de5fc19b6a7a3",
+   "tex_lines": {
+    "I1": [
+     924,
+     925,
+     926,
+     928,
+     929,
+     930
+    ],
+    "I2": [
+     934,
+     935,
+     936,
+     938,
+     939,
+     940
+    ],
+    "I3": [
+     945,
+     946,
+     947,
+     949,
+     950,
+     951
+    ]
+   }
+  },
+  "relabelling_group_order_2332": 3456,
+  "cope_colbeck_min_values": {
+   "I1": "0",
+   "I2": "0",
+   "I3": "0"
+  },
+  "classes": [
+   {
+    "class": 1,
+    "orbit_size_2332": 36,
+    "equivalent_to_cope_colbeck": []
+   },
+   {
+    "class": 2,
+    "orbit_size_2332": 216,
+    "equivalent_to_cope_colbeck": []
+   },
+   {
+    "class": 3,
+    "orbit_size_2332": 288,
+    "equivalent_to_cope_colbeck": [
+     "I2"
+    ]
+   },
+   {
+    "class": 4,
+    "orbit_size_2332": 432,
+    "equivalent_to_cope_colbeck": [
+     "I3"
+    ]
+   },
+   {
+    "class": 5,
+    "orbit_size_2332": 288,
+    "equivalent_to_cope_colbeck": [
+     "I1"
+    ]
+   }
+  ],
+  "orbit_sizes_sorted": [
+   36,
+   216,
+   288,
+   288,
+   432
+  ],
+  "published_table_III_counts_sorted": [
+   36,
+   216,
+   288,
+   288,
+   432
+  ],
+  "orbit_sizes_match_published": true,
+  "total_facets_2332": 1260
+ },
+ "classes": [
+  {
+   "class": 1,
+   "m_table": 1,
+   "g_tex": "0",
+   "ells_tex": [
+    "c_0"
+   ],
+   "parsed_g": {
+    "1": 0,
+    "r0": 0,
+    "r1": 0,
+    "r2": 0,
+    "c0": 0,
+    "c1": 0,
+    "c2": 0
+   },
+   "parsed_ells": [
+    {
+     "1": 0,
+     "r0": 0,
+     "r1": 0,
+     "r2": 0,
+     "c0": 1,
+     "c1": 0,
+     "c2": 0
+    }
+   ],
+   "scenario_2532": {
+    "n_deterministic": 288,
+    "min_value": 0,
+    "valid": true,
+    "n_saturating": 240,
+    "affine_rank_saturating": 28,
+    "dimension_D": 29,
+    "is_facet": true,
+    "indispensable_settings": [
+     1
+    ],
+    "value_histogram": [
+     [
+      0,
+      240
+     ],
+     [
+      1,
+      48
+     ]
+    ]
+   },
+   "scenario_2m32": {
+    "m": 1,
+    "n_deterministic": 18,
+    "dimension_D": 9,
+    "valid": true,
+    "n_saturating": 15,
+    "affine_rank_saturating": 8,
+    "is_facet": true
+   },
+   "m_verified": 1
+  },
+  {
+   "class": 2,
+   "m_table": 2,
+   "g_tex": "c_0",
+   "ells_tex": [
+    "1-r_0-c_0",
+    "r_0-c_0"
+   ],
+   "parsed_g": {
+    "1": 0,
+    "r0": 0,
+    "r1": 0,
+    "r2": 0,
+    "c0": 1,
+    "c1": 0,
+    "c2": 0
+   },
+   "parsed_ells": [
+    {
+     "1": 1,
+     "r0": -1,
+     "r1": 0,
+     "r2": 0,
+     "c0": -1,
+     "c1": 0,
+     "c2": 0
+    },
+    {
+     "1": 0,
+     "r0": 1,
+     "r1": 0,
+     "r2": 0,
+     "c0": -1,
+     "c1": 0,
+     "c2": 0
+    }
+   ],
+   "scenario_2532": {
+    "n_deterministic": 288,
+    "min_value": 0,
+    "valid": true,
+    "n_saturating": 144,
+    "affine_rank_saturating": 28,
+    "dimension_D": 29,
+    "is_facet": true,
+    "indispensable_settings": [
+     1,
+     2
+    ],
+    "value_histogram": [
+     [
+      0,
+      144
+     ],
+     [
+      1,
+      144
+     ]
+    ]
+   },
+   "scenario_2m32": {
+    "m": 2,
+    "n_deterministic": 36,
+    "dimension_D": 14,
+    "valid": true,
+    "n_saturating": 18,
+    "affine_rank_saturating": 13,
+    "is_facet": true
+   },
+   "m_verified": 2
+  },
+  {
+   "class": 3,
+   "m_table": 3,
+   "g_tex": "2c_0",
+   "ells_tex": [
+    "r_0-c_0",
+    "r_1-c_0",
+    "r_2-c_0"
+   ],
+   "parsed_g": {
+    "1": 0,
+    "r0": 0,
+    "r1": 0,
+    "r2": 0,
+    "c0": 2,
+    "c1": 0,
+    "c2": 0
+   },
+   "parsed_ells": [
+    {
+     "1": 0,
+     "r0": 1,
+     "r1": 0,
+     "r2": 0,
+     "c0": -1,
+     "c1": 0,
+     "c2": 0
+    },
+    {
+     "1": 0,
+     "r0": 0,
+     "r1": 1,
+     "r2": 0,
+     "c0": -1,
+     "c1": 0,
+     "c2": 0
+    },
+    {
+     "1": 0,
+     "r0": 0,
+     "r1": 0,
+     "r2": 1,
+     "c0": -1,
+     "c1": 0,
+     "c2": 0
+    }
+   ],
+   "scenario_2532": {
+    "n_deterministic": 288,
+    "min_value": 0,
+    "valid": true,
+    "n_saturating": 120,
+    "affine_rank_saturating": 28,
+    "dimension_D": 29,
+    "is_facet": true,
+    "indispensable_settings": [
+     1,
+     2,
+     3
+    ],
+    "value_histogram": [
+     [
+      0,
+      120
+     ],
+     [
+      1,
+      144
+     ],
+     [
+      2,
+      24
+     ]
+    ]
+   },
+   "scenario_2m32": {
+    "m": 3,
+    "n_deterministic": 72,
+    "dimension_D": 19,
+    "valid": true,
+    "n_saturating": 30,
+    "affine_rank_saturating": 18,
+    "is_facet": true
+   },
+   "m_verified": 3
+  },
+  {
+   "class": 4,
+   "m_table": 3,
+   "g_tex": "2r_1+r_2",
+   "ells_tex": [
+    "1-r_2-c_0",
+    "r_0-r_1+c_1-c_2",
+    "r_0-r_1-c_1+c_2"
+   ],
+   "parsed_g": {
+    "1": 0,
+    "r0": 0,
+    "r1": 2,
+    "r2": 1,
+    "c0": 0,
+    "c1": 0,
+    "c2": 0
+   },
+   "parsed_ells": [
+    {
+     "1": 1,
+     "r0": 0,
+     "r1": 0,
+     "r2": -1,
+     "c0": -1,
+     "c1": 0,
+     "c2": 0
+    },
+    {
+     "1": 0,
+     "r0": 1,
+     "r1": -1,
+     "r2": 0,
+     "c0": 0,
+     "c1": 1,
+     "c2": -1
+    },
+    {
+     "1": 0,
+     "r0": 1,
+     "r1": -1,
+     "r2": 0,
+     "c0": 0,
+     "c1": -1,
+     "c2": 1
+    }
+   ],
+   "scenario_2532": {
+    "n_deterministic": 288,
+    "min_value": 0,
+    "valid": true,
+    "n_saturating": 80,
+    "affine_rank_saturating": 28,
+    "dimension_D": 29,
+    "is_facet": true,
+    "indispensable_settings": [
+     1,
+     2,
+     3
+    ],
+    "value_histogram": [
+     [
+      0,
+      80
+     ],
+     [
+      1,
+      112
+     ],
+     [
+      2,
+      64
+     ],
+     [
+      3,
+      32
+     ]
+    ]
+   },
+   "scenario_2m32": {
+    "m": 3,
+    "n_deterministic": 72,
+    "dimension_D": 19,
+    "valid": true,
+    "n_saturating": 20,
+    "affine_rank_saturating": 18,
+    "is_facet": true
+   },
+   "m_verified": 3
+  },
+  {
+   "class": 5,
+   "m_table": 3,
+   "g_tex": "c_0",
+   "ells_tex": [
+    "1-r_0-c_0",
+    "1-r_1-c_0",
+    "1-r_2-c_0"
+   ],
+   "parsed_g": {
+    "1": 0,
+    "r0": 0,
+    "r1": 0,
+    "r2": 0,
+    "c0": 1,
+    "c1": 0,
+    "c2": 0
+   },
+   "parsed_ells": [
+    {
+     "1": 1,
+     "r0": -1,
+     "r1": 0,
+     "r2": 0,
+     "c0": -1,
+     "c1": 0,
+     "c2": 0
+    },
+    {
+     "1": 1,
+     "r0": 0,
+     "r1": -1,
+     "r2": 0,
+     "c0": -1,
+     "c1": 0,
+     "c2": 0
+    },
+    {
+     "1": 1,
+     "r0": 0,
+     "r1": 0,
+     "r2": -1,
+     "c0": -1,
+     "c1": 0,
+     "c2": 0
+    }
+   ],
+   "scenario_2532": {
+    "n_deterministic": 288,
+    "min_value": 0,
+    "valid": true,
+    "n_saturating": 96,
+    "affine_rank_saturating": 28,
+    "dimension_D": 29,
+    "is_facet": true,
+    "indispensable_settings": [
+     1,
+     2,
+     3
+    ],
+    "value_histogram": [
+     [
+      0,
+      96
+     ],
+     [
+      1,
+      144
+     ],
+     [
+      2,
+      48
+     ]
+    ]
+   },
+   "scenario_2m32": {
+    "m": 3,
+    "n_deterministic": 72,
+    "dimension_D": 19,
+    "valid": true,
+    "n_saturating": 24,
+    "affine_rank_saturating": 18,
+    "is_facet": true
+   },
+   "m_verified": 3
+  },
+  {
+   "class": 6,
+   "m_table": 4,
+   "g_tex": "2c_0+c_1",
+   "ells_tex": [
+    "-r_0+c_2",
+    "1-r_1-c_1",
+    "r_0-r_2-c_0+c_2",
+    "r_2-c_0"
+   ],
+   "parsed_g": {
+    "1": 0,
+    "r0": 0,
+    "r1": 0,
+    "r2": 0,
+    "c0": 2,
+    "c1": 1,
+    "c2": 0
+   },
+   "parsed_ells": [
+    {
+     "1": 0,
+     "r0": -1,
+     "r1": 0,
+     "r2": 0,
+     "c0": 0,
+     "c1": 0,
+     "c2": 1
+    },
+    {
+     "1": 1,
+     "r0": 0,
+     "r1": -1,
+     "r2": 0,
+     "c0": 0,
+     "c1": -1,
+     "c2": 0
+    },
+    {
+     "1": 0,
+     "r0": 1,
+     "r1": 0,
+     "r2": -1,
+     "c0": -1,
+     "c1": 0,
+     "c2": 1
+    },
+    {
+     "1": 0,
+     "r0": 0,
+     "r1": 0,
+     "r2": 1,
+     "c0": -1,
+     "c1": 0,
+     "c2": 0
+    }
+   ],
+   "scenario_2532": {
+    "n_deterministic": 288,
+    "min_value": 0,
+    "valid": true,
+    "n_saturating": 72,
+    "affine_rank_saturating": 28,
+    "dimension_D": 29,
+    "is_facet": true,
+    "indispensable_settings": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "value_histogram": [
+     [
+      0,
+      72
+     ],
+     [
+      1,
+      120
+     ],
+     [
+      2,
+      72
+     ],
+     [
+      3,
+      24
+     ]
+    ]
+   },
+   "scenario_2m32": {
+    "m": 4,
+    "n_deterministic": 144,
+    "dimension_D": 24,
+    "valid": true,
+    "n_saturating": 36,
+    "affine_rank_saturating": 23,
+    "is_facet": true
+   },
+   "m_verified": 4
+  },
+  {
+   "class": 7,
+   "m_table": 4,
+   "g_tex": "1-r_0",
+   "ells_tex": [
+    "1-r_1-c_0",
+    "1-r_2-c_0",
+    "r_0-c_1",
+    "r_0-c_2"
+   ],
+   "parsed_g": {
+    "1": 1,
+    "r0": -1,
+    "r1": 0,
+    "r2": 0,
+    "c0": 0,
+    "c1": 0,
+    "c2": 0
+   },
+   "parsed_ells": [
+    {
+     "1": 1,
+     "r0": 0,
+     "r1": -1,
+     "r2": 0,
+     "c0": -1,
+     "c1": 0,
+     "c2": 0
+    },
+    {
+     "1": 1,
+     "r0": 0,
+     "r1": 0,
+     "r2": -1,
+     "c0": -1,
+     "c1": 0,
+     "c2": 0
+    },
+    {
+     "1": 0,
+     "r0": 1,
+     "r1": 0,
+     "r2": 0,
+     "c0": 0,
+     "c1": -1,
+     "c2": 0
+    },
+    {
+     "1": 0,
+     "r0": 1,
+     "r1": 0,
+     "r2": 0,
+     "c0": 0,
+     "c1": 0,
+     "c2": -1
+    }
+   ],
+   "scenario_2532": {
+    "n_deterministic": 288,
+    "min_value": 0,
+    "valid": true,
+    "n_saturating": 80,
+    "affine_rank_saturating": 28,
+    "dimension_D": 29,
+    "is_facet": true,
+    "indispensable_settings": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "value_histogram": [
+     [
+      0,
+      80
+     ],
+     [
+      1,
+      136
+     ],
+     [
+      2,
+      64
+     ],
+     [
+      3,
+      8
+     ]
+    ]
+   },
+   "scenario_2m32": {
+    "m": 4,
+    "n_deterministic": 144,
+    "dimension_D": 24,
+    "valid": true,
+    "n_saturating": 40,
+    "affine_rank_saturating": 23,
+    "is_facet": true
+   },
+   "m_verified": 4
+  },
+  {
+   "class": 8,
+   "m_table": 4,
+   "g_tex": "1",
+   "ells_tex": [
+    "-r_0+c_0",
+    "-r_1+c_1",
+    "r_0-c_1",
+    "r_1-c_0"
+   ],
+   "parsed_g": {
+    "1": 1,
+    "r0": 0,
+    "r1": 0,
+    "r2": 0,
+    "c0": 0,
+    "c1": 0,
+    "c2": 0
+   },
+   "parsed_ells": [
+    {
+     "1": 0,
+     "r0": -1,
+     "r1": 0,
+     "r2": 0,
+     "c0": 1,
+     "c1": 0,
+     "c2": 0
+    },
+    {
+     "1": 0,
+     "r0": 0,
+     "r1": -1,
+     "r2": 0,
+     "c0": 0,
+     "c1": 1,
+     "c2": 0
+    },
+    {
+     "1": 0,
+     "r0": 1,
+     "r1": 0,
+     "r2": 0,
+     "c0": 0,
+     "c1": -1,
+     "c2": 0
+    },
+    {
+     "1": 0,
+     "r0": 0,
+     "r1": 1,
+     "r2": 0,
+     "c0": -1,
+     "c1": 0,
+     "c2": 0
+    }
+   ],
+   "scenario_2532": {
+    "n_deterministic": 288,
+    "min_value": 0,
+    "valid": true,
+    "n_saturating": 64,
+    "affine_rank_saturating": 28,
+    "dimension_D": 29,
+    "is_facet": true,
+    "indispensable_settings": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "value_histogram": [
+     [
+      0,
+      64
+     ],
+     [
+      1,
+      160
+     ],
+     [
+      2,
+      64
+     ]
+    ]
+   },
+   "scenario_2m32": {
+    "m": 4,
+    "n_deterministic": 144,
+    "dimension_D": 24,
+    "valid": true,
+    "n_saturating": 32,
+    "affine_rank_saturating": 23,
+    "is_facet": true
+   },
+   "m_verified": 4
+  },
+  {
+   "class": 9,
+   "m_table": 5,
+   "g_tex": "1-r_0",
+   "ells_tex": [
+    "1-r_1-c_0",
+    "1-r_1-c_1",
+    "1-r_2-c_0",
+    "1-r_2-c_1",
+    "r_0-c_2"
+   ],
+   "parsed_g": {
+    "1": 1,
+    "r0": -1,
+    "r1": 0,
+    "r2": 0,
+    "c0": 0,
+    "c1": 0,
+    "c2": 0
+   },
+   "parsed_ells": [
+    {
+     "1": 1,
+     "r0": 0,
+     "r1": -1,
+     "r2": 0,
+     "c0": -1,
+     "c1": 0,
+     "c2": 0
+    },
+    {
+     "1": 1,
+     "r0": 0,
+     "r1": -1,
+     "r2": 0,
+     "c0": 0,
+     "c1": -1,
+     "c2": 0
+    },
+    {
+     "1": 1,
+     "r0": 0,
+     "r1": 0,
+     "r2": -1,
+     "c0": -1,
+     "c1": 0,
+     "c2": 0
+    },
+    {
+     "1": 1,
+     "r0": 0,
+     "r1": 0,
+     "r2": -1,
+     "c0": 0,
+     "c1": -1,
+     "c2": 0
+    },
+    {
+     "1": 0,
+     "r0": 1,
+     "r1": 0,
+     "r2": 0,
+     "c0": 0,
+     "c1": 0,
+     "c2": -1
+    }
+   ],
+   "scenario_2532": {
+    "n_deterministic": 288,
+    "min_value": 0,
+    "valid": true,
+    "n_saturating": 50,
+    "affine_rank_saturating": 28,
+    "dimension_D": 29,
+    "is_facet": true,
+    "indispensable_settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "value_histogram": [
+     [
+      0,
+      50
+     ],
+     [
+      1,
+      120
+     ],
+     [
+      2,
+      92
+     ],
+     [
+      3,
+      24
+     ],
+     [
+      4,
+      2
+     ]
+    ]
+   },
+   "scenario_2m32": {
+    "m": 5,
+    "n_deterministic": 288,
+    "dimension_D": 29,
+    "valid": true,
+    "n_saturating": 50,
+    "affine_rank_saturating": 28,
+    "is_facet": true
+   },
+   "m_verified": 5
+  },
+  {
+   "class": 10,
+   "m_table": 5,
+   "g_tex": "1+r-c",
+   "ells_tex": [
+    "-r_1+c_1",
+    "-r_1+c_2",
+    "-r_2+c_1",
+    "-r_2+c_2",
+    "r+c-1"
+   ],
+   "parsed_g": {
+    "1": 1,
+    "r0": 0,
+    "r1": 1,
+    "r2": 1,
+    "c0": 0,
+    "c1": -1,
+    "c2": -1
+   },
+   "parsed_ells": [
+    {
+     "1": 0,
+     "r0": 0,
+     "r1": -1,
+     "r2": 0,
+     "c0": 0,
+     "c1": 1,
+     "c2": 0
+    },
+    {
+     "1": 0,
+     "r0": 0,
+     "r1": -1,
+     "r2": 0,
+     "c0": 0,
+     "c1": 0,
+     "c2": 1
+    },
+    {
+     "1": 0,
+     "r0": 0,
+     "r1": 0,
+     "r2": -1,
+     "c0": 0,
+     "c1": 1,
+     "c2": 0
+    },
+    {
+     "1": 0,
+     "r0": 0,
+     "r1": 0,
+     "r2": -1,
+     "c0": 0,
+     "c1": 0,
+     "c2": 1
+    },
+    {
+     "1": -1,
+     "r0": 0,
+     "r1": 1,
+     "r2": 1,
+     "c0": 0,
+     "c1": 1,
+     "c2": 1
+    }
+   ],
+   "scenario_2532": {
+    "n_deterministic": 288,
+    "min_value": 0,
+    "valid": true,
+    "n_saturating": 64,
+    "affine_rank_saturating": 28,
+    "dimension_D": 29,
+    "is_facet": true,
+    "indispensable_settings": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "value_histogram": [
+     [
+      0,
+      64
+     ],
+     [
+      1,
+      128
+     ],
+     [
+      2,
+      80
+     ],
+     [
+      3,
+      16
+     ]
+    ]
+   },
+   "scenario_2m32": {
+    "m": 5,
+    "n_deterministic": 288,
+    "dimension_D": 29,
+    "valid": true,
+    "n_saturating": 64,
+    "affine_rank_saturating": 28,
+    "is_facet": true
+   },
+   "m_verified": 5
+  }
+ ],
+ "t0_pass": true
+}

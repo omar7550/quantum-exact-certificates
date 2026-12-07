@@ -1,0 +1,448 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=1.5em
+
+\newcommand{\ind}[1]{\mathbf{1}[#1]}
+\newcommand{\Lloc}{\mathcal{L}}
+\newcommand{\Naff}{\mathcal{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newtheorem{theorem}{Theorem}[section]
+
+\title{Quantum bounds for the facet classes of the $(2,5,3,2)$ Bell scenario and a five-setting quantum behaviour}
+\author{Omar Mohamed\\[3pt]
+{\normalsize Department of Electrical Engineering, The City College of New York (CUNY)}\\
+{\normalsize New York, NY, USA}\\
+{\normalsize \texttt{omohame004@citymail.cuny.edu}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the nine nontrivial facet classes of $(2,5,3,2)$ classified by Zambrini Cruzeiro and Gisin (arXiv:2611.37893v1), we determine the quantum minimum exactly for seven classes and give certified two-sided bounds for the other two.
+The minimum is $(1-\sqrt{2})/2$ for class~2 and $1-\sqrt{2}$ for classes~4, 6, 8 and~10, proved by two-qubit strategies and sum-of-squares certificates over $\Q(\sqrt{2})$, and $(6-4\sqrt{6})/15$ for classes~3 and~5, proved by a two-qutrit strategy over $\Q(\sqrt{6})(\sqrt{4-\sqrt{6}})$ and a certificate over $\Q(\sqrt{6})$; every certificate holds for every commuting-operator behaviour.
+For classes~7 and~9, rational strategies and certificates give intervals of widths $1.0\times 10^{-9}$ and $6.9\times 10^{-8}$.
+Classes~3 and~5 are, up to relabelling, the two output liftings of a facet inequality of Pironio, studied by Brunner et al.\ as a dimension witness, whose maximal quantum violation, $(4\sqrt{6}-6)/15 = 0.253197\ldots$ by this result, had been published as the numerical value $0.2532$, which two rows named after the inequality also carry in tables of Jesus and Zambrini Cruzeiro (Phys.\ Rev.\ A \textbf{108}, 052220 (2023)); we found no closed form in the sources we checked.
+From class~10 we construct a quantum behaviour that violates this five-setting facet while each of its five four-setting restrictions has an explicit rational local decomposition; this answers positively, for $(2,5,3,2)$, the quantum question raised in Sections~2 and~11 of arXiv:2611.37893v1.
+We also prove that, in any scenario $(X,K,A,B)$ with $K\geq 2$, a facet with all $K$ Bob settings indispensable that has a quantum violation yields a quantum behaviour that is nonlocal while its restriction to every nonempty proper subset of Bob's settings is local.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+In a bipartite Bell scenario $(X,Y,A,B)$, Alice has $X$ measurement settings with $A$ outcomes each and Bob has $Y$ settings with $B$ outcomes each.
+We consider two ternary measurements for Alice ($X=2$, $A=3$) and $Y$ binary measurements for Bob ($B=2$), focusing on $(2,5,3,2)$.
+
+In~\cite{ZambriniCruzeiroGisin}, Zambrini Cruzeiro and Gisin proved that for all finite $X,A,B\geq 2$, every facet of the local polytope $\Lloc^{A,B}_{X,Y}$ is an input lifting of a facet using at most $K = A^X - X(A-1)$ Bob settings, and constructed facets with all $K$ settings indispensable (Theorem~1).
+For $(2,Y,3,2)$, the cutoff is $K=5$.
+Their complete facet enumerations for $Y=5$ and $Y=6$ (Section~8.6 and Table~2 of~\cite{ZambriniCruzeiroGisin}) give ten facet classes of $(2,5,3,2)$ up to relabellings---positivity and nine nontrivial classes, with $1,1,3,3,2$ classes having $m=1,2,3,4,5$ indispensable Bob settings---and hence exactly ten classes for every $Y\geq 5$; the five classes at $Y=3$ agree with the enumeration of Cope and Colbeck~\cite{CopeColbeck}.
+
+Theorem~1(3) and Section~10 of~\cite{ZambriniCruzeiroGisin} show that $K$ Bob settings are necessary in the nonsignalling set, leaving the quantum case open.
+At the end of Section~2 of~\cite{ZambriniCruzeiroGisin}, the authors write:
+\begin{quote}
+``This leaves open whether, for every choice of $X,A,B\geq 2$, there exists a quantum behavior that is nonlocal with all $K$ of Bob's settings but becomes local whenever any one of those settings is removed.''
+\end{quote}
+In Section~11 of~\cite{ZambriniCruzeiroGisin}, they restate the question:
+\begin{quote}
+``For each fixed $X,A,B\geq 2$, does the $(X,K,A,B)$ scenario admit a nonlocal quantum behavior that becomes local whenever any one of Bob's settings is removed? Our nonsignalling construction does not settle this question in general.''
+\end{quote}
+
+These questions relate to two IQOQI Open Quantum Problems~\cite{OQP}: Problem~1 (``All the Bell inequalities''), which asks for the linear inequalities that characterise the existence of a joint probability distribution for all variables of a correlation experiment, and Problem~26.B, which asks whether every proper Bell inequality---a tight inequality for local correlations that does not follow from positivity and no-signalling---can be violated by quantum correlations.
+The problem page records a negative answer to Problem~26.B for more than two parties; for two parties, Ramanathan~\cite{Ramanathan} showed that all facet Bell inequalities are violated by almost-quantum correlations.
+
+This note gives three results.
+(i)~The quantum minimum of $F$ is proved exactly for seven of the nine nontrivial classes: over $\Q(\sqrt{2})$ for classes~2, 4, 6, 8 and~10, where it is $(1-\sqrt{2})/2$ for class~2 and $1-\sqrt{2}$ for the other four (Section~\ref{sec:exact}), and over $\Q(\sqrt{6})$ and its extension $\Q(\sqrt{6})(\sqrt{4-\sqrt{6}})$ for classes~3 and~5, where it is $(6-4\sqrt{6})/15$ (Section~\ref{sec:class35}).
+For classes~7 and~9 the minimum is not determined, and we give certified two-sided rational intervals (Section~\ref{sec:intervals}).
+In particular, all nine nontrivial classes admit quantum violations.
+(ii)~Classes~3 and~5 are, up to relabelling, the two output liftings of a facet inequality of Pironio~\cite{Pironio2014}, studied as a dimension witness by Brunner et al.~\cite{BrunnerEtAl2008}, whose maximal quantum violation was computed numerically as $0.2532$~\cite{BrunnerEtAl2008,NPA2008} and is listed for two rows named after it by Jesus and Zambrini Cruzeiro~\cite{JesusZambriniCruzeiro2023}; in the normalisation of $F$, where this value reads $-0.2532$, its closed form is $(6-4\sqrt{6})/15$, which we did not find in the sources we checked (Section~\ref{sec:class35}).
+(iii)~We construct an explicit quantum behaviour in $(2,5,3,2)$ that violates the class-10 five-setting facet while all five of its four-setting restrictions admit explicit rational local decompositions (Section~\ref{sec:result2}), and we prove that the same construction works, in any scenario $(X,K,A,B)$ with $K\geq 2$, for every facet with all $K$ Bob settings indispensable that has a quantum violation (Theorem~\ref{thm:general}).
+
+\section{Conventions and baseline checks}
+\label{sec:conventions}
+
+\paragraph{Facets and class numbering.}
+We follow Table~2 (Section~8.6) of version~1 of~\cite{ZambriniCruzeiroGisin}, including its numbering of the classes.
+With $r_i = \ind{\alpha_1 = i}$, $c_j = \ind{\alpha_2 = j}$ ($i,j \in \{0,1,2\}$), $r = r_1 + r_2$, and $c = c_1 + c_2$, a row $(g;\ell_1,\ldots,\ell_m)$ denotes
+\begin{equation}
+  F(\alpha,\bm b) = g(\alpha) + \sum_{y=1}^{m} b_y \ell_y(\alpha) \geq 0,
+  \label{eq:facetform}
+\end{equation}
+where $b_y r_i$ contributes $p(i,1|1,y)$, $b_y c_j$ contributes $p(j,1|2,y)$, and single-party terms give the corresponding marginals.
+The local minimum is $0$, and a quantum violation is $F < 0$.
+Class~1 is positivity ($m=1$); class~2 is a lifted CHSH inequality ($m=2$); classes~3--5 have $m=3$, classes~6--8 have $m=4$, and classes~9--10 have $m=5$.
+
+\paragraph{Evidence classes.}
+We keep four evidence classes separate: (i)~\emph{proved in exact arithmetic}, checked from the accompanying data by exact-arithmetic scripts without floating-point steps, over $\Q$, over $\Q(\sqrt{2})$, or over $\Q(\sqrt{6})$ and $\Q(\sqrt{6})(\sqrt{4-\sqrt{6}})$; (ii)~\emph{numerical evidence only}, floating-point or high-precision solver output, used solely to locate candidates and never as proof; (iii)~\emph{published by others}, with the status that the source gives it; and (iv)~Theorem~\ref{thm:general}, established by a complete written proof that is not machine-checked.
+A statement of class~(i) about a quantum minimum is of one of two kinds: \emph{proved exactly over a number field}, when an exact strategy and an exact certificate over that field give the same number, so that the minimum is determined; or a \emph{certified rational interval}, when a rational strategy value and a rational certificate bound enclose the minimum, which is then not determined.
+
+\paragraph{Baseline facet verification.}
+Checked in exact rational arithmetic: each of the ten rows of Table~2 of~\cite{ZambriniCruzeiroGisin} is valid on the $288$ deterministic strategies of $(2,5,3,2)$, and its saturating strategies have affine rank $28 = D - 1$, where $D = 29$ is the dimension of the local polytope, so each row defines a facet of $(2,5,3,2)$; restricted to its $m$ indispensable settings, each row also defines a facet of $(2,m,3,2)$.
+The counts by $m = 1,2,3,4,5$ are $1,1,3,3,2$, and classes~9 and~10 have $50$ and $64$ saturating strategies, matching Section~8.6 of~\cite{ZambriniCruzeiroGisin}.
+The ten rows have pairwise distinct normalised value histograms over the $288$ deterministic strategies, hence are pairwise inequivalent under relabellings.
+Restricted to Bob's settings $1,2,3$, classes~1--5 have orbits of sizes $36,216,288,432,288$ (total $1260$) under the $3456$ relabellings of $(2,3,3,2)$, matching Table~III of~\cite{CopeColbeck}, with classes~3, 4, 5 equivalent to $I^2_{2332}$, $I^3_{2332}$, $I^1_{2332}$, respectively.
+
+\paragraph{Quantum behaviours.}
+Finite-dimensional quantum behaviours have the form $p(a,b|x,y) = \langle \psi | A^x_a \otimes B^y_b | \psi \rangle$ with projective measurements $\{A^x_a\}_{a=0}^2$ and $\{B^y_b\}_{b=0}^1$, which by purification and Naimark dilation covers all finite-dimensional quantum behaviours (including mixed states and general measurements); below, a quantum behaviour is a finite-dimensional one.
+Our sum-of-squares lower-bound certificates, over $\Q$, over $\Q(\sqrt{2})$ and over $\Q(\sqrt{6})$, use only the projector relations and commutation between Alice's and Bob's operators, so every certified lower bound holds for every commuting-operator behaviour, while the achievable strategies are finite-dimensional.
+
+\section{Result 1: Quantum minima of the nine nontrivial classes}
+\label{sec:result1}
+
+Table~\ref{tab:bounds} gives, for each nontrivial class (classes~2--10) of Table~2 of~\cite{ZambriniCruzeiroGisin}, either the exact quantum minimum of $F$ (part~a, seven classes) or a certified rational interval that contains it (part~b, two classes).
+All entries of Table~\ref{tab:bounds} are proved in exact arithmetic, and every lower bound in it holds for every commuting-operator behaviour.
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\textit{(a) Quantum minimum proved exactly over a number field}\\[3pt]
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrcccccc@{}}
+\toprule
+Class & $m$ & Quantum minimum of $F$ & Field & Strategy dims & Certificate level & Gram size & Gram rank \\
+\midrule
+2  & 2 & $(1-\sqrt{2})/2$   & $\Q(\sqrt{2})$ & $2{\times}2$ & $1{+}A{+}B$      & 7  & 2  \\
+3  & 3 & $(6-4\sqrt{6})/15$ & \multicolumn{5}{c}{as class~5, through the equality of Section~\ref{sec:class35}} \\
+4  & 3 & $1-\sqrt{2}$       & $\Q(\sqrt{2})$ & $2{\times}2$ & $1{+}A{+}B{+}AB$ & 20 & 16 \\
+5  & 3 & $(6-4\sqrt{6})/15$ & $\Q(\sqrt{6})^{\ast}$ & $3{\times}3$ & $1{+}A{+}B{+}AB{+}AAB$ & 28 & 19 \\
+6  & 4 & $1-\sqrt{2}$       & $\Q(\sqrt{2})$ & $2{\times}2$ & $1{+}A{+}B{+}AB$ & 25 & 21 \\
+8  & 4 & $1-\sqrt{2}$       & $\Q(\sqrt{2})$ & $2{\times}2$ & $1{+}A{+}B{+}AB$ & 25 & 21 \\
+10 & 5 & $1-\sqrt{2}$       & $\Q(\sqrt{2})$ & $2{\times}2$ & $1{+}A{+}B{+}AB$ & 30 & 26 \\
+\bottomrule
+\end{tabular}\\[2pt]
+{\scriptsize $^{\ast}$Certificate over $\Q(\sqrt{6})$; the entries of the strategy lie in $\Q(\sqrt{6})(\sqrt{4-\sqrt{6}})$.}
+
+\vspace{8pt}
+\textit{(b) Certified rational interval (minimum not determined)}\\[3pt]
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrcccl rr@{}}
+\toprule
+Class & $m$ & Achievable $F$ (UB) & Certified $\lambda$ (LB) & Gap & NPA basis & Gram & Dims \\
+\midrule
+7  & 4 & $-0.306279983159$ & $-0.306279984155$ & $1.0\times 10^{-9}$ & $1{+}A{+}B{+}AA{+}AB{+}BB$ & 125 & $5{\times}5$ \\
+   &   &                   &                   &                     & ${}{+}AAB{+}ABB$ & & \\
+9  & 5 & $-0.414222860662$ & $-0.414222930000$ & $6.9\times 10^{-8}$ & $1{+}A{+}B{+}AA{+}AB{+}BB$ & 194 & $6{\times}6$ \\
+   &   &                   &                   &                     & ${}{+}AAB{+}ABB{+}AAA$ & & \\
+\bottomrule
+\end{tabular}
+\caption{Quantum minimum of $F$ for classes~2--10 of Table~2 of~\cite{ZambriniCruzeiroGisin} ($m$: indispensable Bob settings); every lower bound holds for every commuting-operator behaviour. (a)~A strategy with entries in the given field attains the value, and a sum-of-squares certificate at the given level, whose Gram matrix has the given size and rank, proves that it is a lower bound (Sections~\ref{sec:exact} and~\ref{sec:class35}). (b)~Achievable values $F$ of rational strategies are rounded \emph{up} (toward $+\infty$) and certified lower bounds $\lambda$ are rounded \emph{down} (toward $-\infty$) to 12 decimal places, so each displayed interval contains the exact rational interval; gaps $F-\lambda$ are rounded to two significant digits. Exact values are in the accompanying data.}
+\label{tab:bounds}
+\end{table}
+
+\subsection{Seven minima proved exactly over number fields}
+\label{sec:exact}
+
+For each of classes~2, 4, 6, 8 and~10, a two-qubit strategy with entries in $\Q(\sqrt{2})$ (the maximally entangled state, proportional to $|00\rangle+|11\rangle$, and real projective measurements whose rank-one projectors point at multiples of $\pi/8$, the other projectors being $0$ or the identity) is checked to be projective, and its value of $F$ is computed exactly in the field: it is $(1-\sqrt{2})/2$ for class~2 and $1-\sqrt{2}$ for classes~4, 6, 8 and~10.
+A sum-of-squares certificate over $\Q(\sqrt{2})$, at the level of Table~\ref{tab:bounds}(a), proves $F\geq\lambda$ for every commuting-operator behaviour, with $\lambda$ equal to the same number.
+For each of the five classes the strategy value equals the certificate bound exactly, so the quantum minimum of $F$ is the number in Table~\ref{tab:bounds}(a); these five minima are proved exactly over the number field $\Q(\sqrt{2})$.
+The certified rational intervals obtained for the same five classes in the first stage of this work, by the method of Section~\ref{sec:intervals}, contain these values (checked exactly by comparing squares).
+Classes~5 and~3 are treated in Section~\ref{sec:class35}.
+
+\emph{Class~2 baseline.} Class~2 is a CHSH inequality with Alice's three outcomes grouped into two. Its row reads $F = 1 - c + b_1(-r + c) + b_2(r + c - 1)$, where in this paragraph only $r$ stands for $r_0$ and $c$ for $1 - c_0$; with the signs $A_1 = 1 - 2r$, $A_2 = 1 - 2c$ and $B_y = 1 - 2b_y$, the identity $4F = 2 - A_1 B_1 + A_2 B_1 + A_1 B_2 + A_2 B_2$ (Section~8.5, Eqs.~(103) and~(104) of~\cite{ZambriniCruzeiroGisin}) and Tsirelson's bound $2\sqrt{2}$~\cite{Cirelson} (published by others) give the quantum minimum $(1-\sqrt{2})/2$, which our exact result for class~2 reproduces. The certified rational interval $[-0.207106792000,\,-0.207106781185]$ obtained for class~2 in the first stage (endpoints rounded outward) also contains $(1-\sqrt{2})/2$ (checked exactly by comparing squares).
+
+\subsection{Two certified rational intervals}
+\label{sec:intervals}
+
+For classes~7 and~9, the quantum minimum is not determined, and no exact value is claimed for either class.
+Table~\ref{tab:bounds}(b) gives the value $F(p)$ of a finite-dimensional rational projective strategy (an upper bound on $\min F$) and a certified lower bound $F \geq \lambda$ valid for every commuting-operator behaviour, both proved in exact arithmetic (Section~\ref{sec:methods}); exact rational numerators and denominators are in the accompanying data.
+No endpoint in Table~\ref{tab:bounds}(b) is claimed to be a closed form or to attain the quantum minimum.
+
+\begin{enumerate}
+  \item \emph{All nine nontrivial classes admit quantum violations.} Each of classes~2--10 has an explicit finite-dimensional strategy with $F < 0$ (Table~\ref{tab:bounds}). Since relabellings and input liftings preserve quantum violations, conditional on the completeness of the classification in~\cite{ZambriniCruzeiroGisin} (published by others: Theorem~1 and Section~8.6), every facet of $(2,Y,3,2)$ other than positivity is violated by quantum correlations for every number $Y$ of Bob settings.
+  \item \emph{Class~9 strictly below $1-\sqrt{2}$.} For class~9, the $6\times 6$ strategy of Table~\ref{tab:bounds}(b) achieves a rational value strictly below $1-\sqrt{2}$ (checked exactly by comparing squares), so the quantum minimum of class~9 is strictly below $1-\sqrt{2}$.
+\end{enumerate}
+
+\subsection{Classes 3 and 5: the exact minimum and published work}
+\label{sec:class35}
+
+\paragraph{Equal quantum minima.}
+Write $F_3$ and $F_5$ for the rows of classes~3 and~5; both use Alice's second setting only through the indicator $c_0$.
+Let $T$ be the local post-processing that relabels the outcomes of Alice's second setting as $0\mapsto 1$, $1\mapsto 0$, $2\mapsto 0$ (so that $c_0$ becomes $1-c_0$) and flips Bob's outcomes at settings~1, 2 and~3; since the new projectors are sums of the old ones on the same Hilbert space, it maps quantum behaviours to quantum behaviours of the same dimensions, and commuting-operator behaviours to commuting-operator ones.
+Both $F_5(T(p))$ and $F_3(p)$ are affine on the nonsignalling space, which the deterministic strategies span affinely, and they agree on all $288$ deterministic strategies (proved in exact arithmetic); hence $F_5(T(p)) = F_3(p)$ for every nonsignalling behaviour~$p$.
+In the same way, the reverse map $T'$, which is the same post-processing, gives $F_3(T'(p)) = F_5(p)$.
+Hence $\min F_5 \leq \min F_3 \leq \min F_5$: the quantum minima of classes~3 and~5 are equal, over finite-dimensional behaviours (as infima) and over commuting-operator behaviours.
+The two rows are inequivalent under relabellings (Section~\ref{sec:conventions}); $T$ is not a relabelling, since it merges outcomes~1 and~2 of Alice's second setting.
+
+\paragraph{The quantum minimum $(6-4\sqrt{6})/15$.}
+Let $K_1 = \Q(\sqrt{6})$ and $K_2 = K_1(\rho)$ with $\rho = \sqrt{4-\sqrt{6}}$ (arithmetic in Section~\ref{sec:methods}).
+The following strategy on $\C^3\otimes\C^3$ has entries in $K_2$: Alice's first setting measures the computational basis; her second setting has the projectors $J/3$, $0$ and $I-J/3$ for outcomes~0, 1 and~2, where $J$ is the $3\times 3$ all-ones matrix; the state is proportional to $\sum_{i,j}\Psi_{ij}\,|i\rangle|j\rangle$ with $\Psi = I + (\rho-1)J/3$; and Bob's outcome-1 projector at setting $y\in\{1,2,3\}$ projects onto $(1-g/3)(1,1,1) + g\,e_y$, where $g = 3\rho(\sqrt{6}-1)/5$ and $e_y$ is the $y$th unit vector (settings~4 and~5 do not enter $F_5$).
+It is checked to be projective, and its value $F_5 = (6-4\sqrt{6})/15$ is computed exactly in $K_2$.
+A sum-of-squares certificate over $K_1$ at level $1{+}A{+}B{+}AB{+}AAB$ (Gram size $28$, rank $19$), in the letters $A^1_1$, $A^1_2$, $C = A^2_0$ and $B_1, B_2, B_3$ ($F_5$ uses Alice's second setting only through outcome~0, and $C$ is a projector in every realisation), is checked exactly over $K_1$, both the identity~\eqref{eq:sos} and the positive semidefiniteness of $G$; it proves $F_5 \geq (6-4\sqrt{6})/15$ for every commuting-operator behaviour.
+Hence the quantum minimum of class~5,
+\begin{equation}
+  \min F_5 = \frac{6-4\sqrt{6}}{15} = -0.253197264742\ldots,
+  \label{eq:min35}
+\end{equation}
+is proved exactly over a number field and is attained by a $3\times 3$ strategy; by the equality above, the quantum minimum of class~3 is the same number, attained by the $3\times 3$ strategy obtained with $T'$.
+
+\paragraph{Relation to published work.}
+Classes~5 and~3 are known inequalities.
+In the scenario in which Alice has a binary setting~1 and a ternary setting~2 and Bob has three binary settings, with settings and outcomes labelled $1,2,\ldots$, Pironio~\cite{Pironio2014} found the facet
+\begin{equation}
+\begin{split}
+P_A(1|1)+P_B(1|1)+P_B(1|2)&-P(11|11)-P(11|12)-P(11|21)\\
+&-P(21|22)-P(11|13)+P(11|23)+P(21|23)\geq 0,
+\end{split}
+\label{eq:pironio}
+\end{equation}
+where $P(ab|xy)$ is the probability of outcomes $a$ for Alice and $b$ for Bob at settings $x$ and $y$ (Eq.~(3) of arXiv:1402.6914v2, the case $n=3$ of the family of its Eq.~(4)).
+Identify Pironio's Alice setting~1 with our setting~2, his outcome~1 with our outcome~0 and his outcome~2 with our outcomes~1 and~2 (an outcome lifting); his Alice setting~2 with our setting~1, his outcome~$k$ with our outcome~$k-1$; and his Bob setting~$y$ with our setting~$y$ ($y=1,2,3$), his outcome~1 with our outcome~1 and his outcome~2 with our outcome~0.
+Under this relabelling, with scale factor~$1$ and no added constant, $F_5$ equals the left-hand side of~\eqref{eq:pironio} on all $288$ deterministic strategies (checked in exact arithmetic), hence on the whole nonsignalling space; so does $F_3$ with the two outcomes of his Alice setting~1, and the two outcomes of each of his Bob settings, exchanged in this identification (checked in the same way): class~3 is the other output lifting.
+Of the $576$ maps of this form (either side of the lifting, any bijection of the ternary outcomes, any permutation of Bob's three settings, and either outcome assignment at each), exactly $6$ give the identity for class~5 and $6$ for class~3.
+For each class, the map from our behaviours to Pironio's sends quantum behaviours to quantum behaviours of the same dimensions, and every quantum behaviour of his scenario arises in this way (give our outcome~2 at Alice's setting~2 the zero projector), so $F_5$, $F_3$ and~\eqref{eq:pironio} have the same quantum minimum and the same two-qubit minimum, with projective or with general measurements.
+
+Brunner, Pironio, Ac\'in, Gisin, M\'ethot and Scarani~\cite{BrunnerEtAl2008}, using an early draft of~\cite{Pironio2014}, studied this inequality as a dimension witness.
+Their expression $E$ (Eq.~(5) of arXiv:0802.0760v2, labels $0,1,2$), taken with the constant term $-1$, equals $-F_5$ when their Alice settings~0 and~1 are our settings~2 and~1, their outcome~1 at Alice's setting~0 is our outcome~0 and their outcome~0 there is our outcomes~1 and~2, the outcomes of Alice's setting~1 are unchanged, and their Bob setting~$y$ is our setting~$y+1$ with the two outcomes exchanged (checked on all $288$ deterministic strategies; $6$ of the $576$ maps of the same form give this identity).\footnote{In arXiv:0802.0760v2 and in the published version (Phys.\ Rev.\ Lett.\ \textbf{100}, 210503, Eq.~(5)) the constant term of $E$ is printed as $+1$. The stated local bound $E\leq 0$ holds with the constant $-1$; with $+1$ one gets $E=2-F_5$, whose maximum over local behaviours is~$2$. Both identities were checked on all $288$ deterministic strategies.}
+They report the maximal quantum value $0.2532$ of $E$, found with the method of~\cite{NPA2007} and attained with a partially entangled state of two qutrits, and the maximal value $1/\sqrt{2}-1/2$ over two-qubit states and all measurements (published by others).
+In the normalisation of $F_5$, which is that of~\eqref{eq:pironio}, these values are $-0.2532$ and $(1-\sqrt{2})/2$; Pironio~\cite{Pironio2014} states them as $-0.2532$ and $-0.2071$.
+Navascu\'es, Pironio and Ac\'in~\cite{NPA2008} print $0.2532$ as the numerical upper bound on the violation of this inequality (that of~\cite{Pironio2014}, then in preparation, and of~\cite{BrunnerEtAl2008}) at the intermediate level $1{+}AB{+}AA'B$ of their hierarchy, equal up to numerical precision to the lower bound found numerically for qutrits (Table~2 of arXiv:0803.4290v1).
+Navascu\'es and V\'ertesi~\cite{NavascuesVertesi2015}, who recover the two-qubit value $(\sqrt{2}-1)/2$ to 8~digits with the roles of the parties exchanged, and Navascu\'es, Feix, Ara\'ujo and V\'ertesi~\cite{NFAV2015} quote $0.2532$ for the quantum maximum, attained with two qutrits.
+
+In Tables~X, XI and~XII of arXiv:2212.03212v3, Jesus and Zambrini Cruzeiro~\cite{JesusZambriniCruzeiro2023} give numerical quantum values (seesaw values for qubits, qutrits and ququarts, and level~2 of the NPA hierarchy) for the facet classes of the scenario $(3,3,3,2)$, with three ternary settings for Alice and three binary settings for Bob.
+Rows~2 and~3, both named $I_{[[2,3],[2,2,2]]}$ (matching Pironio's label $[(2\,3),(2\,2\,2)]$ for the scenario of~\eqref{eq:pironio}), have local bound $0.0$, seesaw value $0.2071$ for qubits and $0.2532$ for qutrits and ququarts, and NPA value $0.2532$; row~4, named $I_{2332}$, has $0.4142$ in all three tables.
+The coefficients of these rows are not displayed (the list of classes is stated to be that of Cope and Colbeck~\cite{CopeColbeck}); that rows~2 and~3 lift the same facets of $(2,3,3,2)$ as classes~3 and~5, and row~4 the same as class~4 ($I^3_{2332}$), are inferences from the names, not checked against coefficients.
+If they are right, the numerical value $0.4142$ of class~4 is published there as well, consistent with our exact minimum $1-\sqrt{2}$.
+
+\paragraph{What is new here.}
+We found no closed form for $0.2532$ in the sources we read~\cite{BrunnerEtAl2008,Pironio2014,NPA2008,NavascuesVertesi2015,NFAV2015,JesusZambriniCruzeiro2023}, nor did the other checks recorded in the accompanying data turn one up: a scan of the titles of the papers citing~\cite{BrunnerEtAl2008} and~\cite{Pironio2014} returned by the Semantic Scholar API ($17$ and $27$ records, an incomplete list), web searches for the decimal value and for the closed form (the latter without results), and searches of the GitHub issue tracker \texttt{the-omega-institute/trureturing}.
+Against these checks, and beyond the numerical values above and Tsirelson's bound for class~2, new here are the certified rational intervals (classes~3 to~10; those superseded by exact values are in the accompanying data) and the quantum minima determined over number fields for classes~3, 4, 5, 6, 8 and~10, the main new statement for classes~3 and~5 being the closed form~\eqref{eq:min35} of the value given in the literature as $0.2532$.
+That the quantum values of classes~3 and~5 are equal is not new as a numerical fact (both classes are output liftings of the same inequality, and the two rows $I_{[[2,3],[2,2,2]]}$ of~\cite{JesusZambriniCruzeiro2023} carry the same values); it is proved here exactly, by $T$ and $T'$.
+
+\section{Result 2: A five-setting quantum behaviour with local four-setting restrictions}
+\label{sec:result2}
+
+Let $F \geq 0$ be the class-10 facet of Table~2 (Section~8.5, Eq.~(107) of~\cite{ZambriniCruzeiroGisin}),
+\begin{equation}
+  F = 1 + r - c + b_1(-r_1 + c_1) + b_2(-r_1 + c_2) + b_3(-r_2 + c_1) + b_4(-r_2 + c_2) + b_5(r + c - 1) \geq 0,
+  \label{eq:class10}
+\end{equation}
+whose five Bob settings are all indispensable and which has $n = 64$ saturating deterministic strategies.
+Let $p_0$ be the uniform mixture of these $64$ strategies, let $q$ be the behaviour of the rational $2\times 2$ strategy for class~10 obtained in the first stage of this work, with $F(q) \leq -0.414213562371$ (rounded up to 12 decimal places; exact rational in the accompanying data), and set
+\begin{equation}
+  p_t = (1 - t)\,p_0 + t\,q, \qquad t = \frac{115909}{1000000}.
+  \label{eq:pt}
+\end{equation}
+
+\paragraph{Quantum realisation.}
+The behaviour $p_t$ is realised as a finite-dimensional quantum behaviour on $(\C^{64} \oplus \C^2) \otimes (\C^{64} \oplus \C^2)$ with block-diagonal state
+\begin{equation}
+  \rho_t = (1 - t)\,\frac{1}{64}\sum_{\lambda=1}^{64} |\lambda\rangle\langle\lambda| \otimes |\lambda\rangle\langle\lambda| \;\oplus\; t\,|\psi\rangle\langle\psi|.
+\end{equation}
+Here $|\psi\rangle \in \C^2 \otimes \C^2$ is the state of the $2\times 2$ strategy.
+On the $\C^{64}$ block, each party measures in the basis $\{|\lambda\rangle\}$ and outputs the deterministic answer of strategy~$\lambda$; on the $\C^2$ block, they measure the projectors of the $2\times 2$ strategy.
+
+\paragraph{Exact verification.}
+Proved in exact rational arithmetic from the explicit construction in the accompanying data:
+\begin{itemize}
+  \item $p_t$ is nonsignalling and satisfies $F(p_t) = t F(q) \leq -0.048011079800 < 0$ (rounded up to 12 decimal places; exact rational in the data), so $p_t$ is nonlocal.
+  \item Each of the five four-setting restrictions of $p_t$ is an explicit convex combination of $144$ deterministic strategies of $(2,4,3,2)$ with nonnegative rational weights summing to~$1$: for $\{1,2,3,4\}$, the smallest weight is at least $0.001201$ (rounded down to 6 decimal places); for $\{1,2,3,5\}$, $\{1,2,4,5\}$, $\{1,3,4,5\}$, and $\{2,3,4,5\}$, the smallest weight is at least $0.000325$ (rounded down to 6 decimal places). Hence all five restrictions are local.
+\end{itemize}
+
+\paragraph{Consequence for $(2,5,3,2)$.}
+For two ternary Alice settings and binary Bob outcomes---the $(2,5,3,2)$ scenario ($K=5$)---the question left open at the end of Section~2 and in Section~11 of~\cite{ZambriniCruzeiroGisin} has a positive answer: there is a quantum behaviour that is nonlocal with five Bob settings and local whenever any one of them is removed.
+This example establishes the answer for the $(2,5,3,2)$ scenario only; Section~\ref{sec:general} proves the construction in general.
+
+\section{Result 3: The general statement}
+\label{sec:general}
+
+We use the notation of Section~2 of~\cite{ZambriniCruzeiroGisin}.
+In the scenario $(X,K,A,B)$ with $K \geq 2$, let $\Naff$ be the nonsignalling affine space, of dimension $D$, and $\Lloc$ the local polytope; for a nonempty set $S$ of Bob's settings, $\pi_S$ is the restriction to the settings in~$S$, and $\Naff_S$, $\Lloc_S$ are the affine space and the local polytope of the restricted scenario.
+
+\begin{theorem}
+\label{thm:general}
+Let $F \geq 0$ be a facet inequality of $\Lloc$ with facet $\mathcal{T} = \{p \in \Lloc : F(p) = 0\}$ for which all $K$ Bob settings are indispensable, and let $q$ be a quantum behaviour with $F(q) < 0$.
+Then some quantum behaviour $p$ has $F(p) < 0$, hence is nonlocal, while $\pi_S(p) \in \Lloc_S$ for every nonempty proper subset $S$ of Bob's settings, in particular for every $S$ with $K-1$ settings.
+\end{theorem}
+
+\noindent\emph{Results of~\cite{ZambriniCruzeiroGisin} that are used.}
+(F1)~Section~2.1: the local polytope has dimension $D$ in the nonsignalling affine space, stated there with reference to Theorem~1 of Pironio~\cite{Pironio2005}; applied to the restricted scenario, this gives $\dim \Lloc_S = \dim \Naff_S$.
+(F2)~Section~2.2: the definitions of the input lifting $f(\pi_S(p))$ and of an indispensable setting (the functional cannot be written using only the other settings, even after using normalisation and nonsignalling).
+Elementary facts used besides: $\pi_S$ is affine and maps $\Naff$ into $\Naff_S$ and $\Lloc$ onto $\Lloc_S$ (a local model for $S$ extends to all settings by fixing the omitted outputs); quantum behaviours are nonsignalling (Section~2.2 of~\cite{ZambriniCruzeiroGisin}); and the quantum behaviours form a convex set containing $\Lloc$ (a mixture is realised on a direct sum of the two Hilbert spaces with block-diagonal state and measurements, as in Section~\ref{sec:result2}).
+
+\begin{proof}
+\emph{Step~1.}
+Let $p_0$ be the average of the vertices of $\mathcal{T}$; it lies in the relative interior of $\mathcal{T}$ (Section~10 of~\cite{ZambriniCruzeiroGisin}).
+
+\emph{Step~2: $\pi_S(p_0)$ is an interior point of $\Lloc_S$ in $\Naff_S$ for every nonempty proper subset $S$.}
+Suppose not.
+By (F1), $\Lloc_S$ is full-dimensional in $\Naff_S$, so the boundary point $\pi_S(p_0)$ lies on a facet of $\Lloc_S$: there is an affine function $h$ on $\Naff_S$ with $h \geq 0$ on $\Lloc_S$, defining a facet of $\Lloc_S$, and $h(\pi_S(p_0)) = 0$.
+Put $h' = h \circ \pi_S$; it is affine on $\Naff$, and $h' \geq 0$ on $\Lloc$.
+For $p \in \mathcal{T}$ and small $\varepsilon > 0$, the point $p_0 - \varepsilon(p - p_0)$ lies in $\mathcal{T}$, so
+\begin{equation}
+  0 \leq h'\bigl(p_0 - \varepsilon(p - p_0)\bigr) = -\varepsilon\, h'(p) \leq 0,
+\end{equation}
+and $h'$ vanishes on $\mathcal{T}$.
+The face $\Lloc \cap \{h' = 0\}$ contains $\mathcal{T}$ and is proper: $h(r_S) > 0$ for some $r_S \in \Lloc_S$ because $h$ defines a facet, and an extension $r \in \Lloc$ of $r_S$ has $h'(r) > 0$.
+As $\mathcal{T}$ is a facet, $\Lloc \cap \{h' = 0\} = \mathcal{T}$.
+Then $F$ and $h'$ are affine on $\Naff$, vanish on the affine hull of $\mathcal{T}$, which is a hyperplane of $\Naff$ by (F1), and are not identically zero, so $h' = cF$ with $c \neq 0$; and $c > 0$ because $h'(r) > 0$ and $F(r) \geq 0$.
+Thus $F = (h/c) \circ \pi_S$ is written using only the settings in $S$, so the settings outside $S$ (there is at least one) are not indispensable, contradicting (F2) and the hypothesis.
+
+\emph{Step~3.}
+For $t \in [0,1]$, put $p_t = (1-t)\,p_0 + t\,q$.
+Each $p_t$ is quantum, and $F(p_t) = t F(q) < 0$ for $t > 0$, since $F(p_0) = 0$.
+For each nonempty proper subset $S$, $\pi_S(p_t) = \pi_S(p_0) + t\bigl(\pi_S(q) - \pi_S(p_0)\bigr)$ with $\pi_S(q) \in \Naff_S$, because $q$ is nonsignalling, being quantum; so by Step~2 there is $t_S \in (0,1]$ with $\pi_S(p_t) \in \Lloc_S$ for $0 \leq t \leq t_S$.
+Any $t$ with $0 < t \leq \min(1, \min_S t_S)$ (there are finitely many $S$) gives the required behaviour $p = p_t$.
+\end{proof}
+
+The argument is that of Section~10 of~\cite{ZambriniCruzeiroGisin} (the optimality part of Theorem~1, item~3), with the outward nonsignalling perturbation $p^\circ + \varepsilon(p^\circ - p^1)$ through a relative-interior point $p^\circ$ of the facet replaced by the quantum mixture $p_t$; Step~2 proves in full the strict-satisfaction claim made there.
+The example of Section~\ref{sec:result2} is this construction for the class-10 facet, checked in exact arithmetic.
+For given $X,A,B$, Theorem~\ref{thm:general} reduces the quantum question of~\cite{ZambriniCruzeiroGisin} to whether some facet of $(X,K,A,B)$ with all $K$ Bob settings indispensable has a quantum violation.
+
+\section{Methods}
+\label{sec:methods}
+
+\paragraph{Exact arithmetic over $\Q$.}
+The rational claims (baseline checks, Table~\ref{tab:bounds}(b), the first-stage intervals, the identifications of Section~\ref{sec:class35}, and the class-10 example~\eqref{eq:class10}--\eqref{eq:pt}) are verified directly from the accompanying rational data, without floating-point arithmetic or external solvers.
+Each rational strategy specifies a rational state vector and rational orthogonal projectors obtained via the Cayley transform of rational skew-symmetric matrices; exact verification scripts check orthogonality, completeness, and nonsignalling, and evaluate $F(p)$ in exact rational arithmetic.
+Each lower bound $\lambda$ is certified by an algebraic identity of normal forms
+\begin{equation}
+  F - \lambda = \sum_{u,v} G_{uv}\, u^\dagger v
+  \label{eq:sos}
+\end{equation}
+in the $*$-algebra generated by Alice's projectors $A^x_1, A^x_2$ ($A^x_0 = 1 - A^x_1 - A^x_2$, $A^x_1 A^x_2 = A^x_2 A^x_1 = 0$) and Bob's projectors $B_y$, commuting between Alice and Bob, corresponding to a level of the Navascu\'es--Pironio--Ac\'in (NPA) hierarchy~\cite{NPA2007,NPA2008}.
+At Alice's second setting, the class-9 certificate uses the letters $A^2_0, A^2_1$ instead ($A^2_2 = 1 - A^2_0 - A^2_1$) and the class-5 certificate the letter $C = A^2_0$ alone; the same relations hold for these letters in every realisation.
+Basis names list the word types in the basis ($1{+}A{+}B$: the identity and the single projectors; $1{+}A{+}B{+}AB$ is level $1{+}AB$; adding $AA, BB$ gives level~2; $AAB, ABB$ add length-three words, and $AAA$ products of three Alice letters).
+Verification scripts check the identity exactly and certify positive semidefiniteness of the rational symmetric Gram matrix $G$ by exact rational $LDL^\top$ factorisation; for the class-9 certificate of Table~\ref{tab:bounds}(b), through the congruence $W = U^\top G U$ with an integer matrix $U$ of symmetry-adapted vectors: $G$ is checked to be invariant under two relabellings, $U^\top U$ to be diagonal and positive (so $U$ is invertible), and $W$ to vanish outside four diagonal blocks (of sizes $52$, $48$, $48$, $46$), each positive semidefinite by exact $LDL^\top$, so that $G$ is positive semidefinite by Sylvester's law of inertia.
+
+\paragraph{Exact arithmetic over $\Q(\sqrt{2})$.}
+Elements of $\Q(\sqrt{2})$ are pairs $(a,b)$ of rationals representing $a + b\sqrt{2}$, ordered by the real embedding.
+Every sign is decided by rational comparisons: the sign of $a + b\sqrt{2}$ is that of $a$ if $b = 0$, that of $b$ if $a = 0$, the common sign if $a$ and $b$ have the same sign, and otherwise that of $a$ if $a^2 > 2b^2$ and that of $b$ if $a^2 < 2b^2$ (equality is impossible for nonzero $a, b$ because $\sqrt{2}$ is irrational).
+Positive semidefiniteness is decided by a pivoted $LDL^\top$ factorisation over the field: the largest remaining diagonal entry is the pivot, a negative pivot refutes, and a zero pivot requires the remaining block to vanish exactly.
+On the achievable side, the two-qubit strategy is checked to be projective and its value of $F$ is computed exactly in the field; on the bound side, the identity~\eqref{eq:sos} with $G$ over $\Q(\sqrt{2})$, in the same normal forms as over $\Q$, is checked exactly over the field, and $G$ is checked to be positive semidefinite exactly.
+
+\paragraph{Exact arithmetic in a tower of real quadratic fields.}
+For classes~5 and~3, $K_1 = \Q(\sqrt{6})$ and $K_2 = K_1(\sqrt{4-\sqrt{6}})$ form a tower of real quadratic extensions: elements of $K_1$ are pairs $(a,b)$ of rationals meaning $a + b\sqrt{6}$, elements of $K_2$ are pairs $(a,b)$ of elements of $K_1$ meaning $a + b\sqrt{4-\sqrt{6}}$, and the real embedding takes both square roots positive.
+Every sign is decided recursively by the rule used for $\Q(\sqrt{2})$, the sign of $a^2 - Db^2$ being decided in the field below, down to rational comparisons; $a^2 = Db^2$ with $b \neq 0$ is impossible because the norm of $D$ to $\Q$ ($6$, and $10$ for $D = 4-\sqrt{6}$) is not a rational square.
+The strategy and $F_5$ are checked exactly in $K_2$, and the identity~\eqref{eq:sos} and the pivoted $LDL^\top$ test of $G$ exactly over $K_1$.
+
+\paragraph{How the exact strategies and certificates were found.}
+For each of classes~2, 4, 6, 8 and~10, the best strategy among two-qubit strategies with the state $|00\rangle + |11\rangle$ and real projectors at multiples of $\pi/8$ was selected in floating point and rebuilt exactly over $\Q(\sqrt{2})$.
+The certificate was then found on the face that this strategy forces: $G = PSP$, where $P$ is the exact projector orthogonal to the strategy's moment vectors $u|\psi\rangle$.
+A floating-point semidefinite program on this face gave a candidate $S$, which was rounded to rationals; $G = PSP$ was then formed exactly, and the linear identities of~\eqref{eq:sos} were repaired exactly over the field.
+For class~5, a seesaw refined in 50-digit arithmetic from the rational $3\times 3$ strategy of the first stage (last step stable to $43$ digits) and an integer-relation search gave the polynomial $-15x^2+12x+4$, whose root $(6-4\sqrt{6})/15$ agrees with the refined value to $45$ digits (numerical evidence only, used to locate the value); for the strategy over $K_2$, the certificate was then found in the same way, on the face orthogonal to the moment vectors of the strategy and of its conjugate under $\sqrt{4-\sqrt{6}}\mapsto-\sqrt{4-\sqrt{6}}$, a subspace defined over $K_1$.
+For classes~7 and~9, the solution of a floating-point semidefinite program reduced to four blocks by a group of order four of relabellings under which the facet is invariant was rounded to rationals and repaired exactly (for class~9 after adding the words $AAA$ and projecting the blocks onto the linear identities by least squares).
+Only the resulting exact strategies and Gram matrices enter the verification.
+In general, floating-point seesaw and semidefinite-programming solvers were used solely to locate candidate strategies, candidate Gram matrices (subsequently rationalised or made exact as above), and candidate local decompositions, and the high-precision seesaws and integer-relation searches of this section and of Section~\ref{sec:limits} give numerical evidence only; floating-point outputs are never used as proof.
+
+\section{Limits}
+\label{sec:limits}
+
+\begin{itemize}
+  \item \emph{Undetermined minima.} The quantum minima of classes~7 and~9 are not determined: only the certified rational intervals of Table~\ref{tab:bounds}(b) are proved, and no exact value or closed form is claimed for them. As numerical evidence only: for class~7, a seesaw refined in 110-digit arithmetic from the $5\times 5$ strategy (last step stable to $102$ digits) gives $-0.30627998316053000961\ldots$, for which integer-relation searches found no integer polynomial of degree at most~$16$ with coefficients of absolute value at most $10^4$, nor of degree at most~$12$ with coefficients of absolute value at most $10^7$; for class~9, a 40-digit refinement of the $6\times 6$ strategy reached $-0.414222865200\ldots$, below the strategy value of Table~\ref{tab:bounds}(b), without converging (last step stable to $11$ digits).
+  \item \emph{Scope of the five-setting results.} The explicit example of Section~\ref{sec:result2} is for $(2,5,3,2)$ ($K=5$) only. Theorem~\ref{thm:general} holds in every scenario but is conditional: whether the $K$-versus-$(K-1)$ phenomenon occurs for a given $(X,A,B)$ depends on whether some facet with $K$ indispensable settings is quantum-violated in that scenario, which is not addressed here. The proof of Theorem~\ref{thm:general} is written out in full and is not machine-checked; only its class-10 instance is checked in exact arithmetic.
+  \item \emph{Prior work on classes~3, 4 and~5.} The checks of the first stage (\cite{ZambriniCruzeiroGisin}, Cope and Colbeck~\cite{CopeColbeck} and their supplementary files, and the Faacets data repository) found no published quantum values for the three-setting classes~3, 4, and~5, so the quantum-value baseline was run on class~2 (lifted CHSH) against Tsirelson's bound~\cite{Cirelson}; the published numerical values of Section~\ref{sec:class35}, for classes~5 and~3 and probably for class~4, were found later. For these classes this note adds the exact minima, and for classes~3 and~5 the closed form~\eqref{eq:min35} and an exact proof of their equality.
+\end{itemize}
+
+\section*{Data availability}
+
+{\raggedright
+The accompanying data and the verification scripts are available at \url{https://github.com/omar7550/five-setting-bell-facets}.
+In \texttt{data/oqp1\_facets/}: \texttt{strategies/} and \texttt{certificates/} (first stage; the strategies of Table~\ref{tab:bounds}(b) are there), \texttt{t1\_results.json} (their exact values and the first-stage intervals), \texttt{t2\_construction.json} and \texttt{t2\_results.json} (class~10), \texttt{prior\_art\_checks.json}.
+In \texttt{data/oqp1\_exact/}: \texttt{exact\_results.json}, \texttt{strategy\_class$k$.json} and \texttt{certificate\_class$k$.json}, $k = 2, 4, 6, 8, 10$ (over $\Q(\sqrt{2})$); \texttt{postprocessing\_3\_5.json} ($T$, $T'$); \texttt{class5\_tower\_strategy.json} and \texttt{class5\_qsqrt6\_certificate.json} (class~5); \texttt{symmetric\_certificates/class7\_level3\_symmetric.json} and \texttt{symmetric\_certificates/class9\_level3aaa\_symmetric.json} (Table~\ref{tab:bounds}(b)); \texttt{phase3\_results.json} (checks of classes~5, 7, 9); \texttt{literature\_class5.json} and \texttt{literature\_identification.json} (published inequalities, identification); \texttt{prior\_art\_checks\_phase2.json} and \texttt{prior\_art\_checks\_phase3.json}; \texttt{numerics/} (numerical evidence).
+\par}
+
+\section*{Tools statement}
+
+This work was produced with AI tools in a custom research harness: Claude Opus~5.5 (search, certificates, verification code and revision of the text), Gemini~4 Neon (independent audit and first draft of the text) and Claude Fable~5.2 (coordination and checking).
+Every statement labelled as proved in exact arithmetic is verified by the exact-arithmetic scripts in the accompanying repository; the proof of Theorem~\ref{thm:general} is written out in Section~\ref{sec:general} and is not machine-checked.
+
+{\small
+\begin{thebibliography}{99}
+
+\bibitem{ZambriniCruzeiroGisin}
+E. Zambrini Cruzeiro and N. Gisin,
+``How many settings can a tight Bell inequality require?'',
+\href{https://arxiv.org/abs/2611.37893v1}{arXiv:2611.37893v1} (2026).
+
+\bibitem{CopeColbeck}
+T. Cope and R. Colbeck,
+``Bell inequalities from no-signaling distributions'',
+\emph{Phys. Rev. A} \textbf{100}, 022114 (2019),
+\href{https://arxiv.org/abs/1812.10017v3}{arXiv:1812.10017v3},
+\href{https://doi.org/10.1103/PhysRevA.100.022114}{doi:10.1103/PhysRevA.100.022114}.
+
+\bibitem{Ramanathan}
+R. Ramanathan,
+``Violation of all two-party facet Bell inequalities by almost-quantum correlations'',
+\emph{Phys. Rev. Research} \textbf{3}, 033100 (2021),
+\href{https://arxiv.org/abs/2004.07673}{arXiv:2004.07673},
+\href{https://doi.org/10.1103/PhysRevResearch.3.033100}{doi:10.1103/PhysRevResearch.3.033100}.
+
+\bibitem{Pironio2014}
+S. Pironio,
+``All Clauser--Horne--Shimony--Holt polytopes'',
+\emph{J. Phys. A: Math. Theor.} \textbf{47}, 424020 (2014),
+\href{https://arxiv.org/abs/1402.6914v2}{arXiv:1402.6914v2},
+\href{https://doi.org/10.1088/1751-8113/47/42/424020}{doi:10.1088/1751-8113/47/42/424020}.
+
+\bibitem{BrunnerEtAl2008}
+N. Brunner, S. Pironio, A. Ac\'in, N. Gisin, A. A. M\'ethot, and V. Scarani,
+``Testing the Dimension of Hilbert Spaces'',
+\emph{Phys. Rev. Lett.} \textbf{100}, 210503 (2008),
+\href{https://arxiv.org/abs/0802.0760v2}{arXiv:0802.0760v2},
+\href{https://doi.org/10.1103/PhysRevLett.100.210503}{doi:10.1103/PhysRevLett.100.210503}.
+
+\bibitem{JesusZambriniCruzeiro2023}
+J. Jesus and E. Zambrini Cruzeiro,
+``Tight Bell inequalities from polytope slices'',
+\emph{Phys. Rev. A} \textbf{108}, 052220 (2023),
+\href{https://arxiv.org/abs/2212.03212v3}{arXiv:2212.03212v3},
+\href{https://doi.org/10.1103/PhysRevA.108.052220}{doi:10.1103/PhysRevA.108.052220}.
+
+\bibitem{NavascuesVertesi2015}
+M. Navascu\'es and T. V\'ertesi,
+``Bounding the Set of Finite Dimensional Quantum Correlations'',
+\emph{Phys. Rev. Lett.} \textbf{115}, 020501 (2015),
+\href{https://arxiv.org/abs/1412.0924v1}{arXiv:1412.0924v1},
+\href{https://doi.org/10.1103/PhysRevLett.115.020501}{doi:10.1103/PhysRevLett.115.020501}.
+
+\bibitem{NFAV2015}
+M. Navascu\'es, A. Feix, M. Ara\'ujo, and T. V\'ertesi,
+``Characterizing finite-dimensional quantum behavior'',
+\emph{Phys. Rev. A} \textbf{92}, 042117 (2015),
+\href{https://arxiv.org/abs/1507.07521v1}{arXiv:1507.07521v1},
+\href{https://doi.org/10.1103/PhysRevA.92.042117}{doi:10.1103/PhysRevA.92.042117}.
+
+\bibitem{Pironio2005}
+S. Pironio,
+``Lifting Bell inequalities'',
+\emph{J. Math. Phys.} \textbf{46}, 062112 (2005),
+\href{https://arxiv.org/abs/quant-ph/0503179}{arXiv:quant-ph/0503179},
+\href{https://doi.org/10.1063/1.1928727}{doi:10.1063/1.1928727}.
+
+\bibitem{NPA2007}
+M. Navascu\'es, S. Pironio, and A. Ac\'in,
+``Bounding the Set of Quantum Correlations'',
+\emph{Phys. Rev. Lett.} \textbf{98}, 010401 (2007),
+\href{https://arxiv.org/abs/quant-ph/0607119}{arXiv:quant-ph/0607119},
+\href{https://doi.org/10.1103/PhysRevLett.98.010401}{doi:10.1103/PhysRevLett.98.010401}.
+
+\bibitem{NPA2008}
+M. Navascu\'es, S. Pironio, and A. Ac\'in,
+``A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations'',
+\emph{New J. Phys.} \textbf{10}, 073013 (2008),
+\href{https://arxiv.org/abs/0803.4290v1}{arXiv:0803.4290v1},
+\href{https://doi.org/10.1088/1367-2630/10/7/073013}{doi:10.1088/1367-2630/10/7/073013}.
+
+\bibitem{Cirelson}
+B. S. Cirel'son,
+``Quantum generalizations of Bell's inequality'',
+\emph{Lett. Math. Phys.} \textbf{4}, 93--100 (1980),
+\href{https://doi.org/10.1007/BF00417500}{doi:10.1007/BF00417500}.
+
+\bibitem{OQP}
+Institute for Quantum Optics and Quantum Information (IQOQI) Vienna,
+\emph{Open Quantum Problems},
+Problem~1 (``All the Bell inequalities''), \url{https://oqp.iqoqi.oeaw.ac.at/all-the-bell-inequalities}, and
+Problem~26 (``Bell inequalities holding for all quantum states''), \url{https://oqp.iqoqi.oeaw.ac.at/bell-inequalities-holding-for-all-quantum-states}.
+
+\end{thebibliography}
+}
+
+\end{document}
