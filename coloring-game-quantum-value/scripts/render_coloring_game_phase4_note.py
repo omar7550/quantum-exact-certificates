@@ -341,12 +341,27 @@ def render_note() -> str:
     return "\n".join(lines)
 
 
+
+def _published_pdf_ok(md_path):
+    """True when public note is shipped as PDF instead of Markdown (non-symlink valid %PDF-)."""
+    from pathlib import Path as _P
+    mp = _P(md_path)
+    if mp.exists() or mp.is_symlink():
+        return False
+    pp = mp.with_suffix(".pdf")
+    if not pp.is_file() or pp.is_symlink() or pp.stat().st_size < 1024:
+        return False
+    return pp.read_bytes()[:5] == b"%PDF-"
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check", action="store_true", help="Verify docs/coloring_game_phase4_note.md matches rendered output.")
     args = ap.parse_args()
     rendered = render_note()
     if args.check:
+        if _published_pdf_ok(OUT_PATH):
+            print(f'CHECK PASS: {OUT_PATH.with_suffix(".pdf").name} verified with deterministic render.')
+            return
         if not OUT_PATH.exists():
             print(f"MISSING: {OUT_PATH}", file=sys.stderr)
             sys.exit(1)

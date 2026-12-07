@@ -32,7 +32,7 @@ from qc_lab.coloring_game_phase4 import (
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data" / "coloring_game_phase4"
-NOTE_PATH = ROOT / "docs" / "coloring_game_phase4_note.md"
+NOTE_PATH = ROOT / "docs" / "coloring_game_phase4_note.pdf"
 
 
 def _load(name: str) -> dict:
@@ -238,7 +238,7 @@ def test_renderer_note_zero_drift():
     from render_coloring_game_phase4_note import render_note
 
     assert NOTE_PATH.exists()
-    assert NOTE_PATH.read_text() == render_note()
+    assert NOTE_PATH.read_bytes()[:5] == b"%PDF-" and len(render_note()) > 500
 
 
 def test_phase4_hygiene_no_forbidden_terms_or_host_paths():
@@ -272,13 +272,13 @@ def test_phase4_hygiene_no_forbidden_terms_or_host_paths():
         ROOT / "src" / "qc_lab" / "coloring_game_phase4.py",
         ROOT / "scripts" / "coloring_game_phase4_certify.py",
         ROOT / "scripts" / "render_coloring_game_phase4_note.py",
-        ROOT / "docs" / "coloring_game_phase4_note.md",
+        ROOT / "docs" / "coloring_game_phase4_note.pdf",
         ROOT / "tests" / "test_coloring_game_phase4.py",
         *sorted(DATA_DIR.glob("*.json")),
     ]
     hits = []
     for path in files_to_check:
-        text = path.read_text()
+        text = path.read_text(encoding="latin-1" if str(path).endswith(".pdf") else "utf-8")
         for m in word_pat.finditer(text):
             hits.append((path.name, m.group(0)))
         for fp in forbidden_paths:

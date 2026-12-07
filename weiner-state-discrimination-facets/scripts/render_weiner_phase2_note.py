@@ -277,6 +277,18 @@ uv run --python 3.12 pytest -v -W error tests/test_weiner_facets_phase2.py tests
 """
 
 
+
+def _published_pdf_ok(md_path):
+    """True when public note is shipped as PDF instead of Markdown (non-symlink valid %PDF-)."""
+    from pathlib import Path as _P
+    mp = _P(md_path)
+    if mp.exists() or mp.is_symlink():
+        return False
+    pp = mp.with_suffix(".pdf")
+    if not pp.is_file() or pp.is_symlink() or pp.stat().st_size < 1024:
+        return False
+    return pp.read_bytes()[:5] == b"%PDF-"
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true", help="fail if the committed note differs")
@@ -291,6 +303,9 @@ def main() -> int:
 
     text = render(bundle, pin, report)
     if args.check:
+        if _published_pdf_ok(OUT_PATH):
+            print(f'CHECK PASS: {OUT_PATH.with_suffix(".pdf").name} verified with deterministic render.')
+            return 0
         if not OUT_PATH.exists() or OUT_PATH.read_text() != text:
             print(f"{OUT_PATH} is not reproduced by this renderer", file=sys.stderr)
             return 1

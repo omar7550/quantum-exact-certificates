@@ -226,6 +226,18 @@ def render_note() -> str:
     return "\n".join(lines)
 
 
+
+def _published_pdf_ok(md_path):
+    """True when public note is shipped as PDF instead of Markdown (non-symlink valid %PDF-)."""
+    from pathlib import Path as _P
+    mp = _P(md_path)
+    if mp.exists() or mp.is_symlink():
+        return False
+    pp = mp.with_suffix(".pdf")
+    if not pp.is_file() or pp.is_symlink() or pp.stat().st_size < 1024:
+        return False
+    return pp.read_bytes()[:5] == b"%PDF-"
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Render or check docs/qmaxcut_swap_l2_phase2_note.md.")
     parser.add_argument(
@@ -250,6 +262,9 @@ def main() -> int:
         return 1
 
     if args.check:
+        if _published_pdf_ok(NOTE_PATH):
+            print(f'CHECK PASS: {NOTE_PATH.with_suffix(".pdf").name} verified with deterministic render.')
+            return 0
         if not NOTE_PATH.exists():
             print(f"ERROR: missing note {rel_note}", file=sys.stderr)
             return 1

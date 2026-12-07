@@ -164,7 +164,7 @@ def test_no_host_paths_or_attribution_in_committed_files():
     files = [p for p in DATA.rglob("*") if p.is_file()]
     files += list((ROOT / "scripts").glob("*oqp1*.py"))
     files += [ROOT / "src" / "qc_lab" / "oqp1_facets.py", Path(__file__)]
-    note = ROOT / "docs" / "oqp1_five_setting_facets_note.md"
+    note = ROOT / "docs" / "oqp1_five_setting_facets_note.pdf"
     if note.exists():
         files.append(note)
     # The forbidden strings are stored rot13-encoded so that this file does not contain them.

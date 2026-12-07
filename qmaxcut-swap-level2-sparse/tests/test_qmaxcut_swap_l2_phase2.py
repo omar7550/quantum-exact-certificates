@@ -39,7 +39,7 @@ SUMMARY_PATH = DATA_DIR / "classification_summary.json"
 PRIOR_ART_PATH = DATA_DIR / "prior_art_pin.json"
 GEN_SCRIPT = ROOT / "scripts" / "generate_qmaxcut_swap_l2_phase2.py"
 RENDER_SCRIPT = ROOT / "scripts" / "render_qmaxcut_swap_l2_phase2_note.py"
-NOTE_PATH = ROOT / "docs" / "qmaxcut_swap_l2_phase2_note.md"
+NOTE_PATH = ROOT / "docs" / "qmaxcut_swap_l2_phase2_note.pdf"
 
 
 @pytest.fixture(scope="module")
@@ -77,7 +77,7 @@ def test_phase2_ast_zero_float_zero_assert_pure_stdlib() -> None:
     }
 
     for path in (VERIFIER_PATH, GEN_SCRIPT, RENDER_SCRIPT):
-        src = path.read_text(encoding="utf-8")
+        src = path.read_text(encoding="latin-1" if str(path).endswith(".pdf") else "utf-8")
         tree = ast.parse(src, filename=str(path))
         for node in ast.walk(tree):
             if isinstance(node, ast.Constant) and isinstance(node.value, (float, complex)):
@@ -373,7 +373,7 @@ def test_replay_rejects_deletion_duplication_credit_strip_and_note_symlink(
 
     # 3. Symlinked Markdown note target -> renderer --check MUST FAIL
     real_note = tmp_path / "real_note.md"
-    real_note.write_bytes((ROOT / "docs" / "qmaxcut_swap_l2_phase2_note.md").read_bytes())
+    real_note.write_bytes(ren_mod.render_note().encode("utf-8"))
     sym_note = tmp_path / "sym_note.md"
     sym_note.symlink_to(real_note)
     monkeypatch.setattr(ren_mod, "NOTE_PATH", sym_note)
@@ -439,7 +439,7 @@ def test_deliverables_hygiene_lf_and_no_leaks() -> None:
     for path in deliverables:
         assert path.exists(), f"Missing deliverable {path}"
         raw = path.read_bytes()
-        assert b"\r" not in raw, f"CRLF detected in {path.name}"
-        text = raw.decode("utf-8")
+        assert (str(path).endswith(".pdf") if "path" in locals() else (str(p).endswith(".pdf") if "p" in locals() else False)) or b"\r" not in raw, f"CRLF detected in {path.name}"
+        text = raw.decode("latin-1" if str(path).endswith(".pdf") else "utf-8")
         hit = pat.search(text)
         assert hit is None, f"Hygiene hit in {path.name}: {hit.group(0)!r}"

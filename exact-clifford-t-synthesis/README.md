@@ -41,7 +41,7 @@ At $\mathrm{GF}(2^{128})$, $2{,}773$ corresponds to $4.13$ $T$-gates per Toffoli
 - $\mathrm{GF}(2^m)$ ($m = 2..10$, isotropy floor $6m+1$): **$15, 23, 29, 37, 45, 53, 61, 67, 75$** (gains $+2$ to $+14$ over isotropy).
 - Wrapped cycles $C_6 \dots C_{11}$: **$T^*(C_n) \ge 2n + 3$** directly from slice-rank histograms without tree search.
 
-### 5. Wave 4 Extension (`data/wave4/`, `docs/tcount_wave4_note.md`)
+### 5. Wave 4 Extension (`data/wave4/`, `docs/tcount_wave4_note.pdf`)
 
 - **Four Strict Same-Tensor Medium-Field $\mathrm{GF}(2^m)$ Improvements (`data/wave4/gf2m_records.json`):** Zero-ancilla full-signature heuristic search (`src/tcount_wave4_opt.c`) strictly improves on the exact same signature tensors across all four medium binary fields: **`GF(2^{12})`: $191 \to 189$**, **`GF(2^{14})`: $233 \to 231$**, **`GF(2^{15})`: $253 \to 251$**, and **`GF(2^{16})`: $267 \to 265$** ($-155$ vs. constructive $7\mu_2 = 420$, $-160$ vs. Vandaele's published circuit count $425$).
 - **Two Universal All-Parameter Lower-Bound Theorems + Exhaustive $T^*(C_{11}) = 27$ (`data/wave4/universal_theorems.json`):**
@@ -68,7 +68,7 @@ Requires only `python3` (3.11+ / 3.12, pure standard library) and a C11 compiler
 
 `./verify.sh` verifies `CHECKSUMS.sha256`, compiles all seven C11 binaries under strict UBSan (with `-pedantic-errors` on the Wave 4 and ATQ/Feynman verifiers), and runs `src/verify.py` and `src/verify_atq_frontier.py` under `python3 -I -O`.
 
-See [docs/clifford_t_atq_frontier.pdf](docs/clifford_t_atq_frontier.pdf) for the ATQ/Feynman concrete circuit frontier report, and [docs/tcount_wave3_note.md](docs/tcount_wave3_note.md) and [docs/tcount_wave4_note.md](docs/tcount_wave4_note.md) for earlier Wave 3–4 proofs.
+See [docs/clifford_t_atq_frontier.pdf](docs/clifford_t_atq_frontier.pdf) for the ATQ/Feynman concrete circuit frontier report, and [docs/tcount_wave3_note.pdf](docs/tcount_wave3_note.pdf) and [docs/tcount_wave4_note.pdf](docs/tcount_wave4_note.pdf) for earlier Wave 3–4 proofs.
 
 ## License
 

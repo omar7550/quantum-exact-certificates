@@ -42,7 +42,7 @@ PRIOR_ART_PATH = DATA_DIR / "prior_art_pin.json"
 CENSUS_PATH = DATA_DIR / "census_summary.json"
 GEN_SCRIPT = ROOT / "scripts" / "generate_qmaxcut_swap_l2_certs.py"
 RENDER_SCRIPT = ROOT / "scripts" / "render_qmaxcut_swap_l2_note.py"
-NOTE_PATH = ROOT / "docs" / "qmaxcut_swap_l2_sparse_note.md"
+NOTE_PATH = ROOT / "docs" / "qmaxcut_swap_l2_sparse_note.pdf"
 
 
 @pytest.fixture(scope="module")
@@ -383,5 +383,5 @@ def test_deliverables_hygiene_no_host_paths_or_attribution() -> None:
     ]
     for path in deliverables:
         assert path.exists(), f"Missing deliverable {path}"
-        hit = pat.search(path.read_text(encoding="utf-8"))
+        hit = pat.search(path.read_text(encoding="latin-1" if str(path).endswith(".pdf") else "utf-8"))
         assert hit is None, f"Hygiene hit in {path.name}: {hit.group(0)!r}"

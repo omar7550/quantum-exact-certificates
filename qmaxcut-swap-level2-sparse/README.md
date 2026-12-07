@@ -37,7 +37,7 @@ Requires only `python3` (3.11+ / 3.12, pure standard library — zero NumPy/SciP
 
 `./verify.sh` verifies `CHECKSUMS.sha256` and runs all **6** optimized (`python3 -I -B -O`) zero-float pure-stdlib verification gates across both **Phase 1** (primal `LDL^T` moment certificates, baselines, $K_8$/$K_9$ degree-1 swap SOS, 13-graph monotone family) and **Phase 2** (exact 4-element $\mathcal{F}_{\min}$ antichain, exact $\mathbb{Z}[S_9]$ anti-monotonicity, all 4 exact rational degree-2 swap-SOS certificates in the qubit swap quotient $W_4$, exact rational nullity on all 4 boundaries & 10 generator 1-edge deletion classes, and deterministic note rendering).
 
-See [docs/qmaxcut_swap_l2_sparse_note.md](docs/qmaxcut_swap_l2_sparse_note.md) (Phase 1) and [docs/qmaxcut_swap_l2_phase2_note.md](docs/qmaxcut_swap_l2_phase2_note.md) (Phase 2) for the complete mathematical expositions.
+See [docs/qmaxcut_swap_l2_sparse_note.pdf](docs/qmaxcut_swap_l2_sparse_note.pdf) (Phase 1) and [docs/qmaxcut_swap_l2_phase2_note.pdf](docs/qmaxcut_swap_l2_phase2_note.pdf) (Phase 2) for the complete mathematical expositions.
 
 ## License
 

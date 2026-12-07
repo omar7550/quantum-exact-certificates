@@ -8,10 +8,10 @@ All five verification modules in `src/qc_lab/` contain **zero floating-point lit
 
 ## Summary of Certified Results
 
-### 1. Three-State Trine Bound — Conjecture 6.3 (`docs/weiner_trine_conj63_proof_note.md`)
+### 1. Three-State Trine Bound — Conjecture 6.3 (`docs/weiner_trine_conj63_proof_note.pdf`)
 - Proves **$\beta_{\mathrm{Q}} = \frac{3\sqrt{3}}{2} - 2 \approx 0.598076$** in every Hilbert-space dimension (including infinite dimensions), closing Conjecture 6.3 of `arXiv:2609.17920v1` via a closed-form degree-4 $\mathbb{Q}(\sqrt{3})$ SOS identity (6 rank-4 $10 \times 10$ Gram blocks) and a pure-$\mathbb{Q}$ positive-definite certificate within $2.402 \times 10^{-12}$.
 
-### 2. Complete Four-State Classical Profile Facets (`docs/weiner_4state_facets_proof_note.md`, `docs/weiner_facets_phase2_note.md`, `docs/weiner_facets_phase3_note.md`)
+### 2. Complete Four-State Classical Profile Facets (`docs/weiner_4state_facets_proof_note.pdf`, `docs/weiner_facets_phase2_note.pdf`, `docs/weiner_facets_phase3_note.pdf`)
 
 | Facet | Classical | Qubit ($d = 2$) | Higher-Dim Quantum | All Quantum ($\mathrm{Q}$) | GPT |
 |---|---:|---:|---:|---:|---:|
@@ -23,7 +23,7 @@ All five verification modules in `src/qc_lab/` contain **zero floating-point lit
 - **Exact $\gamma_{4,\text{qubit}} = 2\sqrt{6} - \frac{8\sqrt{2}}{3}$:** Five-line Euclidean proof with uniqueness up to $O(3)$ (regular tetrahedron on $S^2$).
 - **Strict qubit-to-ququart separation & $\approx 340{,}000\times$ bracket collapse on $\gamma_4$:** Real $d = 4$ rank-2 skew-symmetric conference-matrix witness at $t = \frac{31}{115}$ over $\mathbb{Q}(\sqrt{16380953678660041})$ (exact zero-gap on all 11 subsets) paired with a 52-word `PUabC` $S_4$-symmetric pure-$\mathbb{Q}$ PD SOS certificate ($\le \frac{2473547}{2000000} = 1.2367735$).
 
-### 3. Complete Five-State Polytope Census & All Five-State Facet Hierarchies (`docs/weiner_facets_phase3_note.md`)
+### 3. Complete Five-State Polytope Census & All Five-State Facet Hierarchies (`docs/weiner_facets_phase3_note.pdf`)
 
 - **Complete exact census of $\mathcal{P}^{\mathrm{C}}_5$:** $\dim = 26$, exactly **$31$ irredundant facets in $5$ $S_5$-orbits**, **$0$ lifted 4-state facets** ($c_B^{(4)} = c_B^{(5)} + c_{B \cup \{5\}}^{(5)}$ identically on every ray), and exactly **$1{,}292$ vertices in $45$ $S_5$-orbits** ($52$ integral Bell vertices in $7$ orbits + $1{,}240$ fractional vertices in $38$ orbits), proved complete by exhausting all $206{,}367$ column supports of sizes $1 \dots 5$ over $\mathbb{Z}/\mathbb{Q}$ (reproducing $n = 4$: $15$ facets, $42$ vertices in $10$ orbits across $1{,}940$ supports).
 - **Exact GPT maxima for all five $S_5$-orbits ($0, 1, 2, \frac{8}{3}, 5$):** Certified on both sides by explicit Weiner Theorem 4.3 rational probability tables passing all $4{,}030$ post-processing checks (including all $130$ self-subset checks) and verified positive-weight GPT dual identities for all five orbits.
@@ -65,10 +65,10 @@ uv run --python 3.12 --extra test bash ./verify.sh
 ├── pyproject.toml
 ├── verify.sh                                    # One-command pure-stdlib exact verifier
 ├── docs/
-│   ├── weiner_trine_conj63_proof_note.md        # Phase 1: Conjecture 6.3
-│   ├── weiner_4state_facets_proof_note.md       # Phase 1: 4-state facets
-│   ├── weiner_facets_phase2_note.md             # Phase 2: gamma_4 closure, exact gamma_{3,qubit}, gamma_5 L1
-│   └── weiner_facets_phase3_note.md             # Phase 3: exact gamma_{4,qubit}, gamma_5 L2, complete 5-state census
+│   ├── weiner_trine_conj63_proof_note.pdf        # Phase 1: Conjecture 6.3
+│   ├── weiner_4state_facets_proof_note.pdf       # Phase 1: 4-state facets
+│   ├── weiner_facets_phase2_note.pdf             # Phase 2: gamma_4 closure, exact gamma_{3,qubit}, gamma_5 L1
+│   └── weiner_facets_phase3_note.pdf             # Phase 3: exact gamma_{4,qubit}, gamma_5 L2, complete 5-state census
 ├── src/qc_lab/
 │   ├── oracles.py                               # Exact rational LDL^T PSD oracle
 │   ├── npa_certificates.py                      # Exact quadratic-field towers & LDL^T

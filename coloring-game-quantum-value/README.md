@@ -1,10 +1,10 @@
 # Tensor-Product and Commuting-Operator Quantum Values of the $K_n$ Colouring Game Below $p_{\mathrm{th}}$
 
-Self-contained exact-arithmetic strategies, rational NPA sum-of-squares certificates (levels `1+AB`, `2`, `2+AAB`, $m = 2$, Phase 4 universal all-$n$ $m = 3$ symbolic SOS theorem + $(6, 3)/(6, 4)/(6, 5)$ bundles, and Phase 5 universal all-$n$ / all-$(n, m)$ symbolic SOS theorems + $(7, 4)/(7, 5)/(7, 6)/(6, 3)$ zero-remainder bundles), preprint paper ([`paper/note.pdf`](paper/note.pdf), source [`paper/note.tex`](paper/note.tex)), full audited notes ([`docs/coloring_game_quantum_value_note.md`](docs/coloring_game_quantum_value_note.md), [`docs/coloring_game_phase4_note.md`](docs/coloring_game_phase4_note.md), [`docs/coloring_game_phase5_note.md`](docs/coloring_game_phase5_note.md)), and standalone exact Python verification scripts for the complete-graph colouring game of W. Bolduc and M. Jennings, *Quantum Coloring Games on Complete Graphs*, preprint [`arXiv:2611.19002v1`](https://arxiv.org/abs/2611.19002v1) (2026), open question of Section 5.1.
+Self-contained exact-arithmetic strategies, rational NPA sum-of-squares certificates (levels `1+AB`, `2`, `2+AAB`, $m = 2$, Phase 4 universal all-$n$ $m = 3$ symbolic SOS theorem + $(6, 3)/(6, 4)/(6, 5)$ bundles, and Phase 5 universal all-$n$ / all-$(n, m)$ symbolic SOS theorems + $(7, 4)/(7, 5)/(7, 6)/(6, 3)$ zero-remainder bundles), preprint paper ([`paper/note.pdf`](paper/note.pdf), source [`paper/note.tex`](paper/note.tex)), full audited notes ([`docs/coloring_game_quantum_value_note.pdf`](docs/coloring_game_quantum_value_note.pdf), [`docs/coloring_game_phase4_note.pdf`](docs/coloring_game_phase4_note.pdf), [`docs/coloring_game_phase5_note.pdf`](docs/coloring_game_phase5_note.pdf)), and standalone exact Python verification scripts for the complete-graph colouring game of W. Bolduc and M. Jennings, *Quantum Coloring Games on Complete Graphs*, preprint [`arXiv:2611.19002v1`](https://arxiv.org/abs/2611.19002v1) (2026), open question of Section 5.1.
 
 ## Phase 4 Addition: Universal All-$n$ $m = 3$ Exact Symbolic SOS Theorem, KRS Non-Synchronous Advantage, & $(6, 3)/(6, 4)/(6, 5)$ Bundles
 
-See [`docs/coloring_game_phase4_note.md`](docs/coloring_game_phase4_note.md) and `data/coloring_game_phase4/` (verified read-only with pure-Python stdlib arithmetic by `python3 scripts/coloring_game_phase4_certify.py --verify-only` and included in `./verify.sh`):
+See [`docs/coloring_game_phase4_note.pdf`](docs/coloring_game_phase4_note.pdf) and `data/coloring_game_phase4/` (verified read-only with pure-Python stdlib arithmetic by `python3 scripts/coloring_game_phase4_certify.py --verify-only` and included in `./verify.sh`):
 
 1. **Universal All-$n$ $m = 3$ Exact Symbolic SOS Theorem (proved exactly):** A single 8-block symbolic certificate (`data/coloring_game_phase4/m3_universal_sos.json`, 215 $S_n$-word orbits, 17 pivots certified strictly positive over $\mathbb{Q}(c)$ on $[7/50, 1 - \sqrt{6}/3)$ via exact `LDL^T` + Sturm root counting, plus 26 concrete pure-`Fraction` `LDL^T` replays) establishes the universal parabola upper bound $P_{n, 3}(p)$ and proves $\omega_q(n, 3; p) = \omega_{qc}(n, 3; p) = S_{n, 3}(p)$ for every $n \ge 6$ and $p \ge p_*(n, 3) \in \mathbb{Q}(\sqrt{6})$ (strictly slashing Bolduc–Jennings Thm 4.4.6 for every $n \ge 6$, asymptotically $(3 - \sqrt{6})/(9 - \sqrt{6}) \approx 0.08402$ vs $2/5 = 0.4$).
 2. **All-$n \ge 7$ Exact Synchronous Onset and Two-Line Failure for $m = 3$ (proved exactly):** Explicit one-color-shared KRS finite-dimensional strategies over $\mathbb{Q}$ strictly exceed $\max(S_{n, 3}, D_{n, 3})$ for **every $n \ge 7$** and match $P_{n, 3}(p)$ tangentially at $p_*(n, 3)$, proving exact synchronous optimality onset $p_*(n, 3)$ for all $n \ge 7$.
@@ -12,7 +12,7 @@ See [`docs/coloring_game_phase4_note.md`](docs/coloring_game_phase4_note.md) and
 
 ## Phase 5 Addition: Universal Symbolic SOS Theorems, Shared-Colour KRS Transitions, & $(7, 4)/(7, 5)/(7, 6)$ Bundles
 
-See [`docs/coloring_game_phase5_note.md`](docs/coloring_game_phase5_note.md) and `data/coloring_game_phase5/` (verified read-only with pure-Python stdlib arithmetic by `python3 scripts/coloring_game_phase5_certify.py --verify-only` and included in `./verify.sh`):
+See [`docs/coloring_game_phase5_note.pdf`](docs/coloring_game_phase5_note.pdf) and `data/coloring_game_phase5/` (verified read-only with pure-Python stdlib arithmetic by `python3 scripts/coloring_game_phase5_certify.py --verify-only` and included in `./verify.sh`):
 
 1. **Universal All-$n$ $m = 4$ Exact Symbolic $\mathbb{F}_2^2$ SOS Theorem (proved exactly):** At certified sufficient scalar $c_4^{\mathrm{sharp}} = 379/2500$ (11 blocks, 111 symbolic orbit equations, exact rational `LDL^T`), $\omega_q(n, 4; p) = \omega_{qc}(n, 4; p) = S_{n, 4}(p)$ for all $n \ge 4$ and $p \ge \frac{379n - 1250}{1629n - 2500}$ (strictly beating Bolduc–Jennings Thm 4.4.6 for every $n \ge 5$, asymptotically $379/1629 \approx 0.2327 < 1/3$), paired with a certified symbolic $\mathbb{Q}[c][n]$ upper curve on $c \in [3/50, 19/125]$ for all $n \ge 2$ via exact $\mathbb{Q}(c)$ `LDL^T` + Sturm root counting.
 2. **Universal All-$(n, m)$ Exact Symbolic $\mathbb{Q}(m)[n]$ Projector SOS Theorem (proved exactly):** A single 11-block bivariate certificate (215 equations, exact $\mathbb{Q}(m)$ `LDL^T` + Sturm root counting on $[4, 13]$ + concrete `Fraction` `LDL^T` at every integer $m \in \{4, \dots, 13\}$) proves $\omega_q(n, m; p) = \omega_{qc}(n, m; p) = S_{n, m}(p)$ for all $m \in \{4, \dots, 13\}$, $n \ge m$, and $p \ge \frac{(m + 13)n - 13m}{(14m + 13)n - 26m}$, strictly slashing Thm 4.4.6 for every $m \in \{4, \dots, 12\}, n > m$ and matching it identically at $m = 13$.
@@ -29,7 +29,7 @@ Every statement in this repository carries one of five evidence classes:
 2. **Certified two-sided bounds:** Lower bounds from exact finite-dimensional strategies and upper bounds from exact rational sum-of-squares certificates (extended between adjacent certified points by convexity); **no exact value is claimed on these intervals**.
 3. **Numerical evidence only:** Floating-point SDP scans and seesaw runs (`data/coloring_game/npa_*scan*.json`, `npa_block_baseline_*.json`, `npa_level2aab_*.json`, `seesaw_*.json`, `trine_family_n5_m4.json`), included solely as context and never used as proof.
 4. **Published by others:** Prior results from `arXiv:2611.19002v1` (the Section 4.1 synchronous strategy, Theorem 4.3.2, Theorem 4.4.6, Section 4.5 dumping strategy, and Section 1.4 citing Cui et al. for $m = 2, p = 1/n$), Tsirelson's theorem for XOR games (B. S. Tsirelson, 1987; see R. Cleve, P. Høyer, B. Toner, and J. Watrous, `arXiv:quant-ph/0404076`), and the classical optimum for $0 < p < 2/(m + 2)$ formalized in Lean in `the-omega-institute/trureturing` (issue `#33102`, PR `#33142`, merged 2026-11-22).
-5. **Written proof, not machine-checked:** The general-$n$ ($n \ge 3$) $m = 2$ sum-of-squares identity written in the Methods section of [`docs/coloring_game_quantum_value_note.md`](docs/coloring_game_quantum_value_note.md) beyond the explicitly machine-checked cases $n = 3, \dots, 12$.
+5. **Written proof, not machine-checked:** The general-$n$ ($n \ge 3$) $m = 2$ sum-of-squares identity written in the Methods section of [`docs/coloring_game_quantum_value_note.pdf`](docs/coloring_game_quantum_value_note.pdf) beyond the explicitly machine-checked cases $n = 3, \dots, 12$.
 
 Throughout this repository, **"quantum value"** always names the correlation set: the **tensor-product quantum value** (supremum over finite-dimensional strategies), the **commuting-operator quantum value** (supremum over commuting projective strategies), or **both tensor-product and commuting-operator quantum values** where both coincide.
 
@@ -78,7 +78,7 @@ In the $K_n$ colouring game with $m$ colours ($2 \le m < n$) and diagonal weight
 
 #### 4. $m = 2$ — Exact Formula (No Novelty Claimed)
 - **Both the tensor-product quantum value and the commuting-operator quantum value** equal $\max\bigl(1 - p,\; \frac{1 + p}{2} + \frac{1 - p}{2(n - 1)}\bigr)$ for every $p \in [0, 1]$, crossing at $p_c = \frac{n - 2}{3n - 4}$.
-- **Proved exactly** for $n = 3, \dots, 12$ (`scripts/coloring_game_m2.py`: 60 exact canonical sum-of-squares identities at $p \in \{0, 1/7, p_c, 1/2, 5/6, 1\}$, exact strategies for $n = 3\dots 12$, and level-1 Gram certificates `m2cert_n3_pc.json`–`m2cert_n8_pc.json`); **written proof, not machine-checked** for every $n \ge 3$ in [`docs/coloring_game_quantum_value_note.md`](docs/coloring_game_quantum_value_note.md).
+- **Proved exactly** for $n = 3, \dots, 12$ (`scripts/coloring_game_m2.py`: 60 exact canonical sum-of-squares identities at $p \in \{0, 1/7, p_c, 1/2, 5/6, 1\}$, exact strategies for $n = 3\dots 12$, and level-1 Gram certificates `m2cert_n3_pc.json`–`m2cert_n8_pc.json`); **written proof, not machine-checked** for every $n \ge 3$ in [`docs/coloring_game_quantum_value_note.pdf`](docs/coloring_game_quantum_value_note.pdf).
 - **No novelty is claimed for $m = 2$:** the $m = 2$ game is an XOR game and the upper bound is a short consequence of **Tsirelson's theorem** for XOR games (B. S. Tsirelson, 1987; see R. Cleve, P. Høyer, B. Toner, and J. Watrous, `arXiv:quant-ph/0404076`); Bolduc & Jennings (`arXiv:2611.19002v1`) covers $p \ge 1/2$ (Theorem 4.4.6) and cites Cui et al. for $p = 1/n$ (Section 1.4).
 
 ---
@@ -95,7 +95,7 @@ Running `./verify.sh` (several minutes on one core) executes:
 1. `scripts/coloring_game_verify.py`: re-verifies all Section 4.1 Fourier strategies over $\mathbb{Q}(\zeta_N)$, Section 4.5 dumping strategies, classical grid checks against `trureturing` PR `#33142`, the Hadamard-row synchronous family, the three exact $\mathbb{Q}(\sqrt{3})$ trine-dumping strategies for $(5, 4)$, and **all 37 exact rational sum-of-squares certificates** (`19` level-`1+AB`, `12` symmetry-adapted block level-`2` / `2+AAB`, `6` $m = 2$ level-`1`), matching `data/coloring_game/verification.json` exactly.
 2. `scripts/coloring_game_m2.py`: re-verifies all 60 $m = 2$ canonical SOS identities ($n = 3\dots 12$), strategies, and the 6 crossing certificates (`m2cert_n3_pc.json`–`m2cert_n8_pc.json`), matching committed data.
 3. `scripts/coloring_game_results.py`: rebuilds `data/coloring_game/results.json` from verified data and checks exact equality.
-4. `scripts/coloring_game_write_note.py --check`: verifies that [`docs/coloring_game_quantum_value_note.md`](docs/coloring_game_quantum_value_note.md) matches the committed JSON data byte-for-byte.
+4. `scripts/coloring_game_write_note.py --check`: verifies that [`docs/coloring_game_quantum_value_note.pdf`](docs/coloring_game_quantum_value_note.pdf) matches the committed JSON data byte-for-byte.
 5. `pytest` (when installed): runs algebra, mutation, block-criterion, trine-dumping, $m = 2$, consistency, and hygiene checks (run `uv run --extra test pytest tests/test_coloring_game.py -q` or `PYTHONPATH=src python3 -m pytest -q tests/` to also re-run every parametrized certificate test inside `pytest`).
 
 ---
@@ -113,7 +113,7 @@ Running `./verify.sh` (several minutes on one core) executes:
 │   ├── note.pdf                                     # 13-page preprint note
 │   └── note.tex                                     # LaTeX source for the preprint note
 ├── docs/
-│   └── coloring_game_quantum_value_note.md          # Generated complete note (tables, methods, numerics)
+│   └── coloring_game_quantum_value_note.pdf          # Generated complete note (tables, methods, numerics)
 ├── src/qc_lab/
 │   ├── __init__.py
 │   ├── coloring_game.py                             # Exact cyclotomic strategies, canonical algebra, exact LDL^T
@@ -123,7 +123,7 @@ Running `./verify.sh` (several minutes on one core) executes:
 │   ├── coloring_game_verify.py                      # Exact re-verifier for all 37 certificates & strategies
 │   ├── coloring_game_m2.py                          # Exact m = 2 SOS decompositions & level-1 certificates
 │   ├── coloring_game_results.py                     # Rebuilds results.json from verified certificates & strategies
-│   ├── coloring_game_write_note.py                  # Generates / --checks docs/coloring_game_quantum_value_note.md
+│   ├── coloring_game_write_note.py                  # Generates / --checks docs/coloring_game_quantum_value_note.pdf
 │   └── coloring_game_*.py                           # Optional solver-side search, SDP scan & seesaw scripts
 ├── tests/
 │   └── test_coloring_game.py                        # Algebra, baseline, certificate, block, mutation & hygiene tests

@@ -38,7 +38,7 @@ Rather than bounding the Haar rotation average on $\mathrm{SO}(3)$ via worst-cas
 
 All integrals are evaluated in exact `fractions.Fraction` and outward-rounded **320-bit dyadic intervals** (`DyadicInterval`), with both sphere decompositions independently bracketing total solid angle $4\pi$ to $< 10^{-15}$.
 
-Full mathematical writeup: [`paper/note.md`](paper/note.md).
+Full mathematical writeup: [`paper/note.pdf`](paper/note.pdf).
 
 ---
 
@@ -77,6 +77,6 @@ Optional checks:
 - `data/grothendieck/kg3_upper_rotation_certificate.json` — Complete exact certificate (1,620 facets, parameters, enclosures)
 - `data/grothendieck/pol406.dat` & `pol406_dib23_rational.txt` — Upstream `BellPolytopes.jl` (MIT License) vertices and exact rational unit vectors
 - `data/grothendieck/dib23_published_rationals.json` — Exact 285-digit $\eta^2$, $\upsilon$, and $v_0 = 173/250$ from DIB23 supplement
-- `paper/note.md` — Complete self-contained mathematical proof note
+- `paper/note.pdf` — Complete self-contained mathematical proof note
 - `figures/kg3_bound_figure.png` & `figures/make_three_options.py` — Publication-grade figure (`2880×1620`) rendered directly from the certified `pol406` vertices and 1,620 hull facets (with the 120 facets touching the inscribed sphere $\eta = 0.9967561$ highlighted)
 - `tests/test_grothendieck_kg3.py` — 25 verification, tamper-resistance, and numerical cross-check tests

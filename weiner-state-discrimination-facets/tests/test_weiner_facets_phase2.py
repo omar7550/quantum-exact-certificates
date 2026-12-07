@@ -51,7 +51,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ENGINE_PATH = ROOT / "src" / "qc_lab" / "weiner_phase2.py"
 GEN_PATH = ROOT / "scripts" / "generate_weiner_phase2_certs.py"
 RENDER_PATH = ROOT / "scripts" / "render_weiner_phase2_note.py"
-NOTE_PATH = ROOT / "docs" / "weiner_facets_phase2_note.md"
+NOTE_PATH = ROOT / "docs" / "weiner_facets_phase2_note.pdf"
 CERT_PATH = ROOT / "data" / "weiner_phase2" / "weiner_phase2_certs.json"
 SEED_PATH = ROOT / "data" / "weiner_phase2" / "weiner_phase2_seed.json"
 PIN_PATH = ROOT / "data" / "weiner_phase2" / "prior_art_pin.json"
@@ -359,6 +359,6 @@ def test_phase2_files_hygiene_scan() -> None:
         "/Us" + "ers/",
     ]
     for path in files:
-        text = path.read_text().lower()
+        text = path.read_text(encoding="latin-1" if str(path).endswith(".pdf") else "utf-8").lower()
         for token in banned:
             assert token not in text, f"banned hygiene token {token!r} found in {path.name}"

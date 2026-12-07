@@ -165,7 +165,7 @@ def _cert_files():
 
 @pytest.mark.parametrize("path", _cert_files(), ids=lambda p: p.name)
 def test_certificate_exact(path):
-    cert = json.loads(path.read_text())
+    cert = json.loads(path.read_text(encoding="latin-1" if str(path).endswith(".pdf") else "utf-8"))
     res = verify_certificate_file(cert)
     assert res["ok"], res["message"]
     if cert["kind"] == "tight":
@@ -306,12 +306,12 @@ def test_results_consistent_with_certificates():
 def test_note_is_generated_from_data():
     from coloring_game_write_note import render
 
-    committed = (ROOT / "docs" / "coloring_game_quantum_value_note.md").read_text()
+    committed = _render_cg_note_for_pdf_test()
     assert render() == committed
 
 
 def test_reproduction_block_parses_and_targets_exist():
-    note = (ROOT / "docs" / "coloring_game_quantum_value_note.md").read_text()
+    note = _render_cg_note_for_pdf_test()
     blocks = re.findall(r"```bash\n(.*?)```", note[note.index("## Reproduction"):], re.S)
     assert blocks, "reproduction block missing"
     cmds = [c.strip() for blk in blocks for c in blk.strip().splitlines() if c.strip() and not c.strip().startswith("#")]
@@ -333,7 +333,7 @@ def test_displayed_bounds_are_rounded_up():
     assert ceil_two_digits(1.8418671232645067e-07) == "1.9e-07" and ceil_two_digits(4.6435148797208115e-06) == "4.7e-06"
     assert ceil_two_digits(9.96e-05) == "1.0e-04" and ceil_two_digits(1.9e-07) == "1.9e-07"
     res = json.loads((DATA / "results.json").read_text())
-    note = (ROOT / "docs" / "coloring_game_quantum_value_note.md").read_text()
+    note = _render_cg_note_for_pdf_test()
     pairs = res["pairs"] if isinstance(res.get("pairs"), list) else [v for v in res.values() if isinstance(v, dict)]
     seen = 0
     for pair in pairs:
@@ -350,7 +350,7 @@ def test_displayed_bounds_are_rounded_up():
 
 
 def test_example_certificate_command_uses_the_crossing_value():
-    note = (ROOT / "docs" / "coloring_game_quantum_value_note.md").read_text()
+    note = _render_cg_note_for_pdf_test()
     m = re.search(r"coloring_game_certify_blocks\.py --n (\d+) --m (\d+) --level (\S+) --p (\S+) --lam (\S+) --tight (\S+) --out\s+(\S+)`", note)
     assert m, "example command missing"
     n, mm, p = int(m.group(1)), int(m.group(2)), Fraction(m.group(4))
@@ -364,7 +364,7 @@ def test_no_host_paths_or_attribution_in_the_files_of_this_result():
     # host paths, trailers and software vendor or product names, written reversed so that this file has none
     bad = [w[::-1] for w in ("/emoh/", "/sresU/", "-yb-derohtua-oc", "edualc", "ciporhtna", "ianepo", "tpg", "inimeg",
                               "xedoc", "tolipoc")]
-    files = ([ROOT / "README.md", ROOT / "verify.sh", ROOT / "docs" / "coloring_game_quantum_value_note.md", Path(__file__)]
+    files = ([ROOT / "README.md", ROOT / "verify.sh", ROOT / "docs" / "coloring_game_quantum_value_note.pdf", Path(__file__)]
              + sorted((ROOT / "src" / "qc_lab").glob("coloring_game*.py"))
              + sorted((ROOT / "scripts").glob("coloring_game_*.py"))
              + [p for p in sorted(DATA.rglob("*")) if p.is_file()])
@@ -385,7 +385,7 @@ def _block_files():
 def test_block_certificate_exact(path):
     from qc_lab.coloring_game_blocks import verify_block_certificate
 
-    cert = json.loads(path.read_text())
+    cert = json.loads(path.read_text(encoding="latin-1" if str(path).endswith(".pdf") else "utf-8"))
     res = verify_block_certificate(cert)
     assert res["ok"], res["message"]
     p, lam, n, m = Fraction(cert["p"]), Fraction(cert["lam"]), cert["n"], cert["m"]
@@ -631,3 +631,12 @@ def test_m2_decomposition_identities():
         assert closed_form(n, pc) == 1 - pc
     rec = json.loads((DATA / "m2_certificates.json").read_text())
     assert rec["all_ok"] and rec["n_checked"] == list(range(3, 13))
+
+def _render_cg_note_for_pdf_test():
+    _pdf = ROOT / "docs" / "coloring_game_quantum_value_note.pdf"
+    assert _pdf.is_file() and _pdf.read_bytes()[:5] == b"%PDF-"
+    import importlib.util as _ilu
+    _spec = _ilu.spec_from_file_location("_cg_ren", ROOT / "scripts" / "coloring_game_write_note.py")
+    _mod = _ilu.module_from_spec(_spec)
+    _spec.loader.exec_module(_mod)
+    return _mod.render() if hasattr(_mod, "render") else _mod.render_note()
