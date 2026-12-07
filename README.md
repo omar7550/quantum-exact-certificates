@@ -1,0 +1,28 @@
+# Quantum Exact Certificates
+
+Consolidated repository of self-contained, exact-arithmetic quantum computing and quantum information certificates (zero-ancilla Clifford+T synthesis, Quantum MaxCut hierarchy bounds, Bell/state-discrimination facets, Grothendieck `K_G(3)` bound, quantum coloring value, and qudit triorthogonal codes). Each subdirectory preserves its full original Git history and standalone `./verify.sh`.
+
+Larger multi-phase quantum code repositories remain standalone: [`pure-t-msd-frontier`](https://github.com/omar7550/pure-t-msd-frontier), [`qudit-msd-frontier`](https://github.com/omar7550/qudit-msd-frontier), [`low-weight-qldpc-frontier`](https://github.com/omar7550/low-weight-qldpc-frontier), [`oqp35-ame-open-cases`](https://github.com/omar7550/oqp35-ame-open-cases), [`bell-polytope-complete-facets`](https://github.com/omar7550/bell-polytope-complete-facets), and [`stabilizer-codetables-records`](https://github.com/omar7550/stabilizer-codetables-records).
+
+**Total imported modules:** `7` · **License:** MIT · **Verification:** enter any directory and run `./verify.sh` (and `sha256sum -c --strict CHECKSUMS.sha256` where included).
+
+| Folder | Files | `verify.sh` | Source Commit | Summary |
+| :--- | ---: | :---: | :--- | :--- |
+| [`coloring-game-quantum-value/`](./coloring-game-quantum-value) | 109 | yes | `74df1661b9` | Exact cyclotomic strategies, 19 rational NPA level-1+AB sum-of-squares certificates, and standalone verifier for the K_n quantum colouring game below p_th |
+| [`exact-clifford-t-synthesis/`](./exact-clifford-t-synthesis) | 33 | yes | `dd7eb4b68c` | Exact zero-ancilla Clifford+T synthesis: AG-curve GF(2^m) multipliers, ATQ fixed-tensor record, wrapped-cycle & degree-3 algebra optimality, and 42 integer Farkas lower bounds |
+| [`five-setting-bell-facets/`](./five-setting-bell-facets) | 75 | yes | `821344bef1` | Exact-arithmetic quantum bounds for the facet classes of the (2,5,3,2) Bell scenario and a five-setting nonlocal quantum behaviour with local four-setting restrictions |
+| [`grothendieck-kg3-bound/`](./grothendieck-kg3-bound) | 16 | yes | `cbe8fc9787` | Exact zero-float proof and certificate establishing K_G(3) < 1.4503918 (and < 1.4505072 without Krivine's bound) on pol406 |
+| [`qmaxcut-swap-level2-sparse/`](./qmaxcut-swap-level2-sparse) | 23 | yes | `24464065d0` | Exact rational LDL^T Level-2 swap-hierarchy Quantum MaxCut non-exactness certificates on non-complete 9-vertex graphs |
+| [`qudit-triorthogonal-15-1-4/`](./qudit-triorthogonal-15-1-4) | 13 | yes | `504605577d` | Certified [[15,1,4]]_7 qudit triorthogonal code, exact finite-field verifier, and pinned comparison data |
+| [`weiner-state-discrimination-facets/`](./weiner-state-discrimination-facets) | 36 | yes | `3d051d4266` | Zero-float exact noncommutative SOS certificates, polytope censuses, and quantum/GPT bounds for Weiner's state-discrimination profile facets (n = 3, 4, 5). |
+
+## Quick Integrity Check
+
+```bash
+# Verify SHA-256 checksums across every module containing CHECKSUMS.sha256
+for f in */CHECKSUMS.sha256; do (cd "$(dirname "$f")" && sha256sum -c --strict CHECKSUMS.sha256 >/dev/null && echo "OK: $(dirname "$f")") || exit 1; done
+```
+
+## License
+
+MIT — see [`LICENSE`](./LICENSE) and each module's directory.

@@ -1,0 +1,62 @@
+{
+  "repository": "omar7550/quantum-exact-certificates",
+  "module_count": 7,
+  "modules": [
+    {
+      "folder": "coloring-game-quantum-value",
+      "previous_repo": "omar7550/coloring-game-quantum-value",
+      "imported_commit": "74df1661b9be9e32a8269b6ee94639b221c9b21d",
+      "file_count": 109,
+      "has_verify_sh": true,
+      "has_checksums": false
+    },
+    {
+      "folder": "exact-clifford-t-synthesis",
+      "previous_repo": "omar7550/exact-clifford-t-synthesis",
+      "imported_commit": "dd7eb4b68c2ee179d87ffca30d8427830e9e1cfb",
+      "file_count": 33,
+      "has_verify_sh": true,
+      "has_checksums": false
+    },
+    {
+      "folder": "five-setting-bell-facets",
+      "previous_repo": "omar7550/five-setting-bell-facets",
+      "imported_commit": "821344bef15efa135c82c1509c6a29e9f848ad22",
+      "file_count": 75,
+      "has_verify_sh": true,
+      "has_checksums": false
+    },
+    {
+      "folder": "grothendieck-kg3-bound",
+      "previous_repo": "omar7550/grothendieck-kg3-bound",
+      "imported_commit": "cbe8fc9787690106058c82d6ce53a43baf0c1a0f",
+      "file_count": 16,
+      "has_verify_sh": true,
+      "has_checksums": false
+    },
+    {
+      "folder": "qmaxcut-swap-level2-sparse",
+      "previous_repo": "omar7550/qmaxcut-swap-level2-sparse",
+      "imported_commit": "24464065d08448415abde5516c1b13df01916553",
+      "file_count": 23,
+      "has_verify_sh": true,
+      "has_checksums": true
+    },
+    {
+      "folder": "qudit-triorthogonal-15-1-4",
+      "previous_repo": "omar7550/qudit-triorthogonal-15-1-4",
+      "imported_commit": "504605577d83c76c3f83a0da0df03313a7fe9b5c",
+      "file_count": 13,
+      "has_verify_sh": true,
+      "has_checksums": false
+    },
+    {
+      "folder": "weiner-state-discrimination-facets",
+      "previous_repo": "omar7550/weiner-state-discrimination-facets",
+      "imported_commit": "3d051d4266796a510f6faebc68ed8b45fa3e98a0",
+      "file_count": 36,
+      "has_verify_sh": true,
+      "has_checksums": true
+    }
+  ]
+}
