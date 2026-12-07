@@ -1,0 +1,32 @@
+{
+  "checked_utc": "2026-12-02",
+  "pinned_baseline_snapshots": [
+    "data/coloring_game/prior_art.json",
+    "data/coloring_game/phase3_prior_art.json"
+  ],
+  "target_paper": {
+    "arxiv_id": "2611.19002v1",
+    "title": "Quantum Coloring Games on Complete Graphs",
+    "authors": [
+      "Bolduc",
+      "Jennings"
+    ],
+    "submitted_date": "2026-11-13",
+    "newer_version_found": false
+  },
+  "newer_followups_found": [],
+  "scope_note": "Prior-art metadata rests on the repository's committed archived snapshots (data/coloring_game/prior_art.json and data/coloring_game/phase3_prior_art.json, checked 2026-12-02 across arXiv, INSPIRE, OpenAlex, Zenodo, and GitHub).",
+  "external_theorem_cited": {
+    "authors": [
+      "Stanislav Kruglyak",
+      "V. Rabanovich",
+      "Yurii Samoilenko"
+    ],
+    "year": 2002,
+    "title": "On sums of projections",
+    "journal": "Functional Analysis and Its Applications",
+    "volume": 36,
+    "pages": "182-195",
+    "role": "Published-by-others classification of the projection-sum spectrum Sigma_n used only to lift our proved universal SOS bound and explicit finite-d constructions to density of optimal rational points on [Lambda_n, n - Lambda_n] for all n >= 7."
+  }
+}
