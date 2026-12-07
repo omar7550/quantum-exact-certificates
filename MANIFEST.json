@@ -13,10 +13,10 @@
     {
       "folder": "exact-clifford-t-synthesis",
       "previous_repo": "omar7550/exact-clifford-t-synthesis",
-      "imported_commit": "dd7eb4b68c2ee179d87ffca30d8427830e9e1cfb",
-      "file_count": 33,
+      "imported_commit": "e4b4d6275f47108743967cc1a19bb2b0d8502ff3",
+      "file_count": 49,
       "has_verify_sh": true,
-      "has_checksums": false
+      "has_checksums": true
     },
     {
       "folder": "five-setting-bell-facets",

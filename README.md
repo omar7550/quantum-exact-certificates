@@ -9,7 +9,7 @@ Larger multi-phase quantum code repositories remain standalone: [`pure-t-msd-fro
 | Folder | Files | `verify.sh` | Source Commit | Summary |
 | :--- | ---: | :---: | :--- | :--- |
 | [`coloring-game-quantum-value/`](./coloring-game-quantum-value) | 109 | yes | `74df1661b9` | Exact cyclotomic strategies, 19 rational NPA level-1+AB sum-of-squares certificates, and standalone verifier for the K_n quantum colouring game below p_th |
-| [`exact-clifford-t-synthesis/`](./exact-clifford-t-synthesis) | 33 | yes | `dd7eb4b68c` | Exact zero-ancilla Clifford+T synthesis: AG-curve GF(2^m) multipliers, ATQ fixed-tensor record, wrapped-cycle & degree-3 algebra optimality, and 42 integer Farkas lower bounds |
+| [`exact-clifford-t-synthesis/`](./exact-clifford-t-synthesis) | 49 | yes | `e4b4d6275f` | Exact Clifford+T synthesis: AG-curve GF(2^m) multipliers, ATQ fixed-tensor records (`hamming_15_high_block8` T=95, `qcla_mod_7_block2` T=100), pre-measurement Hadamard-gadgetized `hwb8` (T=2698, h=1103), wrapped-cycle & degree-3/4 algebra optimality, and Farkas lower bounds |
 | [`five-setting-bell-facets/`](./five-setting-bell-facets) | 75 | yes | `821344bef1` | Exact-arithmetic quantum bounds for the facet classes of the (2,5,3,2) Bell scenario and a five-setting nonlocal quantum behaviour with local four-setting restrictions |
 | [`grothendieck-kg3-bound/`](./grothendieck-kg3-bound) | 16 | yes | `cbe8fc9787` | Exact zero-float proof and certificate establishing K_G(3) < 1.4503918 (and < 1.4505072 without Krivine's bound) on pol406 |
 | [`qmaxcut-swap-level2-sparse/`](./qmaxcut-swap-level2-sparse) | 23 | yes | `24464065d0` | Exact rational LDL^T Level-2 swap-hierarchy Quantum MaxCut non-exactness certificates on non-complete 9-vertex graphs |

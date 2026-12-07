@@ -1,0 +1,837 @@
+{
+  "schema": "exact-clifford-t-synthesis/atq-frontier-prior-art-pin/v1",
+  "pinned_date": "2026-12-07",
+  "scope": "Clifford+T T-count prior-art pin through December 2026 over the named benchmark corpus, strictly separating: (1) Regime A: Ancilla-free fixed-tensor phase-polynomial blocks (h=0, a=0, pure unitary equivalence U_opt = omega^k U_orig over Z[1/sqrt(2), i]) on AlphaTensor-Quantum benchmarks_no_gadgets.npz (48 keys); and (2) Regime B: Full-circuit pre-measurement Hadamard-gadgetized Feynman benchmarks (h > 0 Hadamard-gadget ancillas with initial/final H framing matching the pre-measurement gadgetized unitary convention of Heyfron-Campbell 2019 and Vandaele 2025). The committed Regime B QASM is a gate-only (n+h)-qubit unitary satisfying U_opt = omega^k U_gad; recovering the n-qubit logical map directly from the gate-only QASM uses all-zero ancilla post-selection 2^{h/2} <0^h|_anc U_opt |x, 0^h> = omega^k U_orig |x> with exact input-independent success probability 2^{-h} (2^{-1103} for hwb8). Deterministic realization without post-selection requires ancilla measurement and outcome-dependent classical feed-forward Pauli corrections, which are not emitted in the gate-only QASM.",
+  "upstream_formatting_and_redistribution_notes": {
+    "verbatim_formatting_exceptions": "hwb6.qc (trailing blank line at EOF) and qft_4.qc (trailing spaces on lines 17 and 137 plus trailing blank line at EOF) are preserved verbatim to match their pinned upstream meamy/feynman@d2c382a2ab43a40a87f12f4255645bbb55f704f8 SHA-256 digests.",
+    "redistribution_restrictions": "hwb6.qc and hwb8.qc carry an upstream copyright and no-redistribution header (Saeedi, Saheb Zamani, Sedighi, and Sasanian, 2007-2010). They are retained strictly for private local verification; any external or public distribution must exclude those vendored .qc files and instead fetch from the pinned upstream commit and verify SHA-256."
+  },
+  "pinned_repositories": {
+    "meamy_feynman": {
+      "url": "https://github.com/meamy/feynman",
+      "commit_sha": "d2c382a2ab43a40a87f12f4255645bbb55f704f8",
+      "benchmark_subdir": "benchmarks/qc"
+    },
+    "alphatensor_quantum": {
+      "url": "https://github.com/google-deepmind/alphatensor_quantum",
+      "commit_sha": "3def81a2a42666416a4a8041eea6e1bc98bc8e9f",
+      "local_benchmarks_no_gadgets_sha256": "aa951cc2b12c8a397d18326ed177b64e73b4257faefc587c50cf7476e113efb2",
+      "local_reference_json": "data/atq_frontier/atq_qcla_mod_7_block2_ref.json"
+    },
+    "vandaele_quantum_circuit_optimization": {
+      "url": "https://github.com/VivienVandaele/quantum-circuit-optimization",
+      "commit_sha": "231e6fe9f92d"
+    },
+    "polytof": {
+      "url": "https://github.com/ZIB-IOL/polytof",
+      "commit_sha": "0dcac107d15a"
+    },
+    "vartodd": {
+      "url": "https://github.com/DanilkaFish/VarTodd",
+      "commit_sha": "409788270f9b"
+    },
+    "wang_tcount_rm_lns": {
+      "url": "https://github.com/haosenwang1018/tcount-rm-lns",
+      "commit_sha": "bddc5898cdf4"
+    }
+  },
+  "literature_sources": {
+    "feynopt_2014_2019": {
+      "citation": "M. Amy, D. Maslov, M. Mosca, Polynomial-Time T-Depth Optimization of Clifford+T Circuits via Matroid Partitioning, IEEE TCAD 33(10) (2014); M. Amy, M. Mosca, T-count optimization and Reed-Muller codes, IEEE Trans. Inf. Theory 65(8) (2019), arXiv:1601.07363",
+      "url": "https://arxiv.org/abs/1601.07363"
+    },
+    "todd_2019": {
+      "citation": "L. E. Heyfron, E. T. Campbell, An efficient quantum compiler that reduces T count, Quantum Sci. Technol. 4, 015004 (2019), arXiv:1712.01557",
+      "url": "https://arxiv.org/abs/1712.01557"
+    },
+    "pyzx_2020": {
+      "citation": "A. Kissinger, J. van de Wetering, Reducing the number of non-Clifford gates in quantum circuits, Phys. Rev. A 102, 022406 (2020), arXiv:1903.10477",
+      "url": "https://arxiv.org/abs/1903.10477"
+    },
+    "alphatensor_quantum_2025": {
+      "citation": "F. J. R. Ruiz et al., Quantum circuit optimization with AlphaTensor, Nature Machine Intelligence 7 (2025), doi:10.1038/s42256-025-01001-1, arXiv:2402.14396",
+      "url": "https://arxiv.org/abs/2402.14396",
+      "notes": "Tables 1-3: no-gadgetization Waring-rank T-counts (whole circuits and split blocks in benchmarks_no_gadgets.npz, including qcla_mod_7_block2=104 in Table 3) and Toffoli/CS gadgetized T-counts (2T per CCZ gadget, measurement-assisted). Does not report hwb8."
+    },
+    "fasttodd_tohpe_2025": {
+      "citation": "V. Vandaele, Lower T-count with faster algorithms, Quantum 9, 1860 (2025), arXiv:2407.08695v2; InternalHOpt arXiv:2302.07040; FastTMerge/BBMerge arXiv:2407.07846",
+      "url": "https://arxiv.org/abs/2407.08695",
+      "notes": "PDF Table 1: full-circuit Hadamard-gadgetized T-counts after FastTMerge+InternalHOpt+FastTODD/TOHPE (including hwb8: n=12, h=1103, pre-opt T=3517, TOHPE=2763, FastTODD=2763 at 24h cutoff; mod_mult_55: h=3). PDF Table 2: ancilla-free (no Hadamard gadgetization) T-counts (hwb8 best=3487)."
+    },
+    "polytof_2026": {
+      "citation": "K. Khoruzhii, P. Gelss, S. Pokutta, Tensor Decomposition for Non-Clifford Gate Minimization, arXiv:2602.15285v2 (updated Oct 2026)",
+      "url": "https://arxiv.org/abs/2602.15285",
+      "notes": "PDF Table 1: Toffoli-minimization r_cp and Waring T-minimization r_w on Hadamard-gadgetized Feynman benchmarks (uses h=2 on mod_mult_55; does not report hwb8)."
+    },
+    "vartodd_2026": {
+      "citation": "D. Fisher, V. Khrulkov, M. Saygin, I. Oseledets, S. Straupe, LLM-Guided Evolutionary Search for Algebraic T-Count Optimization, arXiv:2603.29894v2 (Aug 2026)",
+      "url": "https://arxiv.org/abs/2603.29894",
+      "notes": "PDF Table II: VarTODD+GigaEvo on Hadamard-gadgetized Feynman benchmarks (notably ham15-med=135, ham15-high=631, adder_8=117, qcla_adder_10=107, qcla_mod_7=153, mod_adder_1024=573; does not report hwb8)."
+    },
+    "tzap_2026": {
+      "citation": "A. Albarghouthi, Linear-Time T-Gate Optimization via Random Abstraction, arXiv:2605.13929v2 (Jul 2026)",
+      "url": "https://arxiv.org/abs/2605.13929",
+      "notes": "Phase-folding linear-time gate-only optimizer (ancilla-free model, hwb8=3517); no new Hadamard-gadgetized TODD/Waring records."
+    },
+    "mazumder_2026": {
+      "citation": "A. R. Mazumder, Exact T-counts of CCZ layers from an isotropy bound, arXiv:2610.01024v3 (Oct 2026)",
+      "url": "https://arxiv.org/abs/2610.01024",
+      "notes": "Feynman experiment caps initial T-count at 400 (excludes hwb8)."
+    },
+    "wang_2026": {
+      "citation": "H. Wang, Escaping Local Minima in T-Count Post-Optimization: Full-Signature TODD Nullspace Walks and Anchored Reed-Muller 4-Cube Search, arXiv:2612.03497v1 (Dec 2, 2026)",
+      "url": "https://arxiv.org/abs/2612.03497",
+      "notes": "Section 4.1 & PDF Table 1: evaluates 60 tensors across three AlphaTensor-Quantum archives (including the 48-key benchmarks_no_gadgets.npz archive plus two additional ATQ archives), achieving 7 strict records over ATQ/FastTODD/TOHPE (qcla_mod_7_block2=102). PDF Table 2: downstream of native Vandaele on 20 circuits (does not report hwb8)."
+    }
+  },
+  "regime_a_atq_open_blocks_no_gadgets": {
+    "8_bit_adder_block1": {
+      "n": 31,
+      "n_eff": 28,
+      "iso_lb": 43,
+      "atq": 48,
+      "fasttodd": 48,
+      "wang_2612": 48,
+      "best_prior": 48,
+      "best_source": "ATQ/FastTODD/TOHPE/Wang"
+    },
+    "8_bit_adder_block2": {
+      "n": 50,
+      "n_eff": 45,
+      "iso_lb": 77,
+      "atq": 91,
+      "fasttodd": 91,
+      "wang_2612": 91,
+      "best_prior": 91,
+      "best_source": "ATQ/FastTODD/TOHPE/Wang"
+    },
+    "hamming_15_high_block1": {
+      "n": 58,
+      "n_eff": 47,
+      "iso_lb": 86,
+      "atq": 92,
+      "fasttodd": 92,
+      "wang_2612": 92,
+      "best_prior": 92,
+      "best_source": "ATQ/FastTODD/TOHPE/Wang"
+    },
+    "hamming_15_high_block2": {
+      "n": 49,
+      "n_eff": 40,
+      "iso_lb": 72,
+      "atq": 78,
+      "fasttodd": 78,
+      "wang_2612": 78,
+      "best_prior": 78,
+      "best_source": "ATQ/FastTODD/TOHPE/Wang"
+    },
+    "hamming_15_high_block3": {
+      "n": 56,
+      "n_eff": 44,
+      "iso_lb": 77,
+      "atq": 81,
+      "fasttodd": 81,
+      "wang_2612": 81,
+      "best_prior": 81,
+      "best_source": "ATQ/FastTODD/TOHPE/Wang"
+    },
+    "hamming_15_high_block4": {
+      "n": 57,
+      "n_eff": 47,
+      "iso_lb": 84,
+      "atq": 94,
+      "fasttodd": 92,
+      "wang_2612": 92,
+      "best_prior": 92,
+      "best_source": "FastTODD/Wang"
+    },
+    "hamming_15_high_block5": {
+      "n": 46,
+      "n_eff": 34,
+      "iso_lb": 60,
+      "atq": 66,
+      "fasttodd": 66,
+      "wang_2612": 66,
+      "best_prior": 66,
+      "best_source": "ATQ/FastTODD/TOHPE/Wang"
+    },
+    "hamming_15_high_block6": {
+      "n": 50,
+      "n_eff": 39,
+      "iso_lb": 69,
+      "atq": 77,
+      "fasttodd": 75,
+      "wang_2612": 75,
+      "best_prior": 75,
+      "best_source": "FastTODD/Wang"
+    },
+    "hamming_15_high_block7": {
+      "n": 53,
+      "n_eff": 40,
+      "iso_lb": 72,
+      "atq": 86,
+      "fasttodd": 86,
+      "wang_2612": 86,
+      "best_prior": 86,
+      "best_source": "ATQ/FastTODD/TOHPE/Wang"
+    },
+    "hamming_15_high_block8": {
+      "n": 58,
+      "n_eff": 48,
+      "iso_lb": 88,
+      "atq": 100,
+      "fasttodd": 100,
+      "wang_2612": 97,
+      "wave3": 95,
+      "best_prior": 95,
+      "best_source": "Internal Wave 3 (Wang 97, ATQ 100)"
+    },
+    "hamming_15_high_block9": {
+      "n": 59,
+      "n_eff": 46,
+      "iso_lb": 86,
+      "atq": 99,
+      "fasttodd": 99,
+      "wang_2612": 97,
+      "best_prior": 97,
+      "best_source": "Wang arXiv:2612.03497v1"
+    },
+    "hamming_15_low": {
+      "n": 42,
+      "n_eff": 35,
+      "iso_lb": 71,
+      "atq": 73,
+      "fasttodd": 73,
+      "wang_2612": 73,
+      "best_prior": 73,
+      "best_source": "ATQ/FastTODD/TOHPE/Wang"
+    },
+    "hamming_15_med_block1": {
+      "n": 25,
+      "n_eff": 18,
+      "iso_lb": 33,
+      "atq": 38,
+      "fasttodd": 38,
+      "wang_2612": 38,
+      "best_prior": 38,
+      "best_source": "ATQ/FastTODD/TOHPE/Wang"
+    },
+    "hamming_15_med_block2": {
+      "n": 59,
+      "n_eff": 54,
+      "iso_lb": 105,
+      "atq": 118,
+      "fasttodd": 116,
+      "wang_2612": 111,
+      "best_prior": 111,
+      "best_source": "Wang arXiv:2612.03497v1"
+    },
+    "hwb_6": {
+      "n": 27,
+      "n_eff": 24,
+      "iso_lb": 49,
+      "atq": 51,
+      "fasttodd": 51,
+      "wang_2612": 51,
+      "best_prior": 51,
+      "best_source": "ATQ/FastTODD/TOHPE/Wang"
+    },
+    "mod_adder_1024_block1": {
+      "n": 54,
+      "n_eff": 41,
+      "iso_lb": 73,
+      "atq": 75,
+      "fasttodd": 75,
+      "wang_2612": 75,
+      "best_prior": 75,
+      "best_source": "ATQ/FastTODD/TOHPE/Wang"
+    },
+    "mod_adder_1024_block2": {
+      "n": 52,
+      "n_eff": 41,
+      "iso_lb": 66,
+      "atq": 70,
+      "fasttodd": 70,
+      "wang_2612": 70,
+      "best_prior": 70,
+      "best_source": "ATQ/FastTODD/TOHPE/Wang"
+    },
+    "mod_adder_1024_block3": {
+      "n": 53,
+      "n_eff": 43,
+      "iso_lb": 71,
+      "atq": 76,
+      "fasttodd": 76,
+      "wang_2612": 75,
+      "best_prior": 75,
+      "best_source": "Wang arXiv:2612.03497v1"
+    },
+    "mod_adder_1024_block4": {
+      "n": 55,
+      "n_eff": 42,
+      "iso_lb": 70,
+      "atq": 77,
+      "fasttodd": 77,
+      "wang_2612": 77,
+      "best_prior": 77,
+      "best_source": "ATQ/FastTODD/TOHPE/Wang"
+    },
+    "mod_adder_1024_block5": {
+      "n": 54,
+      "n_eff": 44,
+      "iso_lb": 68,
+      "atq": 73,
+      "fasttodd": 73,
+      "wang_2612": 73,
+      "best_prior": 73,
+      "best_source": "ATQ/FastTODD/TOHPE/Wang"
+    },
+    "mod_adder_1024_block6": {
+      "n": 52,
+      "n_eff": 42,
+      "iso_lb": 70,
+      "atq": 83,
+      "fasttodd": 81,
+      "wang_2612": 81,
+      "best_prior": 81,
+      "best_source": "FastTODD/Wang"
+    },
+    "mod_adder_1024_block7": {
+      "n": 59,
+      "n_eff": 50,
+      "iso_lb": 79,
+      "atq": 87,
+      "fasttodd": 87,
+      "wang_2612": 86,
+      "best_prior": 86,
+      "best_source": "Wang arXiv:2612.03497v1"
+    },
+    "mod_adder_1024_block8": {
+      "n": 56,
+      "n_eff": 43,
+      "iso_lb": 65,
+      "atq": 73,
+      "fasttodd": 73,
+      "wang_2612": 73,
+      "best_prior": 73,
+      "best_source": "ATQ/FastTODD/TOHPE/Wang"
+    },
+    "mod_adder_1024_block9": {
+      "n": 56,
+      "n_eff": 46,
+      "iso_lb": 75,
+      "atq": 89,
+      "fasttodd": 87,
+      "wang_2612": 85,
+      "best_prior": 85,
+      "best_source": "Wang arXiv:2612.03497v1"
+    },
+    "mod_adder_1024_block10": {
+      "n": 53,
+      "n_eff": 33,
+      "iso_lb": 56,
+      "atq": 59,
+      "fasttodd": 59,
+      "wang_2612": 59,
+      "best_prior": 59,
+      "best_source": "ATQ/FastTODD/TOHPE/Wang"
+    },
+    "mod_red_21": {
+      "n": 28,
+      "n_eff": 24,
+      "iso_lb": 49,
+      "atq": 51,
+      "fasttodd": 51,
+      "wang_2612": 51,
+      "best_prior": 51,
+      "best_source": "ATQ/FastTODD/TOHPE/Wang"
+    },
+    "qcla_adder_10_block1": {
+      "n": 37,
+      "n_eff": 33,
+      "iso_lb": 48,
+      "atq": 53,
+      "fasttodd": 53,
+      "wang_2612": 53,
+      "best_prior": 53,
+      "best_source": "ATQ/FastTODD/TOHPE/Wang"
+    },
+    "qcla_adder_10_block2": {
+      "n": 48,
+      "n_eff": 43,
+      "iso_lb": 68,
+      "atq": 82,
+      "fasttodd": 82,
+      "wang_2612": 82,
+      "best_prior": 82,
+      "best_source": "ATQ/FastTODD/TOHPE/Wang"
+    },
+    "qcla_mod_7_block1": {
+      "n": 50,
+      "n_eff": 50,
+      "iso_lb": 83,
+      "atq": 95,
+      "fasttodd": 95,
+      "wang_2612": 95,
+      "best_prior": 95,
+      "best_source": "ATQ/FastTODD/TOHPE/Wang"
+    },
+    "qcla_mod_7_block2": {
+      "n": 59,
+      "n_eff": 54,
+      "iso_lb": 91,
+      "atq": 104,
+      "fasttodd": 104,
+      "wang_2612": 102,
+      "best_prior": 102,
+      "best_source": "Wang arXiv:2612.03497v1"
+    },
+    "qft_4": {
+      "n": 43,
+      "n_eff": 41,
+      "iso_lb": 47,
+      "atq": 53,
+      "fasttodd": 53,
+      "wang_2612": 53,
+      "best_prior": 53,
+      "best_source": "ATQ/FastTODD/TOHPE/Wang"
+    }
+  },
+  "regime_b_full_feynman_hadamard_gadgetized": {
+    "adder_8": {
+      "n": 24,
+      "h_vandaele": 37,
+      "total_qubits": 61,
+      "pre_opt_t": 173,
+      "atq_split_t": 139,
+      "tohpe": 119,
+      "fasttodd": 119,
+      "polytof_rw": 117,
+      "vartodd": 117,
+      "wang_native": 119,
+      "best_prior": 117,
+      "best_source": "Polytof / VarTODD"
+    },
+    "barenco_tof_3": {
+      "n": 5,
+      "h_vandaele": 3,
+      "total_qubits": 8,
+      "pre_opt_t": 16,
+      "atq_split_t": 13,
+      "tohpe": 13,
+      "fasttodd": 13,
+      "polytof_rw": 13,
+      "vartodd": 13,
+      "best_prior": 13,
+      "best_source": "Exact optimal (ATQ/Wave2)"
+    },
+    "barenco_tof_4": {
+      "n": 7,
+      "h_vandaele": 7,
+      "total_qubits": 14,
+      "pre_opt_t": 28,
+      "atq_split_t": 23,
+      "tohpe": 23,
+      "fasttodd": 23,
+      "polytof_rw": 23,
+      "vartodd": 23,
+      "best_prior": 23,
+      "best_source": "Exact optimal (Wave2 iso)"
+    },
+    "barenco_tof_5": {
+      "n": 9,
+      "h_vandaele": 11,
+      "total_qubits": 20,
+      "pre_opt_t": 40,
+      "atq_split_t": 33,
+      "tohpe": 33,
+      "fasttodd": 33,
+      "polytof_rw": 33,
+      "vartodd": 33,
+      "best_prior": 33,
+      "best_source": "Exact optimal (Wave2 iso)"
+    },
+    "barenco_tof_10": {
+      "n": 19,
+      "h_vandaele": 31,
+      "total_qubits": 50,
+      "pre_opt_t": 100,
+      "atq_split_t": 83,
+      "tohpe": 83,
+      "fasttodd": 83,
+      "polytof_rw": 83,
+      "vartodd": 83,
+      "best_prior": 83,
+      "best_source": "Exact optimal (Wave2 iso)"
+    },
+    "csla_mux_3": {
+      "n": 15,
+      "h_vandaele": 6,
+      "total_qubits": 21,
+      "pre_opt_t": 62,
+      "atq_split_t": 39,
+      "tohpe": 39,
+      "fasttodd": 39,
+      "polytof_rw": 39,
+      "vartodd": 39,
+      "best_prior": 39,
+      "best_source": "Exact optimal (Q7/Wave2 iso)"
+    },
+    "csum_mux_9": {
+      "n": 30,
+      "h_vandaele": 12,
+      "total_qubits": 42,
+      "pre_opt_t": 84,
+      "atq_split_t": 71,
+      "tohpe": 71,
+      "fasttodd": 71,
+      "polytof_rw": 71,
+      "vartodd": 71,
+      "best_prior": 71,
+      "best_source": "Exact optimal (Wave2 iso)"
+    },
+    "grover_5": {
+      "n": 9,
+      "h_vandaele": 68,
+      "total_qubits": 77,
+      "pre_opt_t": 166,
+      "atq_split_t": 152,
+      "tohpe": 143,
+      "fasttodd": 143,
+      "polytof_rw": 143,
+      "vartodd": 143,
+      "wang_native": 143,
+      "best_prior": 143,
+      "best_source": "FastTODD/Polytof/VarTODD/Wang (77-qubit tensor)"
+    },
+    "ham15-low": {
+      "n": 17,
+      "h_vandaele": 25,
+      "total_qubits": 42,
+      "pre_opt_t": 97,
+      "atq_split_t": 73,
+      "tohpe": 77,
+      "fasttodd": 77,
+      "polytof_rw": 73,
+      "vartodd": 73,
+      "wang_native": 73,
+      "best_prior": 73,
+      "best_source": "ATQ/Polytof/VarTODD/Wang"
+    },
+    "ham15-med": {
+      "n": 17,
+      "h_vandaele": 54,
+      "total_qubits": 71,
+      "pre_opt_t": 212,
+      "atq_split_t": 156,
+      "tohpe": 147,
+      "fasttodd": 137,
+      "polytof_rw": 137,
+      "vartodd": 135,
+      "best_prior": 135,
+      "best_source": "VarTODD+GigaEvo arXiv:2603.29894v2"
+    },
+    "ham15-high": {
+      "n": 20,
+      "h_vandaele": 331,
+      "total_qubits": 351,
+      "pre_opt_t": 1019,
+      "atq_split_t": 773,
+      "tohpe": 691,
+      "fasttodd": 639,
+      "polytof_rw": 643,
+      "vartodd": 631,
+      "best_prior": 631,
+      "best_source": "VarTODD+GigaEvo arXiv:2603.29894v2"
+    },
+    "hwb6": {
+      "n": 7,
+      "h_vandaele": 20,
+      "total_qubits": 27,
+      "pre_opt_t": 75,
+      "atq_split_t": 51,
+      "tohpe": 51,
+      "fasttodd": 51,
+      "polytof_rw": 51,
+      "vartodd": 51,
+      "best_prior": 51,
+      "best_source": "ATQ/FastTODD/Polytof/VarTODD"
+    },
+    "hwb8": {
+      "n": 12,
+      "h_vandaele": 1103,
+      "total_qubits": 1115,
+      "pre_opt_t": 3517,
+      "atq_split_t": null,
+      "tohpe": 2763,
+      "fasttodd": 2763,
+      "polytof_rw": null,
+      "vartodd": null,
+      "best_prior": 2763,
+      "best_source": "Vandaele Table 1 (TOHPE/FastTODD 2763; >24h FastTODD cutoff; absent from ATQ/Polytof/VarTODD/Wang)",
+      "vandaele_table2_ancilla_free": 3487
+    },
+    "mod5_4": {
+      "n": 5,
+      "h_vandaele": 0,
+      "total_qubits": 5,
+      "pre_opt_t": 8,
+      "atq_split_t": 7,
+      "tohpe": 7,
+      "fasttodd": 7,
+      "polytof_rw": 7,
+      "vartodd": 7,
+      "best_prior": 7,
+      "best_source": "Exact optimal (ATQ/Wave2)"
+    },
+    "mod_adder_1024": {
+      "n": 28,
+      "h_vandaele": 304,
+      "total_qubits": 332,
+      "pre_opt_t": 1011,
+      "atq_split_t": 762,
+      "tohpe": 657,
+      "fasttodd": 575,
+      "polytof_rw": 573,
+      "vartodd": 573,
+      "best_prior": 573,
+      "best_source": "Polytof / VarTODD"
+    },
+    "mod_mult_55": {
+      "n": 9,
+      "h_vandaele": 3,
+      "h_polytof": 2,
+      "total_qubits_vandaele": 12,
+      "total_qubits_polytof": 11,
+      "pre_opt_t": 35,
+      "atq_split_t": 17,
+      "tohpe": 17,
+      "fasttodd": 17,
+      "polytof_rw": 17,
+      "vartodd": 17,
+      "best_prior": 17,
+      "best_source": "Exact optimal (ATQ/Wave2; Vandaele Table 1 h=3, Polytof Table 1 h=2)"
+    },
+    "mod_red_21": {
+      "n": 11,
+      "h_vandaele": 17,
+      "total_qubits": 28,
+      "pre_opt_t": 73,
+      "atq_split_t": 51,
+      "tohpe": 51,
+      "fasttodd": 51,
+      "polytof_rw": 51,
+      "vartodd": 51,
+      "best_prior": 51,
+      "best_source": "ATQ/FastTODD/Polytof/VarTODD"
+    },
+    "qcla_adder_10": {
+      "n": 36,
+      "h_vandaele": 25,
+      "total_qubits": 61,
+      "pre_opt_t": 162,
+      "atq_split_t": 135,
+      "tohpe": 113,
+      "fasttodd": 109,
+      "polytof_rw": 107,
+      "vartodd": 107,
+      "wang_native": 107,
+      "best_prior": 107,
+      "best_source": "Polytof / VarTODD / Wang"
+    },
+    "qcla_com_7": {
+      "n": 24,
+      "h_vandaele": 18,
+      "total_qubits": 42,
+      "pre_opt_t": 95,
+      "atq_split_t": 59,
+      "tohpe": 59,
+      "fasttodd": 59,
+      "polytof_rw": 59,
+      "vartodd": 59,
+      "best_prior": 59,
+      "best_source": "Exact optimal (Wave2 iso)"
+    },
+    "qcla_mod_7": {
+      "n": 26,
+      "h_vandaele": 58,
+      "total_qubits": 84,
+      "pre_opt_t": 237,
+      "atq_split_t": 199,
+      "tohpe": 167,
+      "fasttodd": 159,
+      "polytof_rw": 153,
+      "vartodd": 153,
+      "wang_native": 159,
+      "best_prior": 153,
+      "best_source": "Polytof / VarTODD"
+    },
+    "qft_4": {
+      "n": 5,
+      "h_vandaele": 38,
+      "total_qubits": 43,
+      "pre_opt_t": 67,
+      "atq_split_t": 53,
+      "tohpe": 53,
+      "fasttodd": 53,
+      "polytof_rw": 53,
+      "vartodd": 53,
+      "best_prior": 53,
+      "best_source": "ATQ/FastTODD/Polytof/VarTODD"
+    },
+    "rc_adder_6": {
+      "n": 14,
+      "h_vandaele": 10,
+      "total_qubits": 24,
+      "pre_opt_t": 47,
+      "atq_split_t": 37,
+      "tohpe": 37,
+      "fasttodd": 37,
+      "polytof_rw": 37,
+      "vartodd": 37,
+      "best_prior": 37,
+      "best_source": "Exact optimal (Wave2 iso)"
+    },
+    "tof_3": {
+      "n": 5,
+      "h_vandaele": 2,
+      "total_qubits": 7,
+      "pre_opt_t": 15,
+      "atq_split_t": 13,
+      "tohpe": 13,
+      "fasttodd": 13,
+      "polytof_rw": 13,
+      "vartodd": 13,
+      "best_prior": 13,
+      "best_source": "Exact optimal (ATQ/Wave2)"
+    },
+    "tof_4": {
+      "n": 7,
+      "h_vandaele": 4,
+      "total_qubits": 11,
+      "pre_opt_t": 23,
+      "atq_split_t": 19,
+      "tohpe": 19,
+      "fasttodd": 19,
+      "polytof_rw": 19,
+      "vartodd": 19,
+      "best_prior": 19,
+      "best_source": "Exact optimal (ATQ/Wave2)"
+    },
+    "tof_5": {
+      "n": 9,
+      "h_vandaele": 6,
+      "total_qubits": 15,
+      "pre_opt_t": 31,
+      "atq_split_t": 25,
+      "tohpe": 25,
+      "fasttodd": 25,
+      "polytof_rw": 25,
+      "vartodd": 25,
+      "best_prior": 25,
+      "best_source": "Exact optimal (Wave2 iso)"
+    },
+    "tof_10": {
+      "n": 19,
+      "h_vandaele": 16,
+      "total_qubits": 35,
+      "pre_opt_t": 71,
+      "atq_split_t": 55,
+      "tohpe": 55,
+      "fasttodd": 55,
+      "polytof_rw": 55,
+      "vartodd": 55,
+      "best_prior": 55,
+      "best_source": "Exact optimal (Wave2 iso)"
+    },
+    "vbe_adder_3": {
+      "n": 10,
+      "h_vandaele": 4,
+      "total_qubits": 14,
+      "pre_opt_t": 24,
+      "atq_split_t": 19,
+      "tohpe": 19,
+      "fasttodd": 19,
+      "polytof_rw": 19,
+      "vartodd": 19,
+      "best_prior": 19,
+      "best_source": "Exact optimal (ATQ/Wave2)"
+    }
+  },
+  "regime_c_atq_and_polytof_toffoli_gadgets_reference": {
+    "notes": "Measurement-assisted CCZ/Toffoli gadget model (2T per CCZ gadget via Jones/Gidney temporary logical AND; separate from pure Clifford+T Waring rank). Pinned for completeness against ATQ Table 1 and Polytof Table 1.",
+    "adder_8": {
+      "atq_t": 94,
+      "atq_detail": "33 Tof + 28 T",
+      "polytof_tof": 27,
+      "polytof_t": 54
+    },
+    "csla_mux_3": {
+      "atq_t": 16,
+      "atq_detail": "8 Tof",
+      "polytof_tof": 8,
+      "polytof_t": 16
+    },
+    "grover_5": {
+      "atq_t": 66,
+      "atq_detail": "27 Tof + 12 T",
+      "polytof_tof": 25,
+      "polytof_t": 50
+    },
+    "ham15-med": {
+      "atq_t": 78,
+      "atq_detail": "35 Tof + 8 T",
+      "polytof_tof": 33,
+      "polytof_t": 66
+    },
+    "ham15-high": {
+      "atq_t": 440,
+      "atq_detail": "173 Tof + 2 CS + 90 T",
+      "polytof_tof": 155,
+      "polytof_t": 310
+    },
+    "mod_adder_1024": {
+      "atq_t": 500,
+      "atq_detail": "141 Tof + 15 CS + 188 T",
+      "polytof_tof": 128,
+      "polytof_t": 256
+    },
+    "qcla_adder_10": {
+      "atq_t": 94,
+      "atq_detail": "28 Tof + 5 CS + 28 T",
+      "polytof_tof": 24,
+      "polytof_t": 48
+    },
+    "qcla_mod_7": {
+      "atq_t": 122,
+      "atq_detail": "43 Tof + 36 T",
+      "polytof_tof": 37,
+      "polytof_t": 74
+    }
+  },
+  "pinned_feynman_controls": {
+    "mod5_4.qc": {
+      "path": "data/atq_frontier/feynman_controls/mod5_4.qc",
+      "bytes": 138,
+      "sha256": "40bb75955526922fb348421a151119e6284739872492a260b9acf39f2dedf0d4"
+    },
+    "barenco_tof_3.qc": {
+      "path": "data/atq_frontier/feynman_controls/barenco_tof_3.qc",
+      "bytes": 108,
+      "sha256": "a9da7bd5e06c530f40ddc7ff039d01174480d2e0f6b5da07fe49bf1603fa15b0"
+    },
+    "tof_3.qc": {
+      "path": "data/atq_frontier/feynman_controls/tof_3.qc",
+      "bytes": 86,
+      "sha256": "191b2524f586e14d89701d4b37e9493dae5d36fdf725696ec0cf5425b4470892"
+    }
+  },
+  "upstream_hwb8_pin": {
+    "filename": "hwb8.qc",
+    "url": "https://raw.githubusercontent.com/meamy/feynman/d2c382a2ab43a40a87f12f4255645bbb55f704f8/benchmarks/qc/hwb8.qc",
+    "bytes": 31207,
+    "sha256": "26971cde288e304fc155ebe0a80fd5b40df6d4ebe72a77cde177376fe3c3b45c",
+    "redistributed": false,
+    "reason": "Upstream copyright/no-redistribution header (Saeedi et al. 2007-2010); fetch directly from upstream commit and verify SHA-256."
+  }
+}

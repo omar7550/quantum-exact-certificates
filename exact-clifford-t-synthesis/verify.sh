@@ -4,11 +4,11 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
 
-echo "[1/3] Checking SHA-256 CHECKSUMS..."
-sha256sum -c --strict CHECKSUMS >/dev/null
-echo "[OK] CHECKSUMS verified ($(wc -l < CHECKSUMS) tracked files)."
+echo "[1/4] Checking SHA-256 CHECKSUMS.sha256..."
+sha256sum -c --strict CHECKSUMS.sha256 >/dev/null
+echo "[OK] CHECKSUMS.sha256 verified ($(wc -l < CHECKSUMS.sha256) tracked files)."
 
-echo "[2/3] Compiling strict-UBSan C11 binaries..."
+echo "[2/4] Compiling strict-UBSan C11 binaries..."
 CC_BIN="${CC:-}"
 if [[ -z "$CC_BIN" ]]; then
   for cand in gcc cc clang; do
@@ -34,11 +34,17 @@ CFLAGS_PEDANTIC=(-std=c11 -pedantic-errors -O3 -Wall -Wextra -Werror -DNDEBUG -f
 "$CC_BIN" "${CFLAGS[@]}" src/verify_gf2m_tensor.c  -o "$TMP_BIN/verify_gf2m_tensor"
 "$CC_BIN" "${CFLAGS_PEDANTIC[@]}" src/tcount_wave4_verify.c -o "$TMP_BIN/tcount_wave4_verify"
 "$CC_BIN" "${CFLAGS_PEDANTIC[@]}" src/tcount_wave4_opt.c    -o "$TMP_BIN/tcount_wave4_opt"
-echo "[OK] Compiled all 6 strict-UBSan C11 binaries."
+"$CC_BIN" -std=c11 -pedantic-errors -O3 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all \
+  src/clifford_t_atq_verify.c -o "$TMP_BIN/clifford_t_atq_verify"
+echo "[OK] Compiled all 7 strict-UBSan C11 binaries."
 
-echo "[3/3] Running zero-float standalone Python verifier (python3 -I -O)..."
+echo "[3/4] Running zero-float standalone Wave 3 + Wave 4 verifier (python3 -I -O)..."
 TCOUNT_C_VERIFY="$TMP_BIN/tcount_wave3_verify" \
 TCOUNT_C_WAVE4_VERIFY="$TMP_BIN/tcount_wave4_verify" \
 TCOUNT_C_EXHAUST="$TMP_BIN/tcount_exhaust" \
 TCOUNT_C_GF2M="$TMP_BIN/verify_gf2m_tensor" \
 python3 -I -O src/verify.py
+
+echo "[4/4] Running zero-float ATQ & Feynman frontier dual-engine verifier (python3 -I -O)..."
+TCOUNT_ATQ_C_VERIFY="$TMP_BIN/clifford_t_atq_verify" \
+python3 -I -O src/verify_atq_frontier.py "$@"

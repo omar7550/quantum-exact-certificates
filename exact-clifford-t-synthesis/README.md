@@ -51,17 +51,24 @@ At $\mathrm{GF}(2^{128})$, $2{,}773$ corresponds to $4.13$ $T$-gates per Toffoli
 - **Complete 16-Class Classification of Commutative Unital 4D $\mathbb{F}_2$-Algebras & 41 Stored Farkas Certificates (`data/wave4/degree4_algebras_classification.json`, `data/wave4/farkas_so_lp_certificates.json`):** All **16** isomorphism classes (`8` monogenic partitioning all `16` monic degree-$4$ polynomials + `8` non-monogenic; `13` Frobenius, `3` non-Frobenius), exact **$T^*(\mathbb{F}_2^4) = 25$**, lower bounds strictly above isotropy on **11/16 classes**, dual-oracle + strict-UBSan C11 witnesses (`364/364` triples + exhaustive `4,096/4,096` states) for all 16 classes, and compensated Frobenius $\mathrm{SL}_3(\mathbb{F}_{16}) \rtimes \mathrm{Gal}(\mathbb{F}_{16}/\mathbb{F}_2)$ symmetry of exact order `17,108,582,400`.
 - **Honest 31-Open-Benchmark ATQ Audit & Exact Rational $2^{24}-1$ Boundary (`data/wave4/atq_frontier_audit.json`):** `22/31` open benchmarks backed by verified branch witnesses matching best pinned prior art (`21` ATQ archive ties + carried `hamming_15_high_block8 = 95`), `9` external-prior-lower rows honestly kept at verified ATQ baselines (`0` strict new Wave 4 ATQ records), plus explicit exact rational (`Fraction`) primal feasible vectors at $N = 50, k = 25$ on `hwb_6` and `mod_red_21`.
 
+### 6. AlphaTensor-Quantum & Feynman Concrete Circuit Frontier (`data/atq_frontier/`, `docs/clifford_t_atq_frontier.pdf`)
+
+- **Regime A (ancilla-free fixed-tensor, $h = 0$): `qcla_mod_7_block2`** ($n = 59$, $n_{\mathrm{eff}} = 54$, isotropy floor $91$): concrete Hadamard-free Clifford+$T$ OpenQASM 2.0 circuit (`data/atq_frontier/circuits/regime_a_qcla_mod_7_block2_t100.qasm`) with **`T = 100`** ($4{,}828$ CNOTs, $k = 0$), strictly improving on the matched published rows of **Wang** (`arXiv:2612.03497v1`, Table 1: `102`, **$-2$**) and **AlphaTensor-Quantum** (*Nature Machine Intelligence* 2025, Table 3: `104`, **$-4$**).
+- **Regime B (pre-measurement Hadamard-gadgetized unitary, $n_{\mathrm{data}} = 12, h = 1103$): `hwb8`** (pre-optimization $T = 3517$): concrete gate-only $1{,}115$-qubit Clifford+$T$ OpenQASM 2.0 circuit (`data/atq_frontier/circuits/regime_b_hwb8_h1103_t2698.qasm.gz`) with **`T = 2698`** ($929{,}235$ CNOTs, $0$ internal Hadamards), strictly improving by **$-65$ $T$-gates** on the matched published row of **Vandaele** (*Quantum* 9, 1860, 2025, Table 1: `TOHPE = 2763`, `FastTODD = 2763` at 24h cutoff). Recovering the 12-qubit logical map directly from the gate-only QASM uses all-zero ancilla post-selection $2^{1103/2}\langle 0^{1103}|_{\mathrm{anc}} U_{\mathrm{opt}}|x, 0^{1103}\rangle = \omega^k U_{\mathrm{hwb8}}|x\rangle$ (input-independent success probability $2^{-1103}$); deterministic realization without post-selection requires ancilla measurements and classical feed-forward Pauli corrections (omitted from the gate-only QASM).
+- **Dual Independent Exact Verification:** Pure Python stdlib (`src/verify_atq_frontier.py`) + strict ISO C11 `-std=c11 -pedantic-errors -fsanitize=undefined` with arbitrary-precision `BigInt` $\mathbb{Z}[1/\sqrt{2}, i]$ arithmetic (`src/clifford_t_atq_verify.c`), including three full $2^n \times 2^n$ exact unitary controls (`mod5_4`, `barenco_tof_3`, `tof_3`). Because upstream `hwb8.qc` carries a copyright/no-redistribution notice, it is omitted here; pass `./verify.sh --fetch-hwb8` (or `--hwb8-qc /path/to/hwb8.qc`) to verify SHA-256 `26971cde288e304fc155ebe0a80fd5b40df6d4ebe72a77cde177376fe3c3b45c` and run the full $231{,}654{,}630$-triple dual-engine equivalence proof against `hwb8.qc`.
+
 ## Verification
 
 Requires only `python3` (3.11+ / 3.12, pure standard library) and a C11 compiler (`gcc`, `cc`, or `clang`):
 
 ```bash
-./verify.sh
+./verify.sh                # 100% offline verification (Wave 3 + Wave 4 + ATQ/Feynman frontier)
+./verify.sh --fetch-hwb8   # Also fetches pinned upstream hwb8.qc and runs full 231,654,630-triple dual-engine proof
 ```
 
-`./verify.sh` verifies all file SHA-256 `CHECKSUMS`, compiles all six C11 sources under strict `-std=c11 -O3 -Wall -Wextra -Werror -DNDEBUG -fsanitize=undefined -fno-sanitize-recover=all -pthread` (with `-pedantic-errors` on the Wave 4 sources), and runs `python3 -I -O src/verify.py` to independently check every Wave 3 and Wave 4 witness, exact algebraic classification, compensated Frobenius symmetry, pure-integer Farkas certificate, and exact rational primal feasible vector from scratch.
+`./verify.sh` verifies `CHECKSUMS.sha256`, compiles all seven C11 binaries under strict UBSan (with `-pedantic-errors` on the Wave 4 and ATQ/Feynman verifiers), and runs `src/verify.py` and `src/verify_atq_frontier.py` under `python3 -I -O`.
 
-See [docs/tcount_wave3_note.md](docs/tcount_wave3_note.md) and [docs/tcount_wave4_note.md](docs/tcount_wave4_note.md) for full mathematical statements, proofs, and prior-art provenance.
+See [docs/clifford_t_atq_frontier.pdf](docs/clifford_t_atq_frontier.pdf) for the ATQ/Feynman concrete circuit frontier report, and [docs/tcount_wave3_note.md](docs/tcount_wave3_note.md) and [docs/tcount_wave4_note.md](docs/tcount_wave4_note.md) for earlier Wave 3–4 proofs.
 
 ## License
 
