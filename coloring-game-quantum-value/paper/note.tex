@@ -1,0 +1,565 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=1.5em
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\wq}{\omega_{\mathrm{q}}}
+\newcommand{\wqc}{\omega_{\mathrm{qc}}}
+\newcommand{\Lsync}{L_{\mathrm{sync}}}
+\newcommand{\Ldump}{L_{\mathrm{dump}}}
+\newcommand{\fn}[1]{\nolinkurl{#1}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+
+\title{Quantum values of the complete-graph colouring game below the synchronous threshold}
+\author{Omar Mohamed\\[3pt]
+{\normalsize Department of Electrical Engineering, The City College of New York (CUNY)}\\
+{\normalsize New York, NY, USA}\\
+{\normalsize \texttt{omohame004@citymail.cuny.edu}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the $m$-colouring game on $K_n$ ($2 \le m < n$) with equal-input probability $p \in (0,1)$, Bolduc and Jennings (arXiv:2611.19002v1) proved synchronous optimality for $p \ge p_{\mathrm{th}} = (2n-m)/((m+2)n-2m)$ and left open the optimal quantum strategies and synchronous-optimality threshold below $p_{\mathrm{th}}$.
+Using exact strategies and symmetry-reduced rational sum-of-squares certificates, we obtain three results.
+First, for $(4,3)$ and $(5,3)$, we prove in exact arithmetic that for every $p \in (0,1)$ both tensor-product and commuting-operator values equal the larger of the synchronous and dumping lines, crossing at $p_c = 4/31$ and $5/29$; synchronous strategies are optimal exactly for $p \ge p_c$.
+Second, for $(5,4)$, we prove in exact arithmetic that this fails: local-dimension-$3$ ``trine-dumping'' strategies beat both lines on $(739206/10201033, 192605/1974773)$, containing $p_c = 5/53$.
+We prove that both values equal the synchronous line on $[2767/25000, 1)$, bracket the threshold in $[192605/1974773, 2767/25000]$, and certify two-sided bounds below $2767/25000$ (gap $\le 0.005792$).
+Third, for $m=2$, we record the two-line value (exact arithmetic for $n=3,\dots,12$; written proof for $n \ge 3$), claiming no novelty.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+In the $m$-colouring game on the complete graph $K_n$~\cite{BolducJennings2026} (Section~1.2), Alice and Bob receive inputs $x, y \in [n] := \{0,\dots,n-1\}$ and must return outputs $a, b \in [m] := \{0,\dots,m-1\}$ without communicating, winning if and only if $(x = y) \leftrightarrow (a = b)$.
+Equal inputs have total probability $p \in (0,1)$ uniformly, so $\pi(x,x) = p/n$ for each $x \in [n]$ and $\pi(x,y) = (1-p)/(n(n-1))$ whenever $x \neq y$.
+The nontrivial regime is $2 \le m < n$ and $p \in (0,1)$.
+
+Bolduc and Jennings~\cite{BolducJennings2026} (published by others) construct in Section~4.1 a synchronous quantum strategy using Fourier bases and an $m$-dimensional maximally entangled state, achieving winning probability $\Lsync(p) := p + (1-p)\bigl(1 - \frac{n-m}{m(n-1)}\bigr)$ (Theorem~4.1.3 of~\cite{BolducJennings2026}), which we call the \emph{synchronous line}.
+They prove that $\Lsync(p)$ is the quantum synchronous value for all $2 \le m < n$ and $p \in (0,1)$ (Theorem~4.3.2), and equals the tensor-product quantum value for all $p \ge p_{\mathrm{th}} := \frac{2n-m}{(m+2)n - 2m}$ (Theorem~4.4.6; Appendix~B, Theorem~B.0.5 gives an earlier proof for $p \ge 1/2$).
+For small $p$, they introduce in Section~4.5 \emph{dumping} strategies; the deterministic one in which both players output $x$ for $x < m-2$, Alice outputs $m-2$ for $x \ge m-2$, and Bob outputs $m-1$ for $y \ge m-2$ achieves $\Ldump(p) := 1 - p + p\,\frac{m-2}{n}$, which we call the \emph{dumping line}.
+It beats $\Lsync(p)$ below the crossing $p_c$ where $\Lsync(p_c) = \Ldump(p_c)$.
+In Section~5.1 of~\cite{BolducJennings2026}, the authors pose the open question:
+\begin{quote}
+``We have not yet found which quantum strategies are optimal for $p < \frac{2n-m}{(m+2)n-2m}$, nor have we found a closed form for the classical optimum when $p < \frac{2}{m+2}$. We know that both classical and quantum synchronous strategies are suboptimal in at least some of these cases but have found neither a general optimal strategy for these cases nor the value of $p$ below which synchronous strategies become suboptimal.''
+\end{quote}
+The classical clause for $0 < p < 2/(m+2)$ has been proved in Lean in the public repository \texttt{the-omega-institute/trureturing}~\cite{Trureturing33102,Trureturing33142} (published by others), whose pull request explicitly states that the quantum clause remains open.
+
+This note addresses the quantum question below $p_{\mathrm{th}}$ for $(n,m) = (4,3)$, $(5,3)$, and $(5,4)$, and records the two-colour case $m=2$.
+(i)~For $(4,3)$ and $(5,3)$, we prove in exact arithmetic that for every $p \in (0,1)$ both the tensor-product and commuting-operator quantum values equal $\max(\Lsync(p), \Ldump(p))$, crossing at $p_c = 4/31$ and $5/29$, and that synchronous strategies are optimal exactly for $p \ge p_c$ (Section~\ref{sec:4353}; the suboptimality below $p_c$ is proved for both sets from the certificate at $p_c$ and agrees with Theorem~4.3.2 of~\cite{BolducJennings2026}).
+(ii)~For $(5,4)$, we prove in exact arithmetic that the two-line formula fails: exact local-dimension-$3$ \emph{trine-dumping} strategies beat both lines throughout $(739206/10201033, 192605/1974773)$, which contains $p_c = 5/53$; we prove that both tensor-product and commuting-operator quantum values equal $\Lsync(p)$ on $[2767/25000, 1)$, bracket the synchronous-optimality threshold in $[192605/1974773, 2767/25000]$, and give certified two-sided bounds below $2767/25000$ with largest gap at most $0.005792$ (Section~\ref{sec:54}).
+(iii)~For $m=2$, both tensor-product and commuting-operator quantum values equal $\max\bigl(1-p, (1+p)/2 + (1-p)/(2(n-1))\bigr)$, proved in exact arithmetic for $n=3,\dots,12$ and by an explicit written, non-machine-checked proof for all $n \ge 3$ (Section~\ref{sec:m2}); no novelty is claimed here, as the $m=2$ game is an XOR game covered by Tsirelson's theorem~\cite{Tsirelson1987,CHTW2004}, with $p \ge 1/2$ in Theorem~4.4.6 of~\cite{BolducJennings2026} and $p = 1/n$ in Cui et al.~\cite{CuiEtAl2025}.
+
+\section{Conventions, evidence classes, and baseline checks}
+\label{sec:conventions}
+
+\paragraph{Game observables and parameters.}
+For a behaviour $P(a,b \mid x,y)$, put $\xi := \sum_{x \in [n]} P(a = b \mid x,x)$ and $\mu' := \sum_{x \neq y} P(a = b \mid x,y)$ (in Section~2.1 of~\cite{BolducJennings2026}, $\mu = \xi + \mu'$).
+The winning probability is affine in $p$:
+\begin{equation}
+  W_p = 1 - p + \frac{p}{n}\,\xi - \frac{1-p}{n(n-1)}\,\mu'.
+  \label{eq:win_affine}
+\end{equation}
+In operator form, with projective measurements $\{A_x^a\}_{a\in [m]}$ and $\{B_y^b\}_{b\in [m]}$,
+\begin{equation}
+  W_p = \frac{p}{n}\sum_{x\in [n]} \sum_{a\in [m]} A_x^a B_x^a
+      + \frac{1-p}{n(n-1)} \sum_{\substack{x,y \in [n] \\ x \neq y}} \sum_{\substack{a,b \in [m] \\ a \neq b}} A_x^a B_y^b.
+  \label{eq:game_poly}
+\end{equation}
+
+\paragraph{Correlation sets.}
+``Quantum value'' always names the correlation set.
+The \emph{tensor-product quantum value} $\wq(n,m,p)$ is the supremum of $\langle\psi|W_p|\psi\rangle$ over finite-dimensional Hilbert spaces $\mathcal{H}_A \otimes \mathcal{H}_B$, unit vectors $|\psi\rangle$, and local projective measurements $\{A_x^a\}_a$ on $\mathcal{H}_A$ and $\{B_y^b\}_b$ on $\mathcal{H}_B$ (by purification and Naimark dilation, this equals the supremum over finite-dimensional mixed states and POVMs; Section~4 of~\cite{BolducJennings2026}).
+The \emph{commuting-operator quantum value} $\wqc(n,m,p)$ is the supremum of $\langle\psi|W_p|\psi\rangle$ over arbitrary Hilbert spaces $\mathcal{H}$, unit vectors $|\psi\rangle \in \mathcal{H}$, and projective measurements satisfying $[A_x^a, B_y^b] = 0$.
+Both are suprema, not a priori maxima, with $\wq(n,m,p) \le \wqc(n,m,p) \le 1$.
+Finite-dimensional strategies lower-bound $\wq$ (hence $\wqc$), whereas sum-of-squares certificates use only projector relations and $[A_x^a, B_y^b] = 0$, hence upper-bound $\wqc$ (and therefore $\wq$).
+
+\paragraph{Evidence classes.}
+We keep five evidence classes strictly separate:
+(1)~\emph{proved in exact arithmetic} (labelled \emph{proved exactly} in the accompanying repository and tools statement): verified from committed data by exact integer, rational, and cyclotomic-field scripts without floating-point steps or external solvers (integer NumPy arrays are used in block verification only after an explicit $< 2^{62}$ bound on every partial sum);
+(2)~\emph{certified two-sided bounds}: lower bounds from exact finite-dimensional strategies and upper bounds from exact rational sum-of-squares certificates extended by convexity, with no exact value claimed;
+(3)~\emph{numerical evidence only}: floating-point SDP scans, bisections, and seesaw runs, never used as proof;
+(4)~\emph{published by others}: prior results from~\cite{BolducJennings2026,CuiEtAl2025,Tsirelson1987,CHTW2004,Trureturing33102,Trureturing33142}, with the status given by each source;
+(5)~\emph{written proof, not machine-checked}: the proof of Proposition~\ref{prop:m2} for every $n \ge 3$ in Section~\ref{sec:m2}.
+Printed decimals of exact rationals round upper bounds and gaps \emph{up} and lower bounds \emph{down}.
+
+\paragraph{Baseline checks.}
+The exact baseline checks are re-verified by \fn{scripts/coloring_game_verify.py}; the $199$-point comparison for $(4,3)$ below is a test in \fn{tests/test_coloring_game.py}.
+\emph{Section~4.1 strategy and level-$1{+}AB$ certificates (proved in exact arithmetic):} rebuilt over $\Q(\zeta_N)$ with $N = \operatorname{lcm}(n,m)$, the Section~4.1 Fourier strategy consists of valid PVMs on an $m$-dimensional maximally entangled state with $(\xi,\mu') = (4, 4/3)$ over $\Q(\zeta_{12})$ for $(4,3)$, $(5, 10/3)$ over $\Q(\zeta_{15})$ for $(5,3)$, and $(5, 5/4)$ over $\Q(\zeta_{20})$ for $(5,4)$, reproducing $\Lsync(p)$.
+For $(4,3)$, this yields $13/14$ at $p_{\mathrm{th}} = 5/14$ and $17/18$ at $p = 1/2$, matched by tight level-$1{+}AB$ certificates (\fn{cert_n4_m3_p5_14_tight.json}, $\lambda = 13/14$, and \fn{cert_n4_m3_p1_2_tight.json}, $\lambda = 17/18$; Gram size~$81$, rank~$54$).
+\emph{Classical optimum (proved in exact arithmetic):} exhaustive enumeration of deterministic strategies gives $33$, $59$, and $66$ distinct $(\xi,\mu')$ pairs for $(4,3)$, $(5,3)$, and $(5,4)$, matching the Lean-proved closed form of \texttt{the-omega-institute/trureturing} PR~\#33142~\cite{Trureturing33142} at all $79$, $79$, and $66$ grid points $p = k/200 < 2/(m+2)$ ($0$ mismatches), and matching $\max(5/6 + p/6,\, 1 - 3p/4)$ on all $199$ points $k/200$, $0 < k < 200$, for $(4,3)$.
+\emph{Block-diagonal solver baseline (numerical evidence only):} at level $1{+}AB$ for $(4,3)$ at $p = 4/31$, the phase-2 block-diagonal Clarabel solver ($16$ blocks of sizes $3,3,3,2,2,2,2,1,\dots,1$) returns $0.9107228426$ (status \texttt{Solved}, primal residual $5.7\times 10^{-12}$, dual residual $7.5\times 10^{-13}$), agreeing with phase~1's \texttt{cvxpy}/Clarabel value $0.9107228447$ (status \texttt{optimal\_inaccurate}, tolerance $10^{-10}$) to $2.1\times 10^{-9}$.
+
+\section{Exact quantum values for \texorpdfstring{$(4,3)$}{(4,3)} and \texorpdfstring{$(5,3)$}{(5,3)}}
+\label{sec:4353}
+
+For $(n,m) = (4,3)$ we have $p_{\mathrm{th}} = 5/14$, $\Lsync(p) = \frac{8}{9} + \frac{1}{9}p$, and $\Ldump(p) = 1 - \frac{3}{4}p$, crossing at $p_c = 4/31$ with common value $28/31$.
+For $(n,m) = (5,3)$ we have $p_{\mathrm{th}} = 7/19$, $\Lsync(p) = \frac{5}{6} + \frac{1}{6}p$, and $\Ldump(p) = 1 - \frac{4}{5}p$, crossing at $p_c = 5/29$ with common value $25/29$.
+
+\begin{theorem}[Proved in exact arithmetic]
+\label{thm:4353}
+For $(n,m) = (4,3)$, every $p \in (0,1)$ satisfies
+\begin{equation}
+  \wq(4,3,p) = \wqc(4,3,p) = \max\!\left(\frac{8}{9} + \frac{1}{9}p,\; 1 - \frac{3}{4}p\right),
+  \label{eq:val43}
+\end{equation}
+with crossing $p_c = 4/31$.
+For $(n,m) = (5,3)$, every $p \in (0,1)$ satisfies
+\begin{equation}
+  \wq(5,3,p) = \wqc(5,3,p) = \max\!\left(\frac{5}{6} + \frac{1}{6}p,\; 1 - \frac{4}{5}p\right),
+  \label{eq:val53}
+\end{equation}
+with crossing $p_c = 5/29$.
+In both cases, the deterministic dumping strategy of Section~4.5 of~\cite{BolducJennings2026} is optimal for $p \in (0, p_c]$, the Fourier synchronous strategy of Section~4.1 of~\cite{BolducJennings2026} is optimal for $p \in [p_c, 1)$, and synchronous strategies are optimal exactly for $p \ge p_c$.
+\end{theorem}
+
+\begin{proof}
+Fix $(n,m) \in \{(4,3),(5,3)\}$, with crossing $p_c \in \{4/31, 5/29\}$ and value $\lambda_c = \Lsync(p_c) = \Ldump(p_c) \in \{28/31, 25/29\}$.
+
+\emph{Lower bounds.}
+By the exact checks of Section~\ref{sec:conventions}, the deterministic dumping strategy ($\xi = 1$, $\mu' = 0$) and the Section~4.1 Fourier strategy (local dimension~$3$, over $\Q(\zeta_{12})$ for $(4,3)$ and $\Q(\zeta_{15})$ for $(5,3)$) are valid finite-dimensional strategies attaining $\Ldump(p)$ and $\Lsync(p)$.
+Thus $\max(\Lsync(p), \Ldump(p)) \le \wq(n,m,p) \le \wqc(n,m,p)$ for every $p \in [0,1]$.
+
+\emph{Convexity and trivial endpoints.}
+For any fixed commuting-operator strategy, $\langle\psi|W_p|\psi\rangle$ in~\eqref{eq:win_affine} is affine in $p$, so its pointwise supremum $\wqc(n,m,p)$ is convex on $[0,1]$.
+At the trivial endpoint $p = 0$, projector completeness ($\sum_a A_x^a = \sum_b B_y^b = 1$), self-adjointness, idempotence, and commutation $[A_x^a, B_y^b] = 0$ yield
+\begin{equation}
+  1 - W_0 = \frac{1}{n(n-1)} \sum_{\substack{x,y \in [n] \\ x \neq y}} \sum_{a \in [m]} A_x^a B_y^a
+          = \frac{1}{n(n-1)} \sum_{\substack{x,y \in [n] \\ x \neq y}} \sum_{a \in [m]} (A_x^a B_y^a)^\dagger (A_x^a B_y^a),
+  \label{eq:trivial_p0}
+\end{equation}
+a sum of squares of losing products, so $\wqc(n,m,0) \le 1 = \Ldump(0)$.
+At $p = 1$, similarly,
+\begin{equation}
+  1 - W_1 = \frac{1}{n} \sum_{x \in [n]} \sum_{\substack{a,b \in [m] \\ a \neq b}} (A_x^a B_x^b)^\dagger (A_x^a B_x^b),
+  \label{eq:trivial_p1}
+\end{equation}
+giving $\wqc(n,m,1) \le 1 = \Lsync(1)$.
+
+\emph{Tight certificate at $p_c$ and convexity.}
+At $p_c$, one exact rational sum-of-squares certificate (Section~\ref{sec:methods}, Table~\ref{tab:certs}) proves $\wqc(n,m,p_c) \le \lambda_c$: for $(4,3)$ at $p_c = 4/31$, the level-$2{+}AAB$ block certificate \fn{blockcert_n4_m3_p4_31_level2AAB_tight.json} proves $\wqc(4,3,4/31) \le 28/31$; for $(5,3)$ at $p_c = 5/29$, the level-$2$ block certificate \fn{blockcert_n5_m3_p5_29_level2_tight.json} proves $\wqc(5,3,5/29) \le 25/29$.
+Because $\wqc(n,m,\cdot)$ is convex on $[0, p_c]$ and bounded by the affine function $\Ldump$ at both endpoints ($\wqc(n,m,0) \le 1 = \Ldump(0)$ and $\wqc(n,m,p_c) \le \lambda_c = \Ldump(p_c)$), we obtain $\wqc(n,m,p) \le \Ldump(p)$ for all $p \in [0, p_c]$.
+Likewise, convexity on $[p_c, 1]$ with $\wqc(n,m,p_c) \le \lambda_c = \Lsync(p_c)$ and $\wqc(n,m,1) \le 1 = \Lsync(1)$ yields $\wqc(n,m,p) \le \Lsync(p)$ for all $p \in [p_c, 1]$.
+Matching the lower bounds establishes~\eqref{eq:val43} and~\eqref{eq:val53}.
+
+\emph{Synchronous optimality.}
+For $p \ge p_c$, the synchronous Section~4.1 strategy attains $\wq = \wqc$, so synchronous strategies are optimal in both sets.
+Any synchronous strategy, finite-dimensional or commuting-operator, has $\xi = n$, so its value $1 - (1-p)\mu'/(n(n-1))$ is affine in $p$ and equals $1$ at $p = 1$. The certificate at $p_c$ bounds this value at $p_c$ by $\Lsync(p_c)$, and $\Lsync$ is affine with $\Lsync(1) = 1$, so the value is at most $\Lsync(p)$ for every $p \in (0,1)$. For $p \in (0, p_c)$ the dumping strategy achieves $\Ldump(p) > \Lsync(p)$, so synchronous strategies are suboptimal below $p_c$ in both sets. For these two pairs this gives the synchronous value of Theorem~4.3.2 of~\cite{BolducJennings2026} (published by others) again, now also for commuting-operator strategies.
+\end{proof}
+
+Hence, for $(4,3)$ and $(5,3)$, the point requested in Section~5.1 of~\cite{BolducJennings2026} is $p = 4/31$ and $p = 5/29$, respectively (improving on $p_{\mathrm{th}} = 5/14$ and $7/19$).
+In the canonical basis, the $(4,3)$ certificate annihilates the moment vectors of \texttt{sync}, \texttt{dump}, and the Hadamard-row synchronous family \texttt{hadamard\_inputs} (kernel rank $81$ with group images and Galois conjugates), plus $2$ further directions in the blocks $((3,1),(1,1,1),0)$ and $((1,1,1,1),(2,1),1)$ (solver margin $1.2\times 10^{-4}$, Gram rank $859$ of $945$); the $(5,3)$ certificate annihilates the moment vectors of \texttt{sync} and \texttt{dump} (kernel rank $83$, solver margin $7.4\times 10^{-4}$, Gram rank $198$ of $281$).
+
+\section{The \texorpdfstring{$(5,4)$}{(5,4)} game: trine-dumping strategies and two-sided bounds}
+\label{sec:54}
+
+For $(n,m) = (5,4)$, we have $p_{\mathrm{th}} = 3/11$, $\Lsync(p) = \frac{15}{16} + \frac{1}{16}p$, and $\Ldump(p) = 1 - \frac{3}{5}p$, crossing at $p_c = 5/53$ with common value $50/53$.
+Here the two-line formula of Theorem~\ref{thm:4353} fails.
+
+\begin{theorem}
+\label{thm:54}
+For $(n,m) = (5,4)$:
+\begin{enumerate}
+  \item \emph{Failure of the two-line formula (proved in exact arithmetic).}
+  For every $p$ in the open interval $(739206/10201033,\, 192605/1974773)$ (which contains $[0.072464, 0.097532]$ and $p_c = 5/53$), the tensor-product quantum value (and hence the commuting-operator quantum value) satisfies
+  \begin{equation}
+    \wq(5,4,p) > \max\!\left(\frac{15}{16} + \frac{1}{16}p,\; 1 - \frac{3}{5}p\right).
+    \label{eq:beat54}
+  \end{equation}
+  \item \emph{Synchronous regime and threshold bracket (proved in exact arithmetic).}
+  For every $p \in [2767/25000, 1)$,
+  \begin{equation}
+    \wq(5,4,p) = \wqc(5,4,p) = \frac{15}{16} + \frac{1}{16}p,
+    \label{eq:sync54}
+  \end{equation}
+  attained by the Section~4.1 strategy.
+  Synchronous strategies are optimal (both sets) for $p \ge 2767/25000$ and suboptimal for $p < 192605/1974773$, so the point below which synchronous strategies cease to be optimal lies in $[192605/1974773,\, 2767/25000]$.
+  \item \emph{Bounds below $2767/25000$ (certified two-sided bounds).}
+  On $(0, 2767/25000)$, neither $\wq(5,4,p)$ nor $\wqc(5,4,p)$ is determined.
+  On each of the five subintervals in Table~\ref{tab:segments54}, both quantum values are bounded below by the maximum of $\Lsync(p)$, $\Ldump(p)$, and the three affine trine-dumping lines in Table~\ref{tab:trine54}, and bounded above by the linear interpolation of the certified rational upper bounds $\lambda$ at the endpoints; the largest gap is at most $0.005792$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{The trine-dumping strategies \texorpdfstring{$T_k$}{T\_k}}
+\label{sec:trine}
+
+We specify the exact family $T_k$ (\fn{src/qc_lab/coloring_game_strategies.py}) completely.
+Both players act on $\C^3$ with orthonormal basis $\{e_1, e_2, e_3\}$ (written $|1\rangle, |2\rangle, |3\rangle$).
+For a rational parameter $k$, set $(a, b) = \bigl(\frac{2k}{k^2+2},\, \frac{2-k^2}{k^2+2}\bigr)$, a rational point on $2a^2 + b^2 = 1$, and share the normalised state
+\begin{equation}
+  |\psi_k\rangle = a\bigl(|11\rangle + |22\rangle\bigr) + b|33\rangle \in \C^3 \otimes \C^3.
+  \label{eq:trine_state}
+\end{equation}
+In $\operatorname{span}\{e_1, e_2\}$, define the real trine $w_0, w_1, w_2$ and orthogonal unit vectors $u_0, u_1, u_2 \in \operatorname{span}\{e_1, e_2\}$ by
+\begin{equation}
+  w_j = \cos\!\left(\frac{2\pi j}{3}\right) e_1 + \sin\!\left(\frac{2\pi j}{3}\right) e_2, \qquad
+  u_j = -\sin\!\left(\frac{2\pi j}{3}\right) e_1 + \cos\!\left(\frac{2\pi j}{3}\right) e_2
+  \label{eq:trine_vecs}
+\end{equation}
+($j \in \{0,1,2\}$), i.e.\ $w_0 = (1,0,0)$, $w_{1,2} = (-\tfrac{1}{2}, \pm\tfrac{\sqrt{3}}{2}, 0)$, $u_0 = (0,1,0)$, and $u_{1,2} = (\mp\tfrac{\sqrt{3}}{2}, -\tfrac{1}{2}, 0)$.
+Partition the five inputs $[5]$ into two dumping inputs $(s_0, s_1) = (0, 2)$ and three trine inputs $(t_0, t_1, t_2) = (1, 3, 4)$ (any permutation gives the same $\xi$ and $\mu'$).
+Let $I_{12} := |1\rangle\langle 1| + |2\rangle\langle 2|$, $I_3 := |3\rangle\langle 3|$, $P_{u_j} := |u_j\rangle\langle u_j|$, and $P_{\pm,j} := \frac{1}{2}(\pm w_j + e_3)(\pm w_j + e_3)^\top$ (projectors onto $(\pm w_j + e_3)/\sqrt{2}$, so $P_{u_j} + P_{+,j} + P_{-,j} = I$).
+The four-outcome PVMs $(A_x^0, A_x^1, A_x^2, A_x^3)$ and $(B_y^0, B_y^1, B_y^2, B_y^3)$ are:
+\begin{itemize}
+  \item \emph{Input $s_0 = 0$:} Alice uses $(I, 0, 0, 0)$ (always colour~$0$); Bob uses $(I_3, 0, 0, I_{12})$ (colour~$0$ on $e_3$, colour~$3$ on $\operatorname{span}\{e_1, e_2\}$).
+  \item \emph{Input $s_1 = 2$:} Alice uses $(I_{12}, 0, 0, I_3)$ (colour~$0$ on $\operatorname{span}\{e_1, e_2\}$, colour~$3$ on $e_3$); Bob uses $(0, 0, 0, I)$ (always colour~$3$).
+  \item \emph{Input $t_j$ ($j \in \{0,1,2\}$):} Alice uses $(P_{u_j}, P_{+,j}, P_{-,j}, 0)$; Bob uses $(0, P_{+,j}, P_{-,j}, P_{u_j})$.
+\end{itemize}
+All projector entries lie in $\Q(\sqrt{3})$, represented in $\Q(\zeta_{12})$ via $\sqrt{3} = \zeta_{12} + \zeta_{12}^{11}$.
+Evaluating $\langle\psi_k|A_x^a \otimes B_y^a|\psi_k\rangle$ directly gives $P(a=b\mid s_0,s_0) = P(a=b\mid s_1,s_1) = b^2$, probability $\bigl(\frac{a+b}{2}\bigr)^2$ on each of colours~$1$ and~$2$ for each $(t_j, t_j)$, probability $0$ on every unequal pair involving $s_0$ or $s_1$ (orthogonal supports $I_{12}$ and $I_3$), and probability $\bigl(\frac{b - a/2}{2}\bigr)^2$ on each of colours~$1$ and~$2$ for each of the six ordered pairs $(t_j, t_\ell)$ with $j \neq \ell$ (since $w_j \cdot w_\ell = -1/2$).
+Hence
+\begin{equation}
+  \xi = 2b^2 + \frac{3}{2}(a+b)^2, \qquad \mu' = 3\!\left(b - \frac{a}{2}\right)^2.
+  \label{eq:trine_ximu}
+\end{equation}
+For $k \in \{11/14, 7/9, 46/55\}$, \fn{scripts/coloring_game_verify.py} constructs the PVMs over $\Q(\zeta_{12})$, checks that every projector is self-adjoint and idempotent and that every measurement sums to the identity (so the projectors of a measurement are mutually orthogonal), records the squared norm of the state (it equals $1$), computes the full behaviour directly from the state and PVMs (confirming~\eqref{eq:trine_ximu}), and verifies the exact values in Table~\ref{tab:trine54}.
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\textit{(a) State parameters $(a,b)$ and behaviour invariants $(\xi,\mu')$}\\[3pt]
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$k$ & $a$ & $b$ & $\xi$ & $\mu'$ \\
+\midrule
+$11/14$ & $308/513$   & $271/513$   & $1299487/526338$    & $169/1083$ \\
+$7/9$   & $126/211$   & $113/211$   & $222439/89042$      & $7500/44521$ \\
+$46/55$ & $2530/4083$ & $1967/4083$ & $76145383/33341778$ & $164268/1852321$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\textit{(b) Exact winning probability at $p_c = 5/53$ and intervals beating $\Lsync$ and $\Ldump$}\\[3pt]
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$k$ & Exact value at $p_c = 5/53$ & Lower bound & Beats $\Lsync$ ($p <$) & Beats $\Ldump$ ($p >$) \\
+\midrule
+$11/14$ & $131832947/139479570$   & $0.945177469$ & $1151577/11809201$   & $41067/534689$ \\
+$7/9$   & $4460455/4719226$       & $0.945166643$ & $192605/1974773$     & $250/3207$ \\
+$46/55$ & $8347271747/8835571170$ & $0.944734820$ & $77440797/801948853$ & $739206/10201033$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact trine-dumping strategies $T_k$ for $(n,m) = (5,4)$ (proved in exact arithmetic over $\Q(\sqrt{3}) \subset \Q(\zeta_{12})$). At $p_c = 5/53$, $\Lsync(p_c) = \Ldump(p_c) = 50/53$; every listed member strictly exceeds $50/53$ there. Decimal lower bounds in part~(b) are rounded down to $9$ decimal places.}
+\label{tab:trine54}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:54}]
+\emph{Part~1.}
+Each $T_k$ in Table~\ref{tab:trine54} has a value affine in $p$, strictly exceeds $\Lsync(0) = 15/16$ at $p = 0$ and $\Ldump(1) = 2/5$ at $p = 1$, and strictly exceeds $50/53$ at $p_c = 5/53$ (verified in exact arithmetic).
+Thus $T_k$ exceeds $\Lsync(p)$ for all $p$ below its sync-crossing point and exceeds $\Ldump(p)$ for all $p$ above its dump-crossing point.
+In particular, $T_{46/55}$ beats both lines on $(739206/10201033,\, 77440797/801948853)$ and $T_{7/9}$ beats both lines on $(250/3207,\, 192605/1974773)$.
+Both intervals contain $p_c = 5/53$, so their union is $(739206/10201033,\, 192605/1974773)$, giving~\eqref{eq:beat54}.
+Exact rational comparisons verify $739206/10201033 < 0.072464$ and $192605/1974773 > 0.097532$.
+
+\emph{Part~2.}
+At $p = 2767/25000$, the tight level-$2$ block certificate \fn{blockcert_n5_m4_p2767_25000_level2_tight.json} (Table~\ref{tab:certs}) certifies $\wqc(5,4,2767/25000) \le 377767/400000 = \Lsync(2767/25000)$.
+Convexity on $[2767/25000, 1]$ together with $\wqc(5,4,1) \le 1 = \Lsync(1)$ from~\eqref{eq:trivial_p1} and the exact Section~4.1 strategy over $\Q(\zeta_{20})$ gives~\eqref{eq:sync54}, so synchronous strategies are optimal in both sets for $p \ge 2767/25000$.
+For $p < 192605/1974773$, either the dumping strategy ($p < 5/53$) or $T_{7/9}$ ($5/53 \le p < 192605/1974773$) strictly exceeds $\Lsync(p)$, so synchronous strategies are suboptimal there in both sets: as in the proof of Theorem~\ref{thm:4353}, the value of every synchronous strategy is affine in $p$ and equals $1$ at $p = 1$, the certificate at $2767/25000$ bounds it there by $\Lsync(2767/25000)$, and hence it is at most $\Lsync(p)$ for every $p \in (0,1)$.
+
+\emph{Part~3.}
+At $p \in \{1/100, 1/20, 5/53, 1/10\}$, four exact strict level-$2$ block certificates (Table~\ref{tab:certs}) certify the rational upper bounds $\lambda$ in Table~\ref{tab:segments54}, while $p = 0$ has $\lambda = 1$ from~\eqref{eq:trivial_p0} and $p = 2767/25000$ has $\lambda = 377767/400000$.
+By convexity of $\wqc(5,4,\cdot)$ (a convex combination of the endpoint certificates certifies the chord), linear interpolation of the endpoint bounds upper-bounds $\wqc(5,4,p)$ on each segment.
+The gap between this linear upper bound and the piecewise-linear convex lower bound $\max(\Lsync, \Ldump, T_{11/14}, T_{7/9}, T_{46/55})$ attains its maximum at the endpoints and internal breakpoints of the lower bound, where it is computed in exact rational arithmetic and rounded up in Table~\ref{tab:segments54}.
+\end{proof}
+
+\subsection{Certified two-sided bounds below \texorpdfstring{$2767/25000$}{2767/25000}}
+\label{sec:bounds54}
+
+Table~\ref{tab:segments54} summarises the five certified segments covering $[0, 2767/25000]$ for $(5,4)$.
+On $[192605/1974773,\, 2767/25000)$, whether synchronous strategies are optimal is not decided here.
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Interval of $p$ & Certified $\lambda$ at endpoints & Upper bound on $\wqc(5,4,p)$ & Largest gap ($\le$) \\
+\midrule
+$[0,\; 1/100]$ & $1,\; 1243351/1250000$ & linear interpolation & $0.000681$ \\
+$[1/100,\; 1/20]$ & $1243351/1250000,\; 4867537/5000000$ & linear interpolation & $0.003508$ \\
+$[1/20,\; 5/53]$ & $4867537/5000000,\; 2377061/2500000$ & linear interpolation & $0.005792$ \\
+$[5/53,\; 1/10]$ & $2377061/2500000,\; 1896291/2000000$ & linear interpolation & $0.005718$ \\
+$[1/10,\; 2767/25000]$ & $1896291/2000000,\; 377767/400000$ & linear interpolation & $0.004396$ \\
+\bottomrule
+\end{tabular}
+\caption{Certified two-sided bounds for $(n,m) = (5,4)$ below $2767/25000$ (evidence class: \emph{certified two-sided bounds}; values are not determined). The lower bound on $\wq(5,4,p)$ is $\max(\Lsync(p), \Ldump(p), \text{trine-dumping lines of Table~\ref{tab:trine54}})$; largest gaps are exact rationals rounded up to $6$ decimal places.}
+\label{tab:segments54}
+\end{table}
+
+\section{The two-colour case \texorpdfstring{$m = 2$}{m = 2}}
+\label{sec:m2}
+
+For $m = 2$, the synchronous line is $\Lsync(p) = \frac{1+p}{2} + \frac{1-p}{2(n-1)}$ and the dumping line is $\Ldump(p) = 1 - p$, crossing at $p_c = \frac{n-2}{3n-4}$ with value $1 - p_c = \frac{2n-2}{3n-4}$.
+Theorem~4.4.6 of~\cite{BolducJennings2026} (published by others) proves the synchronous value for $p \ge p_{\mathrm{th}} = 1/2$, and Section~1.4 of~\cite{BolducJennings2026} cites Cui et al.~\cite{CuiEtAl2025} (published by others) for the uniform case $p = 1/n$ (quantum advantage for $K_3$, none for $K_n$ with $n \ge 4$).
+
+\emph{No novelty is claimed in this section.}
+As noted in Section~1.1 of~\cite{BolducJennings2026}, the $m = 2$ game is an XOR game, so the upper bound is a short consequence of Tsirelson's theorem for XOR games~\cite{Tsirelson1987} (see Cleve, H{\o}yer, Toner, and Watrous~\cite{CHTW2004}, published by others): the supremum of the quantum bias (tensor-product and commuting-operator) is $n$ times the operator norm of the cost matrix $M = \alpha I - \beta J$ below.
+We record the explicit sum-of-squares proof and finite-$n$ checks because neither reference writes out the closed form for this game.
+
+\begin{proposition}
+\label{prop:m2}
+For every integer $n \ge 3$ and every $p \in [0,1]$,
+\begin{equation}
+  \wq(n,2,p) = \wqc(n,2,p) = \max\!\left(1 - p,\; \frac{1+p}{2} + \frac{1-p}{2(n-1)}\right),
+  \label{eq:m2_val}
+\end{equation}
+crossing at $p_c = \frac{n-2}{3n-4}$.
+For $n = 3, \dots, 12$, this is \textbf{proved in exact arithmetic} (both sets); for every $n \ge 3$, the proof below is a \textbf{written proof, not machine-checked}.
+\end{proposition}
+
+\begin{proof}[Written proof for every $n \ge 3$ (not machine-checked)]
+Set $X_x := 2A_x^0 - 1$ and $Y_y := 2B_y^0 - 1$ ($x, y \in [n]$), so $X_x^2 = Y_y^2 = 1$ and $[X_x, Y_y] = 0$.
+Since $A_x^0 B_y^0 + A_x^1 B_y^1 = \frac{1}{2}(1 + X_x Y_y)$ and $A_x^0 B_y^1 + A_x^1 B_y^0 = \frac{1}{2}(1 - X_x Y_y)$,~\eqref{eq:game_poly} becomes
+\begin{equation}
+  W_p = \frac{1}{2} + \frac{1}{2}\sum_{x,y \in [n]} M_{xy} X_x Y_y, \qquad M := \alpha I - \beta J,
+  \label{eq:m2_xor}
+\end{equation}
+with $\beta := \frac{1-p}{n(n-1)} \ge 0$, $\alpha := \frac{p}{n} + \beta \ge 0$, $I$ the $n\times n$ identity, and $J$ the $n\times n$ all-ones matrix.
+Put $c := (\alpha - n\beta)/n = (2p-1)/n^2$, $s := +1$ if $c \ge 0$ and $s := -1$ if $c < 0$ (so $c = s|c|$), $P := I - \frac{1}{n}J$ ($P^\top = P = P^2$), $S_X := \sum_x X_x$, $S_Y := \sum_y Y_y$, and $D := \sum_{z \in [n]} \bigl(\sum_{x \in [n]} P_{zx}(X_x - Y_x)\bigr)^2$.
+Expanding $D$ using $P^2 = P$, $[X_x, Y_y] = 0$, $X_x^2 = Y_y^2 = 1$, and $\sum_{x,x'} X_x X_{x'} = S_X^2$ (without assuming commutation among Alice's observables or among Bob's) yields
+\[
+  D = 2n - \frac{1}{n}(S_X^2 + S_Y^2) - 2\sum_{x \in [n]} X_x Y_x + \frac{2}{n} S_X S_Y.
+\]
+Using $(S_X - sS_Y)^2 = S_X^2 + S_Y^2 - 2s S_X S_Y$ and $\frac{\alpha}{n} - c = \beta$, we obtain
+\begin{equation}
+  \frac{\alpha}{2}D + \frac{|c|}{2}(S_X - sS_Y)^2
+  = n\alpha - \sum_{x,y \in [n]} M_{xy} X_x Y_y - \frac{\alpha/n - |c|}{2}(S_X^2 + S_Y^2).
+  \label{eq:m2_core}
+\end{equation}
+If $\alpha/n \ge |c|$, rearranging~\eqref{eq:m2_core} gives the sum-of-squares decomposition
+\begin{equation}
+  n\alpha - \sum_{x,y} M_{xy} X_x Y_y
+  = \frac{\alpha}{2}D + \frac{\alpha/n - |c|}{2}(S_X^2 + S_Y^2) + \frac{|c|}{2}(S_X - sS_Y)^2
+  \label{eq:m2_sos1}
+\end{equation}
+with nonnegative weights.
+If $|c| \ge \alpha/n$, put $R_X := \sum_{0 \le x < y < n}(X_x - X_y)^2 = n(n-1) - \sum_{x \neq y} X_x X_y = n^2 - S_X^2$ and $R_Y := \sum_{0 \le x < y < n}(Y_x - Y_y)^2 = n^2 - S_Y^2$ (again requiring no single-party commutation).
+Substituting $S_X^2 + S_Y^2 = 2n^2 - (R_X + R_Y)$ into~\eqref{eq:m2_core} gives
+\begin{equation}
+  n^2 |c| - \sum_{x,y} M_{xy} X_x Y_y
+  = \frac{\alpha}{2}D + \frac{|c| - \alpha/n}{2}(R_X + R_Y) + \frac{|c|}{2}(S_X - sS_Y)^2,
+  \label{eq:m2_sos2}
+\end{equation}
+again with nonnegative weights.
+Evaluating~\eqref{eq:m2_sos1} and~\eqref{eq:m2_sos2} on any commuting-operator strategy gives $\wqc(n,2,p) \le \frac{1}{2} + \frac{n}{2}\max(\alpha, |\alpha - n\beta|)$.
+Since $\frac{1}{2} + \frac{n\alpha}{2} = \frac{1+p}{2} + \frac{1-p}{2(n-1)} = \Lsync(p)$ and $\frac{1}{2} + \frac{n}{2}|\alpha - n\beta| = \frac{1}{2} + \frac{|2p-1|}{2} = \max(1-p, p)$ with $p \le \Lsync(p)$ on $[0,1]$, this upper bound equals $\max\bigl(1-p, \frac{1+p}{2} + \frac{1-p}{2(n-1)}\bigr)$ (with~\eqref{eq:m2_sos1} active for $p \ge p_c = \frac{n-2}{3n-4}$ and~\eqref{eq:m2_sos2} for $p \le p_c$).
+Both terms are attained by finite-dimensional strategies: the dumping strategy (Alice always~$0$, Bob always~$1$) achieves $1 - p$, and the Section~4.1 strategy of~\cite{BolducJennings2026} with $m = 2$ achieves $\Lsync(p)$ (Theorem~4.1.3 of~\cite{BolducJennings2026}).
+\end{proof}
+
+\paragraph{Exact machine verification for $n = 3, \dots, 12$.}
+The script \fn{scripts/coloring_game_m2.py} checks in exact canonical polynomial arithmetic, for every $n \in \{3,\dots,12\}$ and $p \in \{0, 1/7, p_c, 1/2, 5/6, 1\}$ ($60$ points), the one of~\eqref{eq:m2_sos1} and~\eqref{eq:m2_sos2} that applies at that point (the two coincide at $p_c$): the identity is exact and its weights are nonnegative at every point.
+For fixed $n$, the linear forms inside the squares are independent of $p$ on each of $[0, p_c]$, $[p_c, 1/2]$, and $[1/2, 1]$, and both sides are affine in $p$ there, so checking the endpoints certifies~\eqref{eq:m2_val} on all of $[0,1]$.
+At $p_c$,~\eqref{eq:m2_sos1} also yields level-$1$ Gram certificates (\fn{m2cert_n3_pc.json}--\fn{m2cert_n8_pc.json}, Table~\ref{tab:certs}(b), re-verified by \fn{scripts/coloring_game_verify.py}), and the Section~4.1 ($m=2$) strategy is checked exactly over $\Q(\zeta_{\operatorname{lcm}(n,2)})$ for $n = 3,\dots,12$ ($\xi = n$, $\mu' = n^2/2 - n$).
+
+\section{Methods}
+\label{sec:methods}
+
+\paragraph{Projector algebra and relaxation levels.}
+Alice's PVMs $\{A_x^a\}$ and Bob's PVMs $\{B_y^b\}$ generate the unital $*$-algebra equal to the tensor product of two free products of $n$ copies of $\C^m$ (\fn{src/qc_lab/coloring_game.py}).
+Eliminating the last colour via $A_x^{m-1} = 1 - \sum_{a < m-1} A_x^a$ and $B_y^{m-1} = 1 - \sum_{b < m-1} B_y^b$ yields a linear basis of \emph{canonical words}: pairs $(w_A, w_B)$ of reduced words with letters $(x,a)$, $a < m-1$, and no two adjacent letters on the same input.
+An upper-bound certificate is an exact identity of canonical expansions
+\begin{equation}
+  \lambda \cdot 1 - W_p = \sum_{i,j} G_{ij}\, u_i^\dagger u_j,
+  \label{eq:sos}
+\end{equation}
+with $\{u_i\}$ an NPA basis~\cite{NPA2007,NPA2008} and $G$ rational symmetric positive semidefinite.
+We use four levels: level~$1$ ($\{1, A_x^0, B_y^0\}$ for $m=2$), level~$1{+}AB$ ($1$, single projectors, and products $A_x^a B_y^b$; phase~1), level~$2$ (adding $A_x^a A_{x'}^{a'}$ and $B_y^b B_{y'}^{b'}$ for $x \neq x'$, $y \neq y'$; phase~2), and level~$2{+}AAB$ (adding $A_x^a A_{x'}^{a'} B_y^b$ and $A_x^a B_y^b B_{y'}^{b'}$; phase~2).
+
+\paragraph{Symmetry reduction into blocks.}
+The symmetry group $\mathcal{G} = S_n \times S_m \times \Z_2$ (simultaneous input relabelling, colour relabelling, and player exchange) permutes the \emph{redundant basis} $U$ (all $m$ colours, no two adjacent letters on the same input).
+Let $T$ be the $|C| \times |U|$ integer matrix expanding each redundant word in the canonical basis $C$.
+An invariant Gram matrix on $C$ is $G_C = T E T^\top$ with $E = \sum_O g_O E_O$, where $E_O$ is the symmetric $0/1$ indicator of an orbit $O$ of unordered pairs $\{u,v\} \subset U$ and $g_O \in \Q$ (in phase~1, \fn{cert_*.json} certificates expand $G_C$ directly).
+For phase~2 (\fn{src/qc_lab/coloring_game_blocks.py}), $c^\top G_C c = (T^\top c)^\top E (T^\top c)$, so $G_C \succeq 0$ if and only if $E \succeq 0$ on the $\mathcal{G}$-invariant subspace $Z := \operatorname{Im} T^\top \subset \Q^U$.
+Every irreducible representation $\rho = (\lambda, \mu, \pm)$ of $\mathcal{G}$ is rational, and the product $e_\rho = Y_\lambda Y_\mu (1 \pm \mathrm{swap})$ of the Young symmetrizers of $\lambda \vdash n$ and $\mu \vdash m$ with $1 \pm \mathrm{swap}$ is a primitive idempotent in $\Q[\mathcal{G}]$ up to a positive scalar.
+Hence $e_\rho Z$ has dimension equal to the multiplicity $m_\rho$ of $\rho$ in $Z$, and $G_C \succeq 0$ if and only if every block $W_\rho^\top E W_\rho \succeq 0$, where the columns of the integer matrix $W_\rho$ ($e_\rho$ applied to listed columns of $T^\top$) form a basis of $e_\rho Z$.
+
+\paragraph{Exact verification and $LDL^\top$.}
+For each block certificate (\fn{blockcert_*.json}), \fn{scripts/coloring_game_verify.py} runs without solvers or floats:
+(1)~it recomputes the pair orbits on $U$, checks orbit invariance under generators of $\mathcal{G}$, and verifies $\lambda \cdot 1 - W_p = \sum_O g_O \mathrm{Pol}_O$ in exact Python \texttt{Fraction}s;
+(2)~for every listed $\rho$, it rebuilds $W_\rho$ in exact integers, certifies linear independence via rank modulo $2^{31}-1$ (a lower bound on the rational rank), and checks $\sum_\rho \dim(\rho)\cdot \#\mathrm{cols}_\rho = |C|$, which forces every $W_\rho$ to span $e_\rho Z$;
+(3)~after scaling $g_O$ to integers by their least common denominator, it forms every block $W_\rho^\top E W_\rho$ in exact integers (using \texttt{int64} NumPy contractions only after an explicit $< 2^{62}$ bound on every partial sum) and checks positive semidefiniteness by exact integer pivoted $LDL^\top$ (largest remaining diagonal pivot, rejecting negative pivots and requiring the remaining submatrix to vanish at a zero pivot);
+(4)~for tight certificates, it confirms that $\lambda$ equals the exact rational value of each named strategy family at $p$.
+
+\paragraph{Finding certificates and verifier independence.}
+At a tight point $p$, $G_C$ must annihilate the moment vectors $u_i|\psi\rangle$ of optimal strategies, their $\mathcal{G}$-images, and their Galois conjugates.
+For $(4,3)$ at level $2{+}AAB$, two extra kernel sources were used in search: the synchronous strategies built from $m=3$ rows of the one-parameter $4\times 4$ complex Hadamard family $H(e)$ (\texttt{hadamard\_inputs}, checked exactly at $10$ sample points $\times 4$ row choices $= 40$ strategies in \fn{verification.json}, all giving $\xi = 4$, $\mu' = 4/3$), and $2$ rational directions read off the positive-eigenvalue face of the interior-point moment blocks (\texttt{extra\_kernel\_directions}).
+The linear identity~\eqref{eq:sos} and kernel equations define an exact affine space of orbit parameters; Clarabel maximises the smallest block eigenvalue on the kernel complement inside that space, and the optimum is rounded to rationals inside the exact affine space.
+At level $2{+}AAB$ (\fn{scripts/coloring_game_certify_large.py}), only a subset of orbit parameters spanning the invariant forms on $Z$ is kept, the numerical SDP uses block variables directly, and FLINT computes the exact affine space.
+Strict certificates shift the numerical bound up by $10^{-6}$ ($10^{-5}$ for $(5,4)$) and yield positive definite blocks.
+Crucially, \emph{the exact verifier does not depend on how a certificate was found}: neither Clarabel, FLINT, nor \texttt{extra\_kernel\_directions} enters the verification of~\eqref{eq:sos} or the exact $LDL^\top$ checks.
+
+\begin{table}[tbp]
+\centering
+\scriptsize
+\textit{(a) Deciding phase-2 block certificates for $(4,3)$, $(5,3)$, and $(5,4)$}\\[3pt]
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}cccclrrrr@{}}
+\toprule
+$(n,m)$ & $p$ & Bound $\lambda$ & Kind & Level & $|C|$ & Blocks (max) & Rank & Orbits \\
+\midrule
+$(4,3)$ & $4/31$ & $28/31$ & tight$^\ast$ & $2{+}AAB$ & $945$ & $30$ ($26$) & $859$ & $1765/16886$ \\
+$(5,3)$ & $5/29$ & $25/29$ & tight$^\dagger$ & $2$ & $281$ & $24$ ($5$) & $198$ & $423/423$ \\
+$(5,4)$ & $1/100$ & $1243351/1250000$ & strict & $2$ & $616$ & $32$ ($5$) & $616$ & $454/454$ \\
+$(5,4)$ & $1/20$ & $4867537/5000000$ & strict & $2$ & $616$ & $32$ ($5$) & $616$ & $454/454$ \\
+$(5,4)$ & $5/53$ & $2377061/2500000$ & strict & $2$ & $616$ & $32$ ($5$) & $616$ & $454/454$ \\
+$(5,4)$ & $1/10$ & $1896291/2000000$ & strict & $2$ & $616$ & $32$ ($5$) & $616$ & $454/454$ \\
+$(5,4)$ & $2767/25000$ & $377767/400000$ & tight (sync) & $2$ & $616$ & $32$ ($5$) & $504$ & $454/454$ \\
+\bottomrule
+\end{tabular}\\[2pt]
+{\scriptsize $^\ast$Tight on \texttt{sync}, \texttt{hadamard\_inputs}, and \texttt{dump}. \quad $^\dagger$Tight on \texttt{sync} and \texttt{dump}.}
+
+\vspace{7pt}
+\textit{(b) Crossing certificates for $m = 2$, $n = 3, \dots, 8$ (level~$1$, full Gram matrix)}\\[3pt]
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}ccccrr@{}}
+\toprule
+$(n,m)$ & $p_c = (n-2)/(3n-4)$ & Bound $\lambda = 1 - p_c$ & Level & Words $|C|$ & Gram rank \\
+\midrule
+$(3,2)$ & $1/5$  & $4/5$   & $1$ & $7$  & $3$ \\
+$(4,2)$ & $1/4$  & $3/4$   & $1$ & $9$  & $4$ \\
+$(5,2)$ & $3/11$ & $8/11$  & $1$ & $11$ & $5$ \\
+$(6,2)$ & $2/7$  & $5/7$   & $1$ & $13$ & $6$ \\
+$(7,2)$ & $5/17$ & $12/17$ & $1$ & $15$ & $7$ \\
+$(8,2)$ & $3/10$ & $7/10$  & $1$ & $17$ & $8$ \\
+\bottomrule
+\end{tabular}
+\caption{Deciding exact sum-of-squares certificates supporting Theorems~\ref{thm:4353} and~\ref{thm:54} and Proposition~\ref{prop:m2} (all re-verified in exact arithmetic by \fn{scripts/coloring_game_verify.py}). Additional phase-1 and intermediate phase-2 certificates are tabulated in the accompanying note.}
+\label{tab:certs}
+\end{table}
+
+\section{Numerical evidence}
+\label{sec:numerics}
+
+Everything in this section carries the evidence class \emph{numerical evidence only}: floating-point Clarabel interior-point solves (tolerances $10^{-10}$) on block-diagonal SDPs and POVM seesaws on the real embedding (with final measurements repaired to valid POVMs and recomputed), used solely to guide certificate and strategy search and never as proof.
+
+\paragraph{NPA scans and bisections.}
+For $(4,3)$, the block-diagonal level-$2$ scan ($24$ blocks, largest~$5$) exceeded $\max(\Lsync, \Ldump)$ on a short window around $p_c = 4/31$ (maximum excess $4.88\times 10^{-4}$ at $p_c$; by bisection in $p$ ($28$ solves in total; a difference below $10^{-8}$ counts as meeting a line), meeting $\Ldump$ at $p = 0.120598$, exceeding it at $0.120605$, exceeding $\Lsync$ at $0.129757$, and meeting $\Lsync$ at $0.129779$), which motivated level $2{+}AAB$ ($30$ blocks, largest~$26$, $1815$ of $16886$ orbit parameters kept), where Clarabel met $\max(\Lsync, \Ldump)$ to solver accuracy across all seven tested points including $p_c$ (difference $-2.53\times 10^{-11}$).
+(An earlier phase-1 level-$2$ attempt for $(4,3)$ with SCS via \texttt{cvxpy} at $p = 1/20$ stopped with \texttt{optimal\_inaccurate} at $0.961873 < 0.9625$, below the exact dumping value, and is recorded only as a failed attempt.)
+For $(5,3)$, level~$2$ ($24$ blocks, largest~$5$) met $\max(\Lsync, \Ldump)$ at $p_c = 5/29$ (difference $-1.76\times 10^{-10}$; $5$ of $28$ bisection solves near $p_c$ fell below the exact line by more than $10^{-8}$ and were discarded).
+For $(5,4)$, level~$2$ ($32$ blocks, largest~$5$) exceeded $\max(\Lsync, \Ldump)$ by $7.42\times 10^{-3}$ at $p_c = 5/53$, stayed above $\Ldump$ at every valid bisection point down to $p = 0.0000173$ ($1$ bisection solve at $p = 0.0000115$ fell below the line by more than $10^{-8}$ and was discarded), and met $\Lsync$ between $0.110656$ and $0.110681$, leading to the tight certificate at $2767/25000 = 0.110680$.
+
+\paragraph{Seesaw searches and caveats.}
+For $(4,3)$, neither the phase-1 seesaw ($24$ runs of $4$ restarts, local dimensions $2,3,4$; largest excess $-4.1\times 10^{-9}$) nor the phase-2 seesaw ($100$ runs, $3000$ restarts, local dimensions $2,\dots,6$, $p \in \{1/20, 61/500, 1/8, 4/31, 13/100\}$, initialisations dump, fourier, mixed, random; largest POVM defect before repair $2.9\times 10^{-7}$; largest excess $-3.5\times 10^{-11}$) found any strategy beating $\max(\Lsync, \Ldump)$.
+For $(5,4)$, the main phase-2 seesaw grid ($90$ runs, $2700$ restarts, local dimensions $2,\dots,6$, $p \in \{1/100, 1/20, 1/12, 5/53, 1/10, 1107/10000\}$, initialisations dump, mixed, random; largest defect before repair $3.4\times 10^{-8}$) likewise found \emph{no} strategy beating $\max(\Lsync, \Ldump)$ (largest excess $-1.6\times 10^{-12}$).
+The trine-dumping strategy was found in a separate discovery run (\fn{seesaw_discovery_n5_m4.json}: seed~$99$, local dimension~$4$, $30$ random restarts at $p = 5/53$), whose best restart lay $1.781\times 10^{-3}$ above both lines (defect $2.0\times 10^{-9}$ before repair, Schmidt rank~$3$ with squared Schmidt coefficients $0.3604, 0.3604, 0.2792$, $(\xi,\mu') \approx (2.469423, 0.156257)$).
+Over the continuous trine-dumping family (\fn{trine_family_n5_m4.json}), the floating-point maximum at $p_c = 5/53$ is $0.9451774727$ (agreeing with $48/53 + (\sqrt{25849}-77)/2120$, with the seesaw discovery value $1.0\times 10^{-9}$ below it), the largest $p$ above $\Lsync$ is about $0.0975328$, and the smallest $p$ above $\Ldump$ is about $0.0724638$.
+A further seesaw started from $T_{11/14}$ (\fn{seesaw_trine_init_n5_m4.json}: local dimensions $3,4,5$, $10$ restarts per run, $p \in \{1/14, 3/40, 5/53, 39/400, 49/500, 1/10, 21/200\}$) ended above both lines only at $p \in \{3/40, 5/53, 39/400\}$ (largest gain $1.78\times 10^{-3}$) and below $\max(\Lsync, \Ldump)$ at the other points, finding nothing beyond the family's interval.
+Because the $2700$-restart grid missed even the trine-dumping family, the failure of these seesaws to improve outside the family's interval is weak evidence and does not indicate that trine-dumping is optimal or that the level-$2$ bound is loose.
+
+\section{What is new here and limits}
+\label{sec:new_limits}
+
+\paragraph{What is new here.}
+Prior results (\emph{published by others}) comprise: Bolduc and Jennings~\cite{BolducJennings2026}, who establish the classical and quantum synchronous values (Theorems~3.2.2 and~4.3.2), the classical value for $p \ge 2/(m+2)$ (Theorem~3.3.3), the tensor-product quantum value for $p \ge p_{\mathrm{th}}$ (Theorem~4.4.6; Theorem~B.0.5 for $p \ge 1/2$), the Section~4.1 and Section~4.5 strategies, and cite Cui et al.~\cite{CuiEtAl2025} for $m=2$, $p=1/n$; and the Lean formalisation in \texttt{the-omega-institute/trureturing} (issue~\#33102, closed 2026-11-22~\cite{Trureturing33102}; PR~\#33142, merged 2026-11-22~\cite{Trureturing33142}), which proves the classical optimum for $0 < p < 2/(m+2)$ (for $(4,3)$, $\max(5/6 + p/6,\, 1 - 3p/4)$) while noting that ``the quantum clause and classification of all optimizers remain open here''.
+Four prior-art checks (kept in the authors' working record; they are not part of the public repository) were logged on 2026-11-30 (19:35:34~UTC and 21:35:11~UTC) and 2026-12-01 (04:33:09~UTC and 05:55:45~UTC) across arXiv (only v1 of \texttt{2611.19002} listed; no later paper on the game by Bolduc or Jennings), INSPIRE ($0$ citations), DataCite ($0$ citations and $0$ related identifiers, checked on 2026-12-01), OpenAlex ($0$ citations of \texttt{W7235723418}), GitHub code search, \texttt{the-omega-institute/trureturing}, \texttt{rainwangphy/aftd-platform} (which formalizes definitions and classical/synchronous-advantage statements of~\cite{BolducJennings2026} only), and \texttt{ZIB-IOL/lemmata} (no hit); none found a claim of the quantum clause below $p_{\mathrm{th}}$.
+
+Against these checks, what is new here is: (i)~for $(4,3)$ and $(5,3)$, the exact determination of $\wq$ on $(0, p_{\mathrm{th}})$ (the source gives it on $[p_{\mathrm{th}}, 1)$, with $p_{\mathrm{th}} = 5/14$ and $7/19$) and of $\wqc$ on $(0,1)$, and the exact synchronous-optimality thresholds $4/31$ and $5/29$ (Theorem~\ref{thm:4353}); and (ii)~for $(5,4)$, the exact trine-dumping counterexample refuting the two-line formula on $(739206/10201033, 192605/1974773)$, the exact synchronous value for $\wq$ on $[2767/25000, 3/11)$ (the source gives it on $[3/11, 1)$) and for $\wqc$ on $[2767/25000, 1)$, the threshold bracket $[192605/1974773, 2767/25000]$, and the certified two-sided bounds below $2767/25000$ (Theorem~\ref{thm:54}).
+No novelty is claimed for $m = 2$.
+
+\paragraph{Limits.}
+\begin{itemize}
+  \item \emph{Computer-assisted proofs.} Theorems~\ref{thm:4353} and~\ref{thm:54} and the machine-checked part of Proposition~\ref{prop:m2} ($n=3,\dots,12$) rely on exact-arithmetic Python verification of stored certificates and strategies. The statements that synchronous strategies are suboptimal below $p_c$ or $192605/1974773$ rest on the certificates and on the short argument in the proof of Theorem~\ref{thm:4353}; they agree with Theorem~4.3.2 of~\cite{BolducJennings2026} (published by others), which was not re-checked here.
+  \item \emph{Scope.} Only the three pairs $(4,3)$, $(5,3)$, $(5,4)$ and $m = 2$ are treated; no statement is made for general $(n,m)$.
+  \item \emph{Open $(5,4)$ region.} Neither $\wq(5,4,p)$ nor $\wqc(5,4,p)$ is determined below $2767/25000$ (largest certified gap at most $0.005792$), and the synchronous-optimality threshold is only bracketed in $[192605/1974773, 2767/25000]$.
+  \item \emph{Two-colour proof for $n \ge 13$.} For $n \ge 13$, Proposition~\ref{prop:m2} rests on the written proof in Section~\ref{sec:m2}, which is not machine-checked.
+\end{itemize}
+
+\section*{Data availability}
+
+{\raggedright
+The accompanying data, certificates, verification scripts, and audited note are available at \url{https://github.com/omar7550/coloring-game-quantum-value}.
+Key paths: \fn{docs/coloring_game_quantum_value_note.md}, \fn{paper/note.tex}, and \fn{paper/note.pdf}; in \fn{data/coloring_game/}, \fn{results.json}, \fn{verification.json}, \fn{m2_certificates.json}, \fn{trine_family_n5_m4.json}, \fn{certificates/} ($19$ level-$1{+}AB$ \fn{cert_*.json}, $12$ block \fn{blockcert_*.json}, and $6$ two-colour \fn{m2cert_n3_pc.json}--\fn{m2cert_n8_pc.json}), and the numerical records (\fn{npa_*scan*.json}, \fn{npa_block_baseline_n4_m3.json}, \fn{npa_level2aab_n4_m3.json}, \fn{seesaw_*.json}); in \fn{src/qc_lab/}, \fn{coloring_game.py}, \fn{coloring_game_blocks.py}, and \fn{coloring_game_strategies.py}; in \fn{scripts/}, \fn{coloring_game_verify.py}, \fn{coloring_game_m2.py}, \fn{coloring_game_results.py}, \fn{coloring_game_write_note.py}, and the search/numerical scripts (\fn{coloring_game_certify*.py}, \fn{coloring_game_block_*.py}, \fn{coloring_game_seesaw*.py}, \fn{coloring_game_trine_family.py}); and \fn{tests/test_coloring_game.py} and \fn{verify.sh}.
+To reproduce every exact check (no solver; Python integers, fractions, and integer NumPy arrays; several minutes on one core), clone the public repository and run:
+{\footnotesize
+\begin{verbatim}
+uv run python scripts/coloring_game_verify.py
+uv run python scripts/coloring_game_m2.py
+uv run python scripts/coloring_game_results.py
+uv run python scripts/coloring_game_write_note.py --check
+uv run --extra test pytest tests/test_coloring_game.py -q
+\end{verbatim}
+}
+(Equivalently, \fn{./verify.sh} runs the exact verification sequence with \texttt{PYTHONPATH=src}.)
+Certificate search requires \texttt{numpy}, \texttt{scipy}, and \texttt{clarabel}, for example
+\begin{verbatim}
+uv run --no-project --python 3.12 --with numpy --with scipy --with clarabel \
+  python scripts/coloring_game_certify_blocks.py --n 5 --m 3 --level 2 \
+  --p 5/29 --lam sync --tight sync,dump --out -
+\end{verbatim}
+\par}
+
+\section*{Tools statement}
+
+This work was produced with AI tools in a custom research harness: Claude Opus 5.5 (search, strategies, certificates and verification code, and, in a separate session, an audit of the text), Gemini 4 Neon (independent audits of the results, prior-art checks and first draft of the text) and Claude Fable 5.2 (problem selection, coordination, checking and revision of the text).
+Every certificate and strategy behind a statement labelled as proved exactly is verified by the exact-arithmetic scripts in the accompanying repository; the short arguments that extend them (convexity in $p$ and the comparison of affine values for synchronous strategies) and the proof of the two-colour formula for every $n$ (Section~\ref{sec:m2}) are written out in the text and are not machine-checked.
+
+{\small\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{BolducJennings2026}
+W. Bolduc and M. Jennings,
+``Quantum Coloring Games on Complete Graphs'',
+\href{https://arxiv.org/abs/2611.19002v1}{arXiv:2611.19002v1} (2026).
+
+\bibitem{CuiEtAl2025}
+D. Cui, L. Man\v{c}inska, S. S. Nezhadi, and D. E. Roberson,
+``Quantum Perfect Matchings'',
+\emph{Ann. Henri Poincar\'e} \textbf{27}, 4069--4094 (2026; published online 2025),
+\href{https://arxiv.org/abs/2502.05136v1}{arXiv:2502.05136v1},
+\href{https://doi.org/10.1007/s00023-025-01632-5}{doi:10.1007/s00023-025-01632-5}.
+
+\bibitem{Tsirelson1987}
+B. S. Tsirel'son,
+``Quantum analogues of the Bell inequalities. The case of two spatially separated domains'',
+\emph{J. Soviet Math.} \textbf{36}, 557--570 (1987),
+\href{https://doi.org/10.1007/BF01663472}{doi:10.1007/BF01663472}.
+
+\bibitem{CHTW2004}
+R. Cleve, P. H{\o}yer, B. Toner, and J. Watrous,
+``Consequences and limits of nonlocal strategies'',
+in \emph{Proceedings of the 19th IEEE Annual Conference on Computational Complexity (CCC 2004)}, pp.~236--249 (2004),
+\href{https://arxiv.org/abs/quant-ph/0404076v2}{arXiv:quant-ph/0404076v2},
+\href{https://doi.org/10.1109/CCC.2004.1313847}{doi:10.1109/CCC.2004.1313847}.
+
+\bibitem{NPA2007}
+M. Navascu\'es, S. Pironio, and A. Ac\'in,
+``Bounding the Set of Quantum Correlations'',
+\emph{Phys. Rev. Lett.} \textbf{98}, 010401 (2007),
+\href{https://arxiv.org/abs/quant-ph/0607119v2}{arXiv:quant-ph/0607119v2},
+\href{https://doi.org/10.1103/PhysRevLett.98.010401}{doi:10.1103/PhysRevLett.98.010401}.
+
+\bibitem{NPA2008}
+M. Navascu\'es, S. Pironio, and A. Ac\'in,
+``A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations'',
+\emph{New J. Phys.} \textbf{10}, 073013 (2008),
+\href{https://arxiv.org/abs/0803.4290v1}{arXiv:0803.4290v1},
+\href{https://doi.org/10.1088/1367-2630/10/7/073013}{doi:10.1088/1367-2630/10/7/073013}.
+
+\bibitem{Trureturing33102}
+\texttt{the-omega-institute/trureturing},
+Issue~\#33102, ``Open problem preregistration --- Bolduc--Jennings \S5.1 classical optimum for low diagonal weight (arXiv:2611.19002v1)'' (closed 2026-11-22),
+\url{https://github.com/the-omega-institute/trureturing/issues/33102}.
+
+\bibitem{Trureturing33142}
+\texttt{the-omega-institute/trureturing},
+Pull Request~\#33142, ``Prove the Bolduc--Jennings low-diagonal classical coloring value'' (merged 2026-11-22),
+\url{https://github.com/the-omega-institute/trureturing/pull/33142}.
+
+\end{thebibliography}
+}
+
+\end{document}

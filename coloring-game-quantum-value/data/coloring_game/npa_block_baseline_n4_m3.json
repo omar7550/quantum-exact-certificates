@@ -1,0 +1,76 @@
+{
+ "n": 4,
+ "m": 3,
+ "level": "1+AB",
+ "points": [
+  {
+   "p": "4/31",
+   "p_float": 0.12903225806451613,
+   "status": "Solved",
+   "lam": 0.9107228425957747,
+   "r_prim": 5.6839690430905235e-12,
+   "r_dual": 7.482394756682287e-13,
+   "identity_residual_inf": 4.3197064848732314e-13,
+   "min_block_eig": -1.3124719268331403e-12,
+   "sync": 0.9032258064516129,
+   "dump": 0.9032258064516129,
+   "margin_over_max_lower": 0.007497036144161862,
+   "iterations": 14,
+   "settings": {
+    "static_regularization_constant": 1e-07
+   },
+   "tries": [
+    {
+     "status": "AlmostSolved",
+     "lam": 0.910722839796214,
+     "r_prim": 9.66547262618951e-09,
+     "r_dual": 2.1013194696456808e-10,
+     "settings": {}
+    },
+    {
+     "status": "NumericalError",
+     "lam": 0.0,
+     "r_prim": 0.9664318383051391,
+     "r_dual": 6.475226300299569,
+     "settings": {
+      "equilibrate_enable": false
+     }
+    },
+    {
+     "status": "Solved",
+     "lam": 0.9107228425957747,
+     "r_prim": 5.6839690430905235e-12,
+     "r_dual": 7.482394756682287e-13,
+     "settings": {
+      "static_regularization_constant": 1e-07
+     }
+    }
+   ],
+   "lam_minus_sync": 0.007497036144161862,
+   "lam_minus_dump": 0.007497036144161862
+  }
+ ],
+ "solver": "Clarabel (interior point) on the block-diagonal problem, tolerances 1e-10",
+ "blocks": [
+  3,
+  3,
+  3,
+  2,
+  2,
+  2,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "block_count": 16,
+ "canonical_basis_size": 81,
+ "orbit_parameters": 123,
+ "orbit_variables": 123
+}

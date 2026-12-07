@@ -1,0 +1,29 @@
+{
+ "n": 5,
+ "m": 4,
+ "method": "seesaw over POVMs, Clarabel per-input SDPs on the real embedding; final measurements repaired to valid POVMs and the value recomputed",
+ "seed": 99,
+ "runs": [
+  {
+   "d": 4,
+   "p": "5/53",
+   "init": "random",
+   "restarts": 30,
+   "best": 0.9451774716480754,
+   "sync_value": 0.9433962264150944,
+   "dump_value": 0.9433962264150944,
+   "best_minus_max_lower": 0.0017812452329810657,
+   "largest_povm_defect_before_repair": 1.995927867426417e-09,
+   "seconds": 16.7,
+   "best_schmidt_sq": [
+    0.3604018834,
+    0.3604018834,
+    0.2791962332,
+    0.0
+   ],
+   "best_schmidt_rank": 3,
+   "best_xi": 2.469422778016452,
+   "best_mu_off": 0.15625699194519646
+  }
+ ]
+}

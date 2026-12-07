@@ -1,0 +1,3041 @@
+{
+ "pairs": [
+  {
+   "n": 4,
+   "m": 3,
+   "fourier_strategy": {
+    "local_dimension": 3,
+    "field": "Q(zeta_12)",
+    "xi": "4",
+    "mu_off": "4/3"
+   },
+   "dump_strategy": {
+    "xi": 1,
+    "mu_off": 0
+   },
+   "classical": {
+    "grid_points": 79,
+    "deterministic_xi_mu_points": 33,
+    "mismatches": []
+   }
+  },
+  {
+   "n": 5,
+   "m": 3,
+   "fourier_strategy": {
+    "local_dimension": 3,
+    "field": "Q(zeta_15)",
+    "xi": "5",
+    "mu_off": "10/3"
+   },
+   "dump_strategy": {
+    "xi": 1,
+    "mu_off": 0
+   },
+   "classical": {
+    "grid_points": 79,
+    "deterministic_xi_mu_points": 59,
+    "mismatches": []
+   }
+  },
+  {
+   "n": 5,
+   "m": 4,
+   "fourier_strategy": {
+    "local_dimension": 4,
+    "field": "Q(zeta_20)",
+    "xi": "5",
+    "mu_off": "5/4"
+   },
+   "dump_strategy": {
+    "xi": 2,
+    "mu_off": 0
+   },
+   "classical": {
+    "grid_points": 66,
+    "deterministic_xi_mu_points": 66,
+    "mismatches": []
+   }
+  }
+ ],
+ "certificates": [
+  {
+   "n": 4,
+   "m": 3,
+   "p": "13/94",
+   "lam": "9056551/10000000",
+   "level": "1+AB",
+   "size": 81,
+   "orbit_parameters": 123,
+   "ok": true,
+   "message": "identity exact on 81 monomials; Gram PSD, rank 81 of 81",
+   "gram_rank": 81,
+   "file": "cert_n4_m3_p13_94_strict.json",
+   "kind": "strict"
+  },
+  {
+   "n": 4,
+   "m": 3,
+   "p": "143/1000",
+   "lam": "8143/9000",
+   "level": "1+AB",
+   "size": 81,
+   "orbit_parameters": 123,
+   "ok": true,
+   "message": "identity exact on 81 monomials; Gram PSD, rank 54 of 81",
+   "gram_rank": 54,
+   "file": "cert_n4_m3_p143_1000_tight.json",
+   "kind": "tight"
+  },
+  {
+   "n": 4,
+   "m": 3,
+   "p": "1/10",
+   "lam": "12100013/13000000",
+   "level": "1+AB",
+   "size": 81,
+   "orbit_parameters": 123,
+   "ok": true,
+   "message": "identity exact on 81 monomials; Gram PSD, rank 81 of 81",
+   "gram_rank": 81,
+   "file": "cert_n4_m3_p1_10_strict.json",
+   "kind": "strict"
+  },
+  {
+   "n": 4,
+   "m": 3,
+   "p": "1/2",
+   "lam": "17/18",
+   "level": "1+AB",
+   "size": 81,
+   "orbit_parameters": 123,
+   "ok": true,
+   "message": "identity exact on 65 monomials; Gram PSD, rank 54 of 81",
+   "gram_rank": 54,
+   "file": "cert_n4_m3_p1_2_tight.json",
+   "kind": "tight"
+  },
+  {
+   "n": 4,
+   "m": 3,
+   "p": "1/7",
+   "lam": "9047629/10000000",
+   "level": "1+AB",
+   "size": 81,
+   "orbit_parameters": 123,
+   "ok": true,
+   "message": "identity exact on 81 monomials; Gram PSD, rank 81 of 81",
+   "gram_rank": 81,
+   "file": "cert_n4_m3_p1_7_strict.json",
+   "kind": "strict"
+  },
+  {
+   "n": 4,
+   "m": 3,
+   "p": "1/8",
+   "lam": "4567313/5000000",
+   "level": "1+AB",
+   "size": 81,
+   "orbit_parameters": 123,
+   "ok": true,
+   "message": "identity exact on 81 monomials; Gram PSD, rank 81 of 81",
+   "gram_rank": 81,
+   "file": "cert_n4_m3_p1_8_strict.json",
+   "kind": "strict"
+  },
+  {
+   "n": 4,
+   "m": 3,
+   "p": "27/200",
+   "lam": "2267933/2500000",
+   "level": "1+AB",
+   "size": 81,
+   "orbit_parameters": 123,
+   "ok": true,
+   "message": "identity exact on 81 monomials; Gram PSD, rank 81 of 81",
+   "gram_rank": 81,
+   "file": "cert_n4_m3_p27_200_strict.json",
+   "kind": "strict"
+  },
+  {
+   "n": 4,
+   "m": 3,
+   "p": "4/31",
+   "lam": "9107239/10000000",
+   "level": "1+AB",
+   "size": 81,
+   "orbit_parameters": 123,
+   "ok": true,
+   "message": "identity exact on 81 monomials; Gram PSD, rank 81 of 81",
+   "gram_rank": 81,
+   "file": "cert_n4_m3_p4_31_strict.json",
+   "kind": "strict"
+  },
+  {
+   "n": 4,
+   "m": 3,
+   "p": "5/14",
+   "lam": "13/14",
+   "level": "1+AB",
+   "size": 81,
+   "orbit_parameters": 123,
+   "ok": true,
+   "message": "identity exact on 81 monomials; Gram PSD, rank 54 of 81",
+   "gram_rank": 54,
+   "file": "cert_n4_m3_p5_14_tight.json",
+   "kind": "tight"
+  },
+  {
+   "n": 4,
+   "m": 3,
+   "p": "71/500",
+   "lam": "2261853/2500000",
+   "level": "1+AB",
+   "size": 81,
+   "orbit_parameters": 123,
+   "ok": true,
+   "message": "identity exact on 81 monomials; Gram PSD, rank 81 of 81",
+   "gram_rank": 81,
+   "file": "cert_n4_m3_p71_500_strict.json",
+   "kind": "strict"
+  },
+  {
+   "n": 4,
+   "m": 3,
+   "p": "7/50",
+   "lam": "9050879/10000000",
+   "level": "1+AB",
+   "size": 81,
+   "orbit_parameters": 123,
+   "ok": true,
+   "message": "identity exact on 81 monomials; Gram PSD, rank 81 of 81",
+   "gram_rank": 81,
+   "file": "cert_n4_m3_p7_50_strict.json",
+   "kind": "strict"
+  },
+  {
+   "n": 5,
+   "m": 3,
+   "p": "181/1000",
+   "lam": "1727/2000",
+   "level": "1+AB",
+   "size": 121,
+   "orbit_parameters": 123,
+   "ok": true,
+   "message": "identity exact on 121 monomials; Gram PSD, rank 68 of 121",
+   "gram_rank": 68,
+   "file": "cert_n5_m3_p181_1000_tight.json",
+   "kind": "tight"
+  },
+  {
+   "n": 5,
+   "m": 3,
+   "p": "1/10",
+   "lam": "4603311/5000000",
+   "level": "1+AB",
+   "size": 121,
+   "orbit_parameters": 123,
+   "ok": true,
+   "message": "identity exact on 121 monomials; Gram PSD, rank 121 of 121",
+   "gram_rank": 121,
+   "file": "cert_n5_m3_p1_10_strict.json",
+   "kind": "strict"
+  },
+  {
+   "n": 5,
+   "m": 3,
+   "p": "5/29",
+   "lam": "8652339/10000000",
+   "level": "1+AB",
+   "size": 121,
+   "orbit_parameters": 123,
+   "ok": true,
+   "message": "identity exact on 121 monomials; Gram PSD, rank 121 of 121",
+   "gram_rank": 121,
+   "file": "cert_n5_m3_p5_29_strict.json",
+   "kind": "strict"
+  },
+  {
+   "n": 5,
+   "m": 3,
+   "p": "9/50",
+   "lam": "67448/78125",
+   "level": "1+AB",
+   "size": 121,
+   "orbit_parameters": 123,
+   "ok": true,
+   "message": "identity exact on 121 monomials; Gram PSD, rank 121 of 121",
+   "gram_rank": 121,
+   "file": "cert_n5_m3_p9_50_strict.json",
+   "kind": "strict"
+  },
+  {
+   "n": 5,
+   "m": 4,
+   "p": "13/100",
+   "lam": "1513/1600",
+   "level": "1+AB",
+   "size": 256,
+   "orbit_parameters": 132,
+   "ok": true,
+   "message": "identity exact on 256 monomials; Gram PSD, rank 144 of 256",
+   "gram_rank": 144,
+   "file": "cert_n5_m4_p13_100_tight.json",
+   "kind": "tight"
+  },
+  {
+   "n": 5,
+   "m": 4,
+   "p": "1/20",
+   "lam": "2442471/2500000",
+   "level": "1+AB",
+   "size": 256,
+   "orbit_parameters": 132,
+   "ok": true,
+   "message": "identity exact on 256 monomials; Gram PSD, rank 256 of 256",
+   "gram_rank": 256,
+   "file": "cert_n5_m4_p1_20_strict.json",
+   "kind": "strict"
+  },
+  {
+   "n": 5,
+   "m": 4,
+   "p": "3/20",
+   "lam": "303/320",
+   "level": "1+AB",
+   "size": 256,
+   "orbit_parameters": 132,
+   "ok": true,
+   "message": "identity exact on 256 monomials; Gram PSD, rank 144 of 256",
+   "gram_rank": 144,
+   "file": "cert_n5_m4_p3_20_tight.json",
+   "kind": "tight"
+  },
+  {
+   "n": 5,
+   "m": 4,
+   "p": "5/53",
+   "lam": "9565731/10000000",
+   "level": "1+AB",
+   "size": 256,
+   "orbit_parameters": 132,
+   "ok": true,
+   "message": "identity exact on 256 monomials; Gram PSD, rank 256 of 256",
+   "gram_rank": 256,
+   "file": "cert_n5_m4_p5_53_strict.json",
+   "kind": "strict"
+  }
+ ],
+ "block_certificates": [
+  {
+   "n": 4,
+   "m": 3,
+   "p": "127/1000",
+   "lam": "4525103/5000000",
+   "level": "2",
+   "size": 177,
+   "orbit_parameters": 423,
+   "ok": true,
+   "blocks": [
+    {
+     "irrep": "((4,), (3,), 0)",
+     "dim": 1,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((4,), (3,), 1)",
+     "dim": 1,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((4,), (2, 1), 0)",
+     "dim": 2,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((4,), (2, 1), 1)",
+     "dim": 2,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((4,), (1, 1, 1), 0)",
+     "dim": 1,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((4,), (1, 1, 1), 1)",
+     "dim": 1,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((3, 1), (3,), 0)",
+     "dim": 3,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((3, 1), (3,), 1)",
+     "dim": 3,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((3, 1), (2, 1), 0)",
+     "dim": 6,
+     "size": 5,
+     "rank": 5
+    },
+    {
+     "irrep": "((3, 1), (2, 1), 1)",
+     "dim": 6,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((3, 1), (1, 1, 1), 0)",
+     "dim": 3,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((3, 1), (1, 1, 1), 1)",
+     "dim": 3,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((2, 2), (3,), 0)",
+     "dim": 2,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((2, 2), (3,), 1)",
+     "dim": 2,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 2), (2, 1), 0)",
+     "dim": 4,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((2, 2), (2, 1), 1)",
+     "dim": 4,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 2), (1, 1, 1), 0)",
+     "dim": 2,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 2), (1, 1, 1), 1)",
+     "dim": 2,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((2, 1, 1), (3,), 0)",
+     "dim": 3,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 1, 1), (3,), 1)",
+     "dim": 3,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((2, 1, 1), (2, 1), 0)",
+     "dim": 6,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 1, 1), (2, 1), 1)",
+     "dim": 6,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((2, 1, 1), (1, 1, 1), 0)",
+     "dim": 3,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((2, 1, 1), (1, 1, 1), 1)",
+     "dim": 3,
+     "size": 1,
+     "rank": 1
+    }
+   ],
+   "gram_rank": 177,
+   "message": "identity exact; 24 blocks PSD by exact LDL^T, sum dim*size = 177 = |C|, Gram rank 177 of 177",
+   "file": "blockcert_n4_m3_p127_1000_level2_strict.json",
+   "kind": "strict",
+   "tight_strategies": [],
+   "nonzero_orbit_parameters": 423
+  },
+  {
+   "n": 4,
+   "m": 3,
+   "p": "1/8",
+   "lam": "9063821/10000000",
+   "level": "2",
+   "size": 177,
+   "orbit_parameters": 423,
+   "ok": true,
+   "blocks": [
+    {
+     "irrep": "((4,), (3,), 0)",
+     "dim": 1,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((4,), (3,), 1)",
+     "dim": 1,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((4,), (2, 1), 0)",
+     "dim": 2,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((4,), (2, 1), 1)",
+     "dim": 2,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((4,), (1, 1, 1), 0)",
+     "dim": 1,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((4,), (1, 1, 1), 1)",
+     "dim": 1,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((3, 1), (3,), 0)",
+     "dim": 3,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((3, 1), (3,), 1)",
+     "dim": 3,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((3, 1), (2, 1), 0)",
+     "dim": 6,
+     "size": 5,
+     "rank": 5
+    },
+    {
+     "irrep": "((3, 1), (2, 1), 1)",
+     "dim": 6,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((3, 1), (1, 1, 1), 0)",
+     "dim": 3,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((3, 1), (1, 1, 1), 1)",
+     "dim": 3,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((2, 2), (3,), 0)",
+     "dim": 2,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((2, 2), (3,), 1)",
+     "dim": 2,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 2), (2, 1), 0)",
+     "dim": 4,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((2, 2), (2, 1), 1)",
+     "dim": 4,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 2), (1, 1, 1), 0)",
+     "dim": 2,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 2), (1, 1, 1), 1)",
+     "dim": 2,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((2, 1, 1), (3,), 0)",
+     "dim": 3,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 1, 1), (3,), 1)",
+     "dim": 3,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((2, 1, 1), (2, 1), 0)",
+     "dim": 6,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 1, 1), (2, 1), 1)",
+     "dim": 6,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((2, 1, 1), (1, 1, 1), 0)",
+     "dim": 3,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((2, 1, 1), (1, 1, 1), 1)",
+     "dim": 3,
+     "size": 1,
+     "rank": 1
+    }
+   ],
+   "gram_rank": 177,
+   "message": "identity exact; 24 blocks PSD by exact LDL^T, sum dim*size = 177 = |C|, Gram rank 177 of 177",
+   "file": "blockcert_n4_m3_p1_8_level2_strict.json",
+   "kind": "strict",
+   "tight_strategies": [],
+   "nonzero_orbit_parameters": 423
+  },
+  {
+   "n": 4,
+   "m": 3,
+   "p": "2411/20000",
+   "lam": "72767/80000",
+   "level": "2",
+   "size": 177,
+   "orbit_parameters": 423,
+   "ok": true,
+   "blocks": [
+    {
+     "irrep": "((4,), (3,), 0)",
+     "dim": 1,
+     "size": 4,
+     "rank": 3
+    },
+    {
+     "irrep": "((4,), (3,), 1)",
+     "dim": 1,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((4,), (2, 1), 0)",
+     "dim": 2,
+     "size": 4,
+     "rank": 3
+    },
+    {
+     "irrep": "((4,), (2, 1), 1)",
+     "dim": 2,
+     "size": 2,
+     "rank": 1
+    },
+    {
+     "irrep": "((4,), (1, 1, 1), 0)",
+     "dim": 1,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((4,), (1, 1, 1), 1)",
+     "dim": 1,
+     "size": 3,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 1), (3,), 0)",
+     "dim": 3,
+     "size": 4,
+     "rank": 3
+    },
+    {
+     "irrep": "((3, 1), (3,), 1)",
+     "dim": 3,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((3, 1), (2, 1), 0)",
+     "dim": 6,
+     "size": 5,
+     "rank": 4
+    },
+    {
+     "irrep": "((3, 1), (2, 1), 1)",
+     "dim": 6,
+     "size": 4,
+     "rank": 3
+    },
+    {
+     "irrep": "((3, 1), (1, 1, 1), 0)",
+     "dim": 3,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((3, 1), (1, 1, 1), 1)",
+     "dim": 3,
+     "size": 4,
+     "rank": 3
+    },
+    {
+     "irrep": "((2, 2), (3,), 0)",
+     "dim": 2,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((2, 2), (3,), 1)",
+     "dim": 2,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 2), (2, 1), 0)",
+     "dim": 4,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((2, 2), (2, 1), 1)",
+     "dim": 4,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 2), (1, 1, 1), 0)",
+     "dim": 2,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 2), (1, 1, 1), 1)",
+     "dim": 2,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((2, 1, 1), (3,), 0)",
+     "dim": 3,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 1, 1), (3,), 1)",
+     "dim": 3,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((2, 1, 1), (2, 1), 0)",
+     "dim": 6,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 1, 1), (2, 1), 1)",
+     "dim": 6,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((2, 1, 1), (1, 1, 1), 0)",
+     "dim": 3,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((2, 1, 1), (1, 1, 1), 1)",
+     "dim": 3,
+     "size": 1,
+     "rank": 1
+    }
+   ],
+   "gram_rank": 153,
+   "message": "identity exact; 24 blocks PSD by exact LDL^T, sum dim*size = 177 = |C|, Gram rank 153 of 177",
+   "file": "blockcert_n4_m3_p2411_20000_level2_tight.json",
+   "kind": "tight",
+   "tight_strategies": [
+    "dump"
+   ],
+   "lam_equals_strategy_values": true,
+   "nonzero_orbit_parameters": 423
+  },
+  {
+   "n": 4,
+   "m": 3,
+   "p": "4/31",
+   "lam": "28/31",
+   "level": "2+AAB",
+   "size": 945,
+   "orbit_parameters": 16886,
+   "ok": true,
+   "blocks": [
+    {
+     "irrep": "((4,), (3,), 0)",
+     "dim": 1,
+     "size": 7,
+     "rank": 5
+    },
+    {
+     "irrep": "((4,), (3,), 1)",
+     "dim": 1,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((4,), (2, 1), 0)",
+     "dim": 2,
+     "size": 13,
+     "rank": 12
+    },
+    {
+     "irrep": "((4,), (2, 1), 1)",
+     "dim": 2,
+     "size": 11,
+     "rank": 10
+    },
+    {
+     "irrep": "((4,), (1, 1, 1), 0)",
+     "dim": 1,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((4,), (1, 1, 1), 1)",
+     "dim": 1,
+     "size": 6,
+     "rank": 5
+    },
+    {
+     "irrep": "((3, 1), (3,), 0)",
+     "dim": 3,
+     "size": 11,
+     "rank": 10
+    },
+    {
+     "irrep": "((3, 1), (3,), 1)",
+     "dim": 3,
+     "size": 10,
+     "rank": 10
+    },
+    {
+     "irrep": "((3, 1), (2, 1), 0)",
+     "dim": 6,
+     "size": 26,
+     "rank": 23
+    },
+    {
+     "irrep": "((3, 1), (2, 1), 1)",
+     "dim": 6,
+     "size": 25,
+     "rank": 23
+    },
+    {
+     "irrep": "((3, 1), (1, 1, 1), 0)",
+     "dim": 3,
+     "size": 10,
+     "rank": 9
+    },
+    {
+     "irrep": "((3, 1), (1, 1, 1), 1)",
+     "dim": 3,
+     "size": 11,
+     "rank": 10
+    },
+    {
+     "irrep": "((2, 2), (3,), 0)",
+     "dim": 2,
+     "size": 6,
+     "rank": 5
+    },
+    {
+     "irrep": "((2, 2), (3,), 1)",
+     "dim": 2,
+     "size": 5,
+     "rank": 5
+    },
+    {
+     "irrep": "((2, 2), (2, 1), 0)",
+     "dim": 4,
+     "size": 14,
+     "rank": 13
+    },
+    {
+     "irrep": "((2, 2), (2, 1), 1)",
+     "dim": 4,
+     "size": 13,
+     "rank": 13
+    },
+    {
+     "irrep": "((2, 2), (1, 1, 1), 0)",
+     "dim": 2,
+     "size": 5,
+     "rank": 5
+    },
+    {
+     "irrep": "((2, 2), (1, 1, 1), 1)",
+     "dim": 2,
+     "size": 6,
+     "rank": 5
+    },
+    {
+     "irrep": "((2, 1, 1), (3,), 0)",
+     "dim": 3,
+     "size": 6,
+     "rank": 6
+    },
+    {
+     "irrep": "((2, 1, 1), (3,), 1)",
+     "dim": 3,
+     "size": 7,
+     "rank": 6
+    },
+    {
+     "irrep": "((2, 1, 1), (2, 1), 0)",
+     "dim": 6,
+     "size": 16,
+     "rank": 15
+    },
+    {
+     "irrep": "((2, 1, 1), (2, 1), 1)",
+     "dim": 6,
+     "size": 17,
+     "rank": 15
+    },
+    {
+     "irrep": "((2, 1, 1), (1, 1, 1), 0)",
+     "dim": 3,
+     "size": 7,
+     "rank": 5
+    },
+    {
+     "irrep": "((2, 1, 1), (1, 1, 1), 1)",
+     "dim": 3,
+     "size": 6,
+     "rank": 6
+    },
+    {
+     "irrep": "((1, 1, 1, 1), (3,), 0)",
+     "dim": 1,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((1, 1, 1, 1), (3,), 1)",
+     "dim": 1,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((1, 1, 1, 1), (2, 1), 0)",
+     "dim": 2,
+     "size": 3,
+     "rank": 2
+    },
+    {
+     "irrep": "((1, 1, 1, 1), (2, 1), 1)",
+     "dim": 2,
+     "size": 3,
+     "rank": 2
+    },
+    {
+     "irrep": "((1, 1, 1, 1), (1, 1, 1), 0)",
+     "dim": 1,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((1, 1, 1, 1), (1, 1, 1), 1)",
+     "dim": 1,
+     "size": 1,
+     "rank": 0
+    }
+   ],
+   "gram_rank": 859,
+   "message": "identity exact; 30 blocks PSD by exact LDL^T, sum dim*size = 945 = |C|, Gram rank 859 of 945",
+   "file": "blockcert_n4_m3_p4_31_level2AAB_tight.json",
+   "kind": "tight",
+   "tight_strategies": [
+    "sync",
+    "hadamard_inputs",
+    "dump"
+   ],
+   "lam_equals_strategy_values": true,
+   "nonzero_orbit_parameters": 1765
+  },
+  {
+   "n": 4,
+   "m": 3,
+   "p": "4/31",
+   "lam": "282411/312500",
+   "level": "2",
+   "size": 177,
+   "orbit_parameters": 423,
+   "ok": true,
+   "blocks": [
+    {
+     "irrep": "((4,), (3,), 0)",
+     "dim": 1,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((4,), (3,), 1)",
+     "dim": 1,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((4,), (2, 1), 0)",
+     "dim": 2,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((4,), (2, 1), 1)",
+     "dim": 2,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((4,), (1, 1, 1), 0)",
+     "dim": 1,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((4,), (1, 1, 1), 1)",
+     "dim": 1,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((3, 1), (3,), 0)",
+     "dim": 3,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((3, 1), (3,), 1)",
+     "dim": 3,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((3, 1), (2, 1), 0)",
+     "dim": 6,
+     "size": 5,
+     "rank": 5
+    },
+    {
+     "irrep": "((3, 1), (2, 1), 1)",
+     "dim": 6,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((3, 1), (1, 1, 1), 0)",
+     "dim": 3,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((3, 1), (1, 1, 1), 1)",
+     "dim": 3,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((2, 2), (3,), 0)",
+     "dim": 2,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((2, 2), (3,), 1)",
+     "dim": 2,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 2), (2, 1), 0)",
+     "dim": 4,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((2, 2), (2, 1), 1)",
+     "dim": 4,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 2), (1, 1, 1), 0)",
+     "dim": 2,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 2), (1, 1, 1), 1)",
+     "dim": 2,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((2, 1, 1), (3,), 0)",
+     "dim": 3,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 1, 1), (3,), 1)",
+     "dim": 3,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((2, 1, 1), (2, 1), 0)",
+     "dim": 6,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 1, 1), (2, 1), 1)",
+     "dim": 6,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((2, 1, 1), (1, 1, 1), 0)",
+     "dim": 3,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((2, 1, 1), (1, 1, 1), 1)",
+     "dim": 3,
+     "size": 1,
+     "rank": 1
+    }
+   ],
+   "gram_rank": 177,
+   "message": "identity exact; 24 blocks PSD by exact LDL^T, sum dim*size = 177 = |C|, Gram rank 177 of 177",
+   "file": "blockcert_n4_m3_p4_31_level2_strict.json",
+   "kind": "strict",
+   "tight_strategies": [],
+   "nonzero_orbit_parameters": 423
+  },
+  {
+   "n": 4,
+   "m": 3,
+   "p": "649/5000",
+   "lam": "40649/45000",
+   "level": "2",
+   "size": 177,
+   "orbit_parameters": 423,
+   "ok": true,
+   "blocks": [
+    {
+     "irrep": "((4,), (3,), 0)",
+     "dim": 1,
+     "size": 4,
+     "rank": 3
+    },
+    {
+     "irrep": "((4,), (3,), 1)",
+     "dim": 1,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((4,), (2, 1), 0)",
+     "dim": 2,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((4,), (2, 1), 1)",
+     "dim": 2,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((4,), (1, 1, 1), 0)",
+     "dim": 1,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((4,), (1, 1, 1), 1)",
+     "dim": 1,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((3, 1), (3,), 0)",
+     "dim": 3,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((3, 1), (3,), 1)",
+     "dim": 3,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((3, 1), (2, 1), 0)",
+     "dim": 6,
+     "size": 5,
+     "rank": 4
+    },
+    {
+     "irrep": "((3, 1), (2, 1), 1)",
+     "dim": 6,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((3, 1), (1, 1, 1), 0)",
+     "dim": 3,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((3, 1), (1, 1, 1), 1)",
+     "dim": 3,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((2, 2), (3,), 0)",
+     "dim": 2,
+     "size": 2,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 2), (3,), 1)",
+     "dim": 2,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 2), (2, 1), 0)",
+     "dim": 4,
+     "size": 2,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 2), (2, 1), 1)",
+     "dim": 4,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 2), (1, 1, 1), 0)",
+     "dim": 2,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 2), (1, 1, 1), 1)",
+     "dim": 2,
+     "size": 2,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 1, 1), (3,), 0)",
+     "dim": 3,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 1, 1), (3,), 1)",
+     "dim": 3,
+     "size": 2,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 1, 1), (2, 1), 0)",
+     "dim": 6,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 1, 1), (2, 1), 1)",
+     "dim": 6,
+     "size": 2,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 1, 1), (1, 1, 1), 0)",
+     "dim": 3,
+     "size": 2,
+     "rank": 1
+    },
+    {
+     "irrep": "((2, 1, 1), (1, 1, 1), 1)",
+     "dim": 3,
+     "size": 1,
+     "rank": 1
+    }
+   ],
+   "gram_rank": 150,
+   "message": "identity exact; 24 blocks PSD by exact LDL^T, sum dim*size = 177 = |C|, Gram rank 150 of 177",
+   "file": "blockcert_n4_m3_p649_5000_level2_tight.json",
+   "kind": "tight",
+   "tight_strategies": [
+    "sync"
+   ],
+   "lam_equals_strategy_values": true,
+   "nonzero_orbit_parameters": 423
+  },
+  {
+   "n": 5,
+   "m": 3,
+   "p": "5/29",
+   "lam": "25/29",
+   "level": "2",
+   "size": 281,
+   "orbit_parameters": 423,
+   "ok": true,
+   "blocks": [
+    {
+     "irrep": "((5,), (3,), 0)",
+     "dim": 1,
+     "size": 4,
+     "rank": 2
+    },
+    {
+     "irrep": "((5,), (3,), 1)",
+     "dim": 1,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((5,), (2, 1), 0)",
+     "dim": 2,
+     "size": 4,
+     "rank": 3
+    },
+    {
+     "irrep": "((5,), (2, 1), 1)",
+     "dim": 2,
+     "size": 2,
+     "rank": 1
+    },
+    {
+     "irrep": "((5,), (1, 1, 1), 0)",
+     "dim": 1,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((5,), (1, 1, 1), 1)",
+     "dim": 1,
+     "size": 3,
+     "rank": 2
+    },
+    {
+     "irrep": "((4, 1), (3,), 0)",
+     "dim": 4,
+     "size": 4,
+     "rank": 3
+    },
+    {
+     "irrep": "((4, 1), (3,), 1)",
+     "dim": 4,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((4, 1), (2, 1), 0)",
+     "dim": 8,
+     "size": 5,
+     "rank": 3
+    },
+    {
+     "irrep": "((4, 1), (2, 1), 1)",
+     "dim": 8,
+     "size": 4,
+     "rank": 3
+    },
+    {
+     "irrep": "((4, 1), (1, 1, 1), 0)",
+     "dim": 4,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((4, 1), (1, 1, 1), 1)",
+     "dim": 4,
+     "size": 4,
+     "rank": 3
+    },
+    {
+     "irrep": "((3, 2), (3,), 0)",
+     "dim": 5,
+     "size": 2,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (3,), 1)",
+     "dim": 5,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (2, 1), 0)",
+     "dim": 10,
+     "size": 2,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (2, 1), 1)",
+     "dim": 10,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (1, 1, 1), 0)",
+     "dim": 5,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (1, 1, 1), 1)",
+     "dim": 5,
+     "size": 2,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 1, 1), (3,), 0)",
+     "dim": 6,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 1, 1), (3,), 1)",
+     "dim": 6,
+     "size": 2,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 1, 1), (2, 1), 0)",
+     "dim": 12,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 1, 1), (2, 1), 1)",
+     "dim": 12,
+     "size": 2,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 1, 1), (1, 1, 1), 0)",
+     "dim": 6,
+     "size": 2,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 1, 1), (1, 1, 1), 1)",
+     "dim": 6,
+     "size": 1,
+     "rank": 1
+    }
+   ],
+   "gram_rank": 198,
+   "message": "identity exact; 24 blocks PSD by exact LDL^T, sum dim*size = 281 = |C|, Gram rank 198 of 281",
+   "file": "blockcert_n5_m3_p5_29_level2_tight.json",
+   "kind": "tight",
+   "tight_strategies": [
+    "sync",
+    "dump"
+   ],
+   "lam_equals_strategy_values": true,
+   "nonzero_orbit_parameters": 423
+  },
+  {
+   "n": 5,
+   "m": 4,
+   "p": "1/100",
+   "lam": "1243351/1250000",
+   "level": "2",
+   "size": 616,
+   "orbit_parameters": 454,
+   "ok": true,
+   "blocks": [
+    {
+     "irrep": "((5,), (4,), 0)",
+     "dim": 1,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((5,), (4,), 1)",
+     "dim": 1,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((5,), (3, 1), 0)",
+     "dim": 3,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((5,), (3, 1), 1)",
+     "dim": 3,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((5,), (2, 2), 0)",
+     "dim": 2,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((5,), (2, 2), 1)",
+     "dim": 2,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((5,), (2, 1, 1), 0)",
+     "dim": 3,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((5,), (2, 1, 1), 1)",
+     "dim": 3,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((4, 1), (4,), 0)",
+     "dim": 4,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((4, 1), (4,), 1)",
+     "dim": 4,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((4, 1), (3, 1), 0)",
+     "dim": 12,
+     "size": 5,
+     "rank": 5
+    },
+    {
+     "irrep": "((4, 1), (3, 1), 1)",
+     "dim": 12,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((4, 1), (2, 2), 0)",
+     "dim": 8,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((4, 1), (2, 2), 1)",
+     "dim": 8,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((4, 1), (2, 1, 1), 0)",
+     "dim": 12,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((4, 1), (2, 1, 1), 1)",
+     "dim": 12,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((3, 2), (4,), 0)",
+     "dim": 5,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 2), (4,), 1)",
+     "dim": 5,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (3, 1), 0)",
+     "dim": 15,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 2), (3, 1), 1)",
+     "dim": 15,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (2, 2), 0)",
+     "dim": 10,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 2), (2, 2), 1)",
+     "dim": 10,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (2, 1, 1), 0)",
+     "dim": 15,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (2, 1, 1), 1)",
+     "dim": 15,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 1, 1), (4,), 0)",
+     "dim": 6,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 1, 1), (4,), 1)",
+     "dim": 6,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 1, 1), (3, 1), 0)",
+     "dim": 18,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 1, 1), (3, 1), 1)",
+     "dim": 18,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 1, 1), (2, 2), 0)",
+     "dim": 12,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 1, 1), (2, 2), 1)",
+     "dim": 12,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 1, 1), (2, 1, 1), 0)",
+     "dim": 18,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 1, 1), (2, 1, 1), 1)",
+     "dim": 18,
+     "size": 1,
+     "rank": 1
+    }
+   ],
+   "gram_rank": 616,
+   "message": "identity exact; 32 blocks PSD by exact LDL^T, sum dim*size = 616 = |C|, Gram rank 616 of 616",
+   "file": "blockcert_n5_m4_p1_100_level2_strict.json",
+   "kind": "strict",
+   "tight_strategies": [],
+   "nonzero_orbit_parameters": 454
+  },
+  {
+   "n": 5,
+   "m": 4,
+   "p": "1/10",
+   "lam": "1896291/2000000",
+   "level": "2",
+   "size": 616,
+   "orbit_parameters": 454,
+   "ok": true,
+   "blocks": [
+    {
+     "irrep": "((5,), (4,), 0)",
+     "dim": 1,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((5,), (4,), 1)",
+     "dim": 1,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((5,), (3, 1), 0)",
+     "dim": 3,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((5,), (3, 1), 1)",
+     "dim": 3,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((5,), (2, 2), 0)",
+     "dim": 2,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((5,), (2, 2), 1)",
+     "dim": 2,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((5,), (2, 1, 1), 0)",
+     "dim": 3,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((5,), (2, 1, 1), 1)",
+     "dim": 3,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((4, 1), (4,), 0)",
+     "dim": 4,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((4, 1), (4,), 1)",
+     "dim": 4,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((4, 1), (3, 1), 0)",
+     "dim": 12,
+     "size": 5,
+     "rank": 5
+    },
+    {
+     "irrep": "((4, 1), (3, 1), 1)",
+     "dim": 12,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((4, 1), (2, 2), 0)",
+     "dim": 8,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((4, 1), (2, 2), 1)",
+     "dim": 8,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((4, 1), (2, 1, 1), 0)",
+     "dim": 12,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((4, 1), (2, 1, 1), 1)",
+     "dim": 12,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((3, 2), (4,), 0)",
+     "dim": 5,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 2), (4,), 1)",
+     "dim": 5,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (3, 1), 0)",
+     "dim": 15,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 2), (3, 1), 1)",
+     "dim": 15,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (2, 2), 0)",
+     "dim": 10,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 2), (2, 2), 1)",
+     "dim": 10,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (2, 1, 1), 0)",
+     "dim": 15,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (2, 1, 1), 1)",
+     "dim": 15,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 1, 1), (4,), 0)",
+     "dim": 6,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 1, 1), (4,), 1)",
+     "dim": 6,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 1, 1), (3, 1), 0)",
+     "dim": 18,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 1, 1), (3, 1), 1)",
+     "dim": 18,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 1, 1), (2, 2), 0)",
+     "dim": 12,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 1, 1), (2, 2), 1)",
+     "dim": 12,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 1, 1), (2, 1, 1), 0)",
+     "dim": 18,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 1, 1), (2, 1, 1), 1)",
+     "dim": 18,
+     "size": 1,
+     "rank": 1
+    }
+   ],
+   "gram_rank": 616,
+   "message": "identity exact; 32 blocks PSD by exact LDL^T, sum dim*size = 616 = |C|, Gram rank 616 of 616",
+   "file": "blockcert_n5_m4_p1_10_level2_strict.json",
+   "kind": "strict",
+   "tight_strategies": [],
+   "nonzero_orbit_parameters": 454
+  },
+  {
+   "n": 5,
+   "m": 4,
+   "p": "1/20",
+   "lam": "4867537/5000000",
+   "level": "2",
+   "size": 616,
+   "orbit_parameters": 454,
+   "ok": true,
+   "blocks": [
+    {
+     "irrep": "((5,), (4,), 0)",
+     "dim": 1,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((5,), (4,), 1)",
+     "dim": 1,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((5,), (3, 1), 0)",
+     "dim": 3,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((5,), (3, 1), 1)",
+     "dim": 3,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((5,), (2, 2), 0)",
+     "dim": 2,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((5,), (2, 2), 1)",
+     "dim": 2,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((5,), (2, 1, 1), 0)",
+     "dim": 3,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((5,), (2, 1, 1), 1)",
+     "dim": 3,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((4, 1), (4,), 0)",
+     "dim": 4,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((4, 1), (4,), 1)",
+     "dim": 4,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((4, 1), (3, 1), 0)",
+     "dim": 12,
+     "size": 5,
+     "rank": 5
+    },
+    {
+     "irrep": "((4, 1), (3, 1), 1)",
+     "dim": 12,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((4, 1), (2, 2), 0)",
+     "dim": 8,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((4, 1), (2, 2), 1)",
+     "dim": 8,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((4, 1), (2, 1, 1), 0)",
+     "dim": 12,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((4, 1), (2, 1, 1), 1)",
+     "dim": 12,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((3, 2), (4,), 0)",
+     "dim": 5,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 2), (4,), 1)",
+     "dim": 5,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (3, 1), 0)",
+     "dim": 15,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 2), (3, 1), 1)",
+     "dim": 15,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (2, 2), 0)",
+     "dim": 10,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 2), (2, 2), 1)",
+     "dim": 10,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (2, 1, 1), 0)",
+     "dim": 15,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (2, 1, 1), 1)",
+     "dim": 15,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 1, 1), (4,), 0)",
+     "dim": 6,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 1, 1), (4,), 1)",
+     "dim": 6,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 1, 1), (3, 1), 0)",
+     "dim": 18,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 1, 1), (3, 1), 1)",
+     "dim": 18,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 1, 1), (2, 2), 0)",
+     "dim": 12,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 1, 1), (2, 2), 1)",
+     "dim": 12,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 1, 1), (2, 1, 1), 0)",
+     "dim": 18,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 1, 1), (2, 1, 1), 1)",
+     "dim": 18,
+     "size": 1,
+     "rank": 1
+    }
+   ],
+   "gram_rank": 616,
+   "message": "identity exact; 32 blocks PSD by exact LDL^T, sum dim*size = 616 = |C|, Gram rank 616 of 616",
+   "file": "blockcert_n5_m4_p1_20_level2_strict.json",
+   "kind": "strict",
+   "tight_strategies": [],
+   "nonzero_orbit_parameters": 454
+  },
+  {
+   "n": 5,
+   "m": 4,
+   "p": "2767/25000",
+   "lam": "377767/400000",
+   "level": "2",
+   "size": 616,
+   "orbit_parameters": 454,
+   "ok": true,
+   "blocks": [
+    {
+     "irrep": "((5,), (4,), 0)",
+     "dim": 1,
+     "size": 4,
+     "rank": 3
+    },
+    {
+     "irrep": "((5,), (4,), 1)",
+     "dim": 1,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((5,), (3, 1), 0)",
+     "dim": 3,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((5,), (3, 1), 1)",
+     "dim": 3,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((5,), (2, 2), 0)",
+     "dim": 2,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((5,), (2, 2), 1)",
+     "dim": 2,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((5,), (2, 1, 1), 0)",
+     "dim": 3,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((5,), (2, 1, 1), 1)",
+     "dim": 3,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((4, 1), (4,), 0)",
+     "dim": 4,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((4, 1), (4,), 1)",
+     "dim": 4,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((4, 1), (3, 1), 0)",
+     "dim": 12,
+     "size": 5,
+     "rank": 4
+    },
+    {
+     "irrep": "((4, 1), (3, 1), 1)",
+     "dim": 12,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((4, 1), (2, 2), 0)",
+     "dim": 8,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((4, 1), (2, 2), 1)",
+     "dim": 8,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((4, 1), (2, 1, 1), 0)",
+     "dim": 12,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((4, 1), (2, 1, 1), 1)",
+     "dim": 12,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((3, 2), (4,), 0)",
+     "dim": 5,
+     "size": 2,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (4,), 1)",
+     "dim": 5,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (3, 1), 0)",
+     "dim": 15,
+     "size": 2,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (3, 1), 1)",
+     "dim": 15,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (2, 2), 0)",
+     "dim": 10,
+     "size": 2,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (2, 2), 1)",
+     "dim": 10,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (2, 1, 1), 0)",
+     "dim": 15,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (2, 1, 1), 1)",
+     "dim": 15,
+     "size": 2,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 1, 1), (4,), 0)",
+     "dim": 6,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 1, 1), (4,), 1)",
+     "dim": 6,
+     "size": 2,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 1, 1), (3, 1), 0)",
+     "dim": 18,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 1, 1), (3, 1), 1)",
+     "dim": 18,
+     "size": 2,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 1, 1), (2, 2), 0)",
+     "dim": 12,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 1, 1), (2, 2), 1)",
+     "dim": 12,
+     "size": 2,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 1, 1), (2, 1, 1), 0)",
+     "dim": 18,
+     "size": 2,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 1, 1), (2, 1, 1), 1)",
+     "dim": 18,
+     "size": 1,
+     "rank": 1
+    }
+   ],
+   "gram_rank": 504,
+   "message": "identity exact; 32 blocks PSD by exact LDL^T, sum dim*size = 616 = |C|, Gram rank 504 of 616",
+   "file": "blockcert_n5_m4_p2767_25000_level2_tight.json",
+   "kind": "tight",
+   "tight_strategies": [
+    "sync"
+   ],
+   "lam_equals_strategy_values": true,
+   "nonzero_orbit_parameters": 454
+  },
+  {
+   "n": 5,
+   "m": 4,
+   "p": "5/53",
+   "lam": "2377061/2500000",
+   "level": "2",
+   "size": 616,
+   "orbit_parameters": 454,
+   "ok": true,
+   "blocks": [
+    {
+     "irrep": "((5,), (4,), 0)",
+     "dim": 1,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((5,), (4,), 1)",
+     "dim": 1,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((5,), (3, 1), 0)",
+     "dim": 3,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((5,), (3, 1), 1)",
+     "dim": 3,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((5,), (2, 2), 0)",
+     "dim": 2,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((5,), (2, 2), 1)",
+     "dim": 2,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((5,), (2, 1, 1), 0)",
+     "dim": 3,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((5,), (2, 1, 1), 1)",
+     "dim": 3,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((4, 1), (4,), 0)",
+     "dim": 4,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((4, 1), (4,), 1)",
+     "dim": 4,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((4, 1), (3, 1), 0)",
+     "dim": 12,
+     "size": 5,
+     "rank": 5
+    },
+    {
+     "irrep": "((4, 1), (3, 1), 1)",
+     "dim": 12,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((4, 1), (2, 2), 0)",
+     "dim": 8,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((4, 1), (2, 2), 1)",
+     "dim": 8,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((4, 1), (2, 1, 1), 0)",
+     "dim": 12,
+     "size": 3,
+     "rank": 3
+    },
+    {
+     "irrep": "((4, 1), (2, 1, 1), 1)",
+     "dim": 12,
+     "size": 4,
+     "rank": 4
+    },
+    {
+     "irrep": "((3, 2), (4,), 0)",
+     "dim": 5,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 2), (4,), 1)",
+     "dim": 5,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (3, 1), 0)",
+     "dim": 15,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 2), (3, 1), 1)",
+     "dim": 15,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (2, 2), 0)",
+     "dim": 10,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 2), (2, 2), 1)",
+     "dim": 10,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (2, 1, 1), 0)",
+     "dim": 15,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 2), (2, 1, 1), 1)",
+     "dim": 15,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 1, 1), (4,), 0)",
+     "dim": 6,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 1, 1), (4,), 1)",
+     "dim": 6,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 1, 1), (3, 1), 0)",
+     "dim": 18,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 1, 1), (3, 1), 1)",
+     "dim": 18,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 1, 1), (2, 2), 0)",
+     "dim": 12,
+     "size": 1,
+     "rank": 1
+    },
+    {
+     "irrep": "((3, 1, 1), (2, 2), 1)",
+     "dim": 12,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 1, 1), (2, 1, 1), 0)",
+     "dim": 18,
+     "size": 2,
+     "rank": 2
+    },
+    {
+     "irrep": "((3, 1, 1), (2, 1, 1), 1)",
+     "dim": 18,
+     "size": 1,
+     "rank": 1
+    }
+   ],
+   "gram_rank": 616,
+   "message": "identity exact; 32 blocks PSD by exact LDL^T, sum dim*size = 616 = |C|, Gram rank 616 of 616",
+   "file": "blockcert_n5_m4_p5_53_level2_strict.json",
+   "kind": "strict",
+   "tight_strategies": [],
+   "nonzero_orbit_parameters": 454
+  }
+ ],
+ "m2_certificates": [
+  {
+   "file": "m2cert_n3_pc.json",
+   "n": 3,
+   "p": "1/5",
+   "lam": "4/5",
+   "level": "1",
+   "size": 7,
+   "ok": true,
+   "message": "identity exact on 16 monomials; Gram PSD, rank 3 of 7",
+   "gram_rank": 3
+  },
+  {
+   "file": "m2cert_n4_pc.json",
+   "n": 4,
+   "p": "1/4",
+   "lam": "3/4",
+   "level": "1",
+   "size": 9,
+   "ok": true,
+   "message": "identity exact on 25 monomials; Gram PSD, rank 4 of 9",
+   "gram_rank": 4
+  },
+  {
+   "file": "m2cert_n5_pc.json",
+   "n": 5,
+   "p": "3/11",
+   "lam": "8/11",
+   "level": "1",
+   "size": 11,
+   "ok": true,
+   "message": "identity exact on 36 monomials; Gram PSD, rank 5 of 11",
+   "gram_rank": 5
+  },
+  {
+   "file": "m2cert_n6_pc.json",
+   "n": 6,
+   "p": "2/7",
+   "lam": "5/7",
+   "level": "1",
+   "size": 13,
+   "ok": true,
+   "message": "identity exact on 49 monomials; Gram PSD, rank 6 of 13",
+   "gram_rank": 6
+  },
+  {
+   "file": "m2cert_n7_pc.json",
+   "n": 7,
+   "p": "5/17",
+   "lam": "12/17",
+   "level": "1",
+   "size": 15,
+   "ok": true,
+   "message": "identity exact on 64 monomials; Gram PSD, rank 7 of 15",
+   "gram_rank": 7
+  },
+  {
+   "file": "m2cert_n8_pc.json",
+   "n": 8,
+   "p": "3/10",
+   "lam": "7/10",
+   "level": "1",
+   "size": 17,
+   "ok": true,
+   "message": "identity exact on 81 monomials; Gram PSD, rank 8 of 17",
+   "gram_rank": 8
+  }
+ ],
+ "m2_strategies": [
+  {
+   "n": 3,
+   "fourier_field": "Q(zeta_6)",
+   "fourier_xi": "3",
+   "fourier_mu_off": "3/2",
+   "dump_xi_mu": [
+    0,
+    0
+   ]
+  },
+  {
+   "n": 4,
+   "fourier_field": "Q(zeta_4)",
+   "fourier_xi": "4",
+   "fourier_mu_off": "4",
+   "dump_xi_mu": [
+    0,
+    0
+   ]
+  },
+  {
+   "n": 5,
+   "fourier_field": "Q(zeta_10)",
+   "fourier_xi": "5",
+   "fourier_mu_off": "15/2",
+   "dump_xi_mu": [
+    0,
+    0
+   ]
+  },
+  {
+   "n": 6,
+   "fourier_field": "Q(zeta_6)",
+   "fourier_xi": "6",
+   "fourier_mu_off": "12",
+   "dump_xi_mu": [
+    0,
+    0
+   ]
+  },
+  {
+   "n": 7,
+   "fourier_field": "Q(zeta_14)",
+   "fourier_xi": "7",
+   "fourier_mu_off": "35/2",
+   "dump_xi_mu": [
+    0,
+    0
+   ]
+  },
+  {
+   "n": 8,
+   "fourier_field": "Q(zeta_8)",
+   "fourier_xi": "8",
+   "fourier_mu_off": "24",
+   "dump_xi_mu": [
+    0,
+    0
+   ]
+  }
+ ],
+ "hadamard_input_strategies": [
+  {
+   "e": "(1 + 0 i)/1",
+   "rows_choice": 0,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(1 + 0 i)/1",
+   "rows_choice": 1,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(1 + 0 i)/1",
+   "rows_choice": 2,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(1 + 0 i)/1",
+   "rows_choice": 3,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(0 + 1 i)/1",
+   "rows_choice": 0,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(0 + 1 i)/1",
+   "rows_choice": 1,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(0 + 1 i)/1",
+   "rows_choice": 2,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(0 + 1 i)/1",
+   "rows_choice": 3,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(-1 + 0 i)/1",
+   "rows_choice": 0,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(-1 + 0 i)/1",
+   "rows_choice": 1,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(-1 + 0 i)/1",
+   "rows_choice": 2,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(-1 + 0 i)/1",
+   "rows_choice": 3,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(0 + -1 i)/1",
+   "rows_choice": 0,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(0 + -1 i)/1",
+   "rows_choice": 1,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(0 + -1 i)/1",
+   "rows_choice": 2,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(0 + -1 i)/1",
+   "rows_choice": 3,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(3 + 4 i)/5",
+   "rows_choice": 0,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(3 + 4 i)/5",
+   "rows_choice": 1,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(3 + 4 i)/5",
+   "rows_choice": 2,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(3 + 4 i)/5",
+   "rows_choice": 3,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(4 + 3 i)/5",
+   "rows_choice": 0,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(4 + 3 i)/5",
+   "rows_choice": 1,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(4 + 3 i)/5",
+   "rows_choice": 2,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(4 + 3 i)/5",
+   "rows_choice": 3,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(5 + 12 i)/13",
+   "rows_choice": 0,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(5 + 12 i)/13",
+   "rows_choice": 1,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(5 + 12 i)/13",
+   "rows_choice": 2,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(5 + 12 i)/13",
+   "rows_choice": 3,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(12 + 5 i)/13",
+   "rows_choice": 0,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(12 + 5 i)/13",
+   "rows_choice": 1,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(12 + 5 i)/13",
+   "rows_choice": 2,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(12 + 5 i)/13",
+   "rows_choice": 3,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(8 + 15 i)/17",
+   "rows_choice": 0,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(8 + 15 i)/17",
+   "rows_choice": 1,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(8 + 15 i)/17",
+   "rows_choice": 2,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(8 + 15 i)/17",
+   "rows_choice": 3,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(15 + 8 i)/17",
+   "rows_choice": 0,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(15 + 8 i)/17",
+   "rows_choice": 1,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(15 + 8 i)/17",
+   "rows_choice": 2,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  },
+  {
+   "e": "(15 + 8 i)/17",
+   "rows_choice": 3,
+   "xi": "4",
+   "mu_off": "4/3",
+   "ok": true
+  }
+ ],
+ "exact_strategies": [
+  {
+   "k": "11/14",
+   "a": "308/513",
+   "b": "271/513",
+   "local_dimension": 3,
+   "field": "Q(sqrt 3), represented in Q(zeta_12)",
+   "pvm": true,
+   "norm_sq": "1",
+   "xi": "1299487/526338",
+   "mu_off": "169/1083",
+   "closed_form_matches": true,
+   "value_at_crossing": "131832947/139479570",
+   "max_lines_at_crossing": "50/53",
+   "beats_sync_line_below": "1151577/11809201",
+   "beats_dump_line_above": "41067/534689",
+   "sync_difference_at_0_positive": true,
+   "dump_difference_at_1_positive": true,
+   "ok": true
+  },
+  {
+   "k": "7/9",
+   "a": "126/211",
+   "b": "113/211",
+   "local_dimension": 3,
+   "field": "Q(sqrt 3), represented in Q(zeta_12)",
+   "pvm": true,
+   "norm_sq": "1",
+   "xi": "222439/89042",
+   "mu_off": "7500/44521",
+   "closed_form_matches": true,
+   "value_at_crossing": "4460455/4719226",
+   "max_lines_at_crossing": "50/53",
+   "beats_sync_line_below": "192605/1974773",
+   "beats_dump_line_above": "250/3207",
+   "sync_difference_at_0_positive": true,
+   "dump_difference_at_1_positive": true,
+   "ok": true
+  },
+  {
+   "k": "46/55",
+   "a": "2530/4083",
+   "b": "1967/4083",
+   "local_dimension": 3,
+   "field": "Q(sqrt 3), represented in Q(zeta_12)",
+   "pvm": true,
+   "norm_sq": "1",
+   "xi": "76145383/33341778",
+   "mu_off": "164268/1852321",
+   "closed_form_matches": true,
+   "value_at_crossing": "8347271747/8835571170",
+   "max_lines_at_crossing": "50/53",
+   "beats_sync_line_below": "77440797/801948853",
+   "beats_dump_line_above": "739206/10201033",
+   "sync_difference_at_0_positive": true,
+   "dump_difference_at_1_positive": true,
+   "ok": true
+  }
+ ],
+ "all_ok": true
+}

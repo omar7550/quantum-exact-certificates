@@ -1,0 +1,55 @@
+{
+  "checked_utc": "2026-12-04T21:29:15Z",
+  "target_paper": [
+    {
+      "id": "http://arxiv.org/abs/2611.19002v1",
+      "title": "Quantum Coloring Games on Complete Graphs",
+      "published": "2026-11-13T22:59:02Z",
+      "updated": "2026-11-13T22:59:02Z",
+      "authors": [
+        "William Bolduc",
+        "Michael Jennings"
+      ]
+    }
+  ],
+  "newer_version_found": false,
+  "query_coloring_complete_graph": [
+    {
+      "id": "http://arxiv.org/abs/2611.19002v1",
+      "title": "Quantum Coloring Games on Complete Graphs",
+      "published": "2026-11-13T22:59:02Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2609.23803v2",
+      "title": "On the majority game chromatic number of forests and other graphs",
+      "published": "2026-09-20T18:47:28Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2107.02830v1",
+      "title": "Abstract colorings, games and ultrafilters",
+      "published": "2021-07-06T18:24:40Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2009.07229v2",
+      "title": "The quantum-to-classical graph homomorphism game",
+      "published": "2020-09-15T17:09:35Z"
+    }
+  ],
+  "query_colouring_complete_graph": [
+    {
+      "id": "http://arxiv.org/abs/2505.03497v2",
+      "title": "On edge-colouring-games by Erd\u0151s, and Bensmail and Mc Inerney",
+      "published": "2025-05-06T13:01:30Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2502.16073v1",
+      "title": "Indicated list colouring game on graphs",
+      "published": "2025-02-22T04:30:58Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/1707.00263v1",
+      "title": "Colouring games based on autotopisms of Latin hyper-rectangles",
+      "published": "2017-07-02T08:48:26Z"
+    }
+  ]
+}

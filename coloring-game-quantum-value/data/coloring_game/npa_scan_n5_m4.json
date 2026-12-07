@@ -1,0 +1,52 @@
+{
+ "n": 5,
+ "m": 4,
+ "level": "1+AB",
+ "solver": "SCS via cvxpy, eps 1e-8, at most 60000 iterations",
+ "points": [
+  {
+   "p": "3/20",
+   "p_float": 0.15,
+   "status": "optimal",
+   "npa_upper_float": 0.9468749845567372,
+   "sync_value": 0.946875,
+   "dump_value": 0.91,
+   "npa_minus_max_lower": -1.544326277969077e-08,
+   "dual_gram_numerical_rank": 114,
+   "seconds": 62.8
+  },
+  {
+   "p": "1/5",
+   "p_float": 0.2,
+   "status": "optimal",
+   "npa_upper_float": 0.9499999992814201,
+   "sync_value": 0.95,
+   "dump_value": 0.88,
+   "npa_minus_max_lower": -7.185798622799666e-10,
+   "dual_gram_numerical_rank": 114,
+   "seconds": 41.5
+  }
+ ],
+ "departure_bracket": [
+  0.12216981132075472,
+  0.1256485849056604
+ ],
+ "departure_bisection": [
+  {
+   "p": "259/2120",
+   "npa_minus_sync": 6.520981532753822e-05
+  },
+  {
+   "p": "577/4240",
+   "npa_minus_sync": -4.341533632601369e-08
+  },
+  {
+   "p": "219/1696",
+   "npa_minus_sync": -1.2888862199744722e-09
+  },
+  {
+   "p": "2131/16960",
+   "npa_minus_sync": -4.7075790710060517e-08
+  }
+ ]
+}

@@ -1,0 +1,697 @@
+{
+ "m": 2,
+ "statement": "value = max(1 - p, (1 + p)/2 + (1 - p)/(2(n - 1))) for every p in [0, 1]",
+ "crossing": "(n - 2)/(3n - 4)",
+ "identity_checks": [
+  {
+   "n": 3,
+   "p": "0",
+   "lam": "1",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 10
+  },
+  {
+   "n": 3,
+   "p": "1/7",
+   "lam": "6/7",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 10
+  },
+  {
+   "n": 3,
+   "p": "1/5",
+   "lam": "4/5",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 4
+  },
+  {
+   "n": 3,
+   "p": "1/2",
+   "lam": "7/8",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 5
+  },
+  {
+   "n": 3,
+   "p": "5/6",
+   "lam": "23/24",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 6
+  },
+  {
+   "n": 3,
+   "p": "1",
+   "lam": "1",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 4
+  },
+  {
+   "n": 4,
+   "p": "0",
+   "lam": "1",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 17
+  },
+  {
+   "n": 4,
+   "p": "1/7",
+   "lam": "6/7",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 17
+  },
+  {
+   "n": 4,
+   "p": "1/4",
+   "lam": "3/4",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 5
+  },
+  {
+   "n": 4,
+   "p": "1/2",
+   "lam": "5/6",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 6
+  },
+  {
+   "n": 4,
+   "p": "5/6",
+   "lam": "17/18",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 7
+  },
+  {
+   "n": 4,
+   "p": "1",
+   "lam": "1",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 5
+  },
+  {
+   "n": 5,
+   "p": "0",
+   "lam": "1",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 26
+  },
+  {
+   "n": 5,
+   "p": "1/7",
+   "lam": "6/7",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 26
+  },
+  {
+   "n": 5,
+   "p": "3/11",
+   "lam": "8/11",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 6
+  },
+  {
+   "n": 5,
+   "p": "1/2",
+   "lam": "13/16",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 7
+  },
+  {
+   "n": 5,
+   "p": "5/6",
+   "lam": "15/16",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 8
+  },
+  {
+   "n": 5,
+   "p": "1",
+   "lam": "1",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 6
+  },
+  {
+   "n": 6,
+   "p": "0",
+   "lam": "1",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 37
+  },
+  {
+   "n": 6,
+   "p": "1/7",
+   "lam": "6/7",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 37
+  },
+  {
+   "n": 6,
+   "p": "2/7",
+   "lam": "5/7",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 7
+  },
+  {
+   "n": 6,
+   "p": "1/2",
+   "lam": "4/5",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 8
+  },
+  {
+   "n": 6,
+   "p": "5/6",
+   "lam": "14/15",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 9
+  },
+  {
+   "n": 6,
+   "p": "1",
+   "lam": "1",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 7
+  },
+  {
+   "n": 7,
+   "p": "0",
+   "lam": "1",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 50
+  },
+  {
+   "n": 7,
+   "p": "1/7",
+   "lam": "6/7",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 50
+  },
+  {
+   "n": 7,
+   "p": "5/17",
+   "lam": "12/17",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 8
+  },
+  {
+   "n": 7,
+   "p": "1/2",
+   "lam": "19/24",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 9
+  },
+  {
+   "n": 7,
+   "p": "5/6",
+   "lam": "67/72",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 10
+  },
+  {
+   "n": 7,
+   "p": "1",
+   "lam": "1",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 8
+  },
+  {
+   "n": 8,
+   "p": "0",
+   "lam": "1",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 65
+  },
+  {
+   "n": 8,
+   "p": "1/7",
+   "lam": "6/7",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 65
+  },
+  {
+   "n": 8,
+   "p": "3/10",
+   "lam": "7/10",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 9
+  },
+  {
+   "n": 8,
+   "p": "1/2",
+   "lam": "11/14",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 10
+  },
+  {
+   "n": 8,
+   "p": "5/6",
+   "lam": "13/14",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 11
+  },
+  {
+   "n": 8,
+   "p": "1",
+   "lam": "1",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 9
+  },
+  {
+   "n": 9,
+   "p": "0",
+   "lam": "1",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 82
+  },
+  {
+   "n": 9,
+   "p": "1/7",
+   "lam": "6/7",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 82
+  },
+  {
+   "n": 9,
+   "p": "7/23",
+   "lam": "16/23",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 10
+  },
+  {
+   "n": 9,
+   "p": "1/2",
+   "lam": "25/32",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 11
+  },
+  {
+   "n": 9,
+   "p": "5/6",
+   "lam": "89/96",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 12
+  },
+  {
+   "n": 9,
+   "p": "1",
+   "lam": "1",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 10
+  },
+  {
+   "n": 10,
+   "p": "0",
+   "lam": "1",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 101
+  },
+  {
+   "n": 10,
+   "p": "1/7",
+   "lam": "6/7",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 101
+  },
+  {
+   "n": 10,
+   "p": "4/13",
+   "lam": "9/13",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 11
+  },
+  {
+   "n": 10,
+   "p": "1/2",
+   "lam": "7/9",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 12
+  },
+  {
+   "n": 10,
+   "p": "5/6",
+   "lam": "25/27",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 13
+  },
+  {
+   "n": 10,
+   "p": "1",
+   "lam": "1",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 11
+  },
+  {
+   "n": 11,
+   "p": "0",
+   "lam": "1",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 122
+  },
+  {
+   "n": 11,
+   "p": "1/7",
+   "lam": "6/7",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 122
+  },
+  {
+   "n": 11,
+   "p": "9/29",
+   "lam": "20/29",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 12
+  },
+  {
+   "n": 11,
+   "p": "1/2",
+   "lam": "31/40",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 13
+  },
+  {
+   "n": 11,
+   "p": "5/6",
+   "lam": "37/40",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 14
+  },
+  {
+   "n": 11,
+   "p": "1",
+   "lam": "1",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 12
+  },
+  {
+   "n": 12,
+   "p": "0",
+   "lam": "1",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 145
+  },
+  {
+   "n": 12,
+   "p": "1/7",
+   "lam": "6/7",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 145
+  },
+  {
+   "n": 12,
+   "p": "5/16",
+   "lam": "11/16",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 13
+  },
+  {
+   "n": 12,
+   "p": "1/2",
+   "lam": "17/22",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 14
+  },
+  {
+   "n": 12,
+   "p": "5/6",
+   "lam": "61/66",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 15
+  },
+  {
+   "n": 12,
+   "p": "1",
+   "lam": "1",
+   "identity_exact": true,
+   "lam_equals_closed_form": true,
+   "nonnegative_weights": true,
+   "squares": 13
+  }
+ ],
+ "certificates_at_crossing": [
+  {
+   "n": 3,
+   "p": "1/5",
+   "lam": "4/5",
+   "verified": true,
+   "message": "identity exact on 16 monomials; Gram PSD, rank 3 of 7"
+  },
+  {
+   "n": 4,
+   "p": "1/4",
+   "lam": "3/4",
+   "verified": true,
+   "message": "identity exact on 25 monomials; Gram PSD, rank 4 of 9"
+  },
+  {
+   "n": 5,
+   "p": "3/11",
+   "lam": "8/11",
+   "verified": true,
+   "message": "identity exact on 36 monomials; Gram PSD, rank 5 of 11"
+  },
+  {
+   "n": 6,
+   "p": "2/7",
+   "lam": "5/7",
+   "verified": true,
+   "message": "identity exact on 49 monomials; Gram PSD, rank 6 of 13"
+  },
+  {
+   "n": 7,
+   "p": "5/17",
+   "lam": "12/17",
+   "verified": true,
+   "message": "identity exact on 64 monomials; Gram PSD, rank 7 of 15"
+  },
+  {
+   "n": 8,
+   "p": "3/10",
+   "lam": "7/10",
+   "verified": true,
+   "message": "identity exact on 81 monomials; Gram PSD, rank 8 of 17"
+  }
+ ],
+ "strategies": [
+  {
+   "n": 3,
+   "sync_field": "Q(zeta_6)",
+   "sync_xi": "3",
+   "sync_mu_off": "3/2",
+   "sync_value_at_crossing": "4/5",
+   "sync_value_formula_matches": true,
+   "dump_value_at_crossing": "4/5"
+  },
+  {
+   "n": 4,
+   "sync_field": "Q(zeta_4)",
+   "sync_xi": "4",
+   "sync_mu_off": "4",
+   "sync_value_at_crossing": "3/4",
+   "sync_value_formula_matches": true,
+   "dump_value_at_crossing": "3/4"
+  },
+  {
+   "n": 5,
+   "sync_field": "Q(zeta_10)",
+   "sync_xi": "5",
+   "sync_mu_off": "15/2",
+   "sync_value_at_crossing": "8/11",
+   "sync_value_formula_matches": true,
+   "dump_value_at_crossing": "8/11"
+  },
+  {
+   "n": 6,
+   "sync_field": "Q(zeta_6)",
+   "sync_xi": "6",
+   "sync_mu_off": "12",
+   "sync_value_at_crossing": "5/7",
+   "sync_value_formula_matches": true,
+   "dump_value_at_crossing": "5/7"
+  },
+  {
+   "n": 7,
+   "sync_field": "Q(zeta_14)",
+   "sync_xi": "7",
+   "sync_mu_off": "35/2",
+   "sync_value_at_crossing": "12/17",
+   "sync_value_formula_matches": true,
+   "dump_value_at_crossing": "12/17"
+  },
+  {
+   "n": 8,
+   "sync_field": "Q(zeta_8)",
+   "sync_xi": "8",
+   "sync_mu_off": "24",
+   "sync_value_at_crossing": "7/10",
+   "sync_value_formula_matches": true,
+   "dump_value_at_crossing": "7/10"
+  },
+  {
+   "n": 9,
+   "sync_field": "Q(zeta_18)",
+   "sync_xi": "9",
+   "sync_mu_off": "63/2",
+   "sync_value_at_crossing": "16/23",
+   "sync_value_formula_matches": true,
+   "dump_value_at_crossing": "16/23"
+  },
+  {
+   "n": 10,
+   "sync_field": "Q(zeta_10)",
+   "sync_xi": "10",
+   "sync_mu_off": "40",
+   "sync_value_at_crossing": "9/13",
+   "sync_value_formula_matches": true,
+   "dump_value_at_crossing": "9/13"
+  },
+  {
+   "n": 11,
+   "sync_field": "Q(zeta_22)",
+   "sync_xi": "11",
+   "sync_mu_off": "99/2",
+   "sync_value_at_crossing": "20/29",
+   "sync_value_formula_matches": true,
+   "dump_value_at_crossing": "20/29"
+  },
+  {
+   "n": 12,
+   "sync_field": "Q(zeta_12)",
+   "sync_xi": "12",
+   "sync_mu_off": "60",
+   "sync_value_at_crossing": "11/16",
+   "sync_value_formula_matches": true,
+   "dump_value_at_crossing": "11/16"
+  }
+ ],
+ "affine_pieces": "for fixed n both sides of each decomposition are affine in p on each of [0, p_c], [p_c, 1/2], [1/2, 1] (the forms do not depend on p and the weights are affine there), so the exact checks at the endpoints of the pieces (and at p = 1/7, 5/6) give the identity and the signs of the weights on the whole of [0, 1]",
+ "n_checked": [
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12
+ ],
+ "all_ok": true
+}

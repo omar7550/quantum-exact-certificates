@@ -1,0 +1,21 @@
+{
+ "n": 4,
+ "m": 3,
+ "level": "2",
+ "solver": "SCS via cvxpy, eps 1e-8, at most 60000 iterations",
+ "points": [
+  {
+   "p": "1/20",
+   "p_float": 0.05,
+   "status": "optimal_inaccurate",
+   "npa_upper_float": 0.9618729853746157,
+   "sync_value": 0.8944444444444445,
+   "dump_value": 0.9625,
+   "npa_minus_max_lower": -0.0006270146253842812,
+   "dual_gram_numerical_rank": 135,
+   "seconds": 525.6
+  }
+ ],
+ "reliable": false,
+ "reason": "SCS stopped with status optimal_inaccurate (iteration limit); the returned value 0.96187 at p = 1/20 is below the exact value 0.9625 of the dumping strategy, so it is not a valid upper bound and is reported only as a failed attempt."
+}

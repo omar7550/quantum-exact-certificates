@@ -1,0 +1,89 @@
+{
+ "n": 5,
+ "m": 3,
+ "level": "1+AB",
+ "solver": "CLARABEL via cvxpy, tolerances 1e-10",
+ "points": [
+  {
+   "p": "1/100",
+   "p_float": 0.01,
+   "status": "optimal_inaccurate",
+   "npa_upper_float": 0.9920660692673305,
+   "sync_value": 0.835,
+   "dump_value": 0.992,
+   "npa_minus_max_lower": 6.606926733054852e-05,
+   "dual_gram_numerical_rank": 70,
+   "seconds": 27.6
+  },
+  {
+   "p": "1/10",
+   "p_float": 0.1,
+   "status": "optimal_inaccurate",
+   "npa_upper_float": 0.9206611071124742,
+   "sync_value": 0.85,
+   "dump_value": 0.92,
+   "npa_minus_max_lower": 0.0006611071124741352,
+   "dual_gram_numerical_rank": 70,
+   "seconds": 22.9
+  },
+  {
+   "p": "5/29",
+   "p_float": 0.1724137931034483,
+   "status": "optimal_inaccurate",
+   "npa_upper_float": 0.8652328139094593,
+   "sync_value": 0.8620689655172413,
+   "dump_value": 0.8620689655172413,
+   "npa_minus_max_lower": 0.0031638483922179494,
+   "dual_gram_numerical_rank": 37,
+   "seconds": 29.5
+  },
+  {
+   "p": "181/1000",
+   "p_float": 0.181,
+   "status": "optimal_inaccurate",
+   "npa_upper_float": 0.8634999976869375,
+   "sync_value": 0.8635,
+   "dump_value": 0.8552,
+   "npa_minus_max_lower": -2.3130625192990806e-09,
+   "dual_gram_numerical_rank": 68,
+   "seconds": 37.5
+  },
+  {
+   "p": "7/19",
+   "p_float": 0.3684210526315789,
+   "status": "optimal_inaccurate",
+   "npa_upper_float": 0.8947368416417579,
+   "sync_value": 0.8947368421052632,
+   "dump_value": 0.7052631578947368,
+   "npa_minus_max_lower": -4.635052341939172e-10,
+   "dual_gram_numerical_rank": 68,
+   "seconds": 39.3
+  }
+ ],
+ "departure_bracket": [
+  0.1793103448275862,
+  0.18017241379310345
+ ],
+ "departure_bisection": [
+  {
+   "p": "27/145",
+   "npa_minus_sync": -1.5727147362198934e-09
+  },
+  {
+   "p": "26/145",
+   "npa_minus_sync": 4.19920791705497e-06
+  },
+  {
+   "p": "53/290",
+   "npa_minus_sync": -4.70408489938734e-09
+  },
+  {
+   "p": "21/116",
+   "npa_minus_sync": -6.42837405528951e-09
+  },
+  {
+   "p": "209/1160",
+   "npa_minus_sync": -6.660205720265822e-10
+  }
+ ]
+}
