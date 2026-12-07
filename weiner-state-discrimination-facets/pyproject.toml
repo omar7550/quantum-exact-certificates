@@ -1,0 +1,24 @@
+[project]
+name = "weiner-state-discrimination-facets"
+version = "0.1.0"
+description = "Exact zero-float noncommutative SOS certificates, polytope censuses, and quantum/GPT bounds for Weiner's state-discrimination profile facets (3, 4, and 5 states)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8.0", "numpy>=1.26"]
+
+[dependency-groups]
+dev = ["pytest>=8.0", "numpy>=1.26"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/qc_lab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

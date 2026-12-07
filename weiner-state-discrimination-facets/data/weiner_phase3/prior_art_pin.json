@@ -1,0 +1,47 @@
+{
+  "checked_date": "2026-12-04",
+  "target_paper": {
+    "arxiv_id": "2609.17920",
+    "latest_version": "v1",
+    "published": "2026-09-15T23:30:05Z",
+    "updated": "2026-09-15T23:30:05Z",
+    "title": "Classical, quantum, and general probabilistic state-discrimination profiles",
+    "author": "Mihaly Weiner",
+    "primary_category": "quant-ph",
+    "secondary_categories": ["cs.IT"],
+    "url": "https://arxiv.org/abs/2609.17920v1"
+  },
+  "queries": [
+    {
+      "source": "arXiv API",
+      "query": "id_list=2609.17920",
+      "result": "Single entry 2609.17920v1 (2026-09-15); no v2 revision exists as of 2026-12-04."
+    },
+    {
+      "source": "arXiv API",
+      "query": "all:\"state-discrimination profiles\"",
+      "result": "1 result total: 2609.17920v1. No follow-up preprints using this term."
+    },
+    {
+      "source": "arXiv API",
+      "query": "au:Weiner AND cat:quant-ph (latest 5)",
+      "result": "No subsequent paper by M. Weiner on state-discrimination profiles after 2609.17920v1."
+    },
+    {
+      "source": "Semantic Scholar API",
+      "query": "ARXIV:2609.17920",
+      "result": "HTTP 429 rate-limited; arXiv API and web search confirm no v2 or follow-up preprints."
+    }
+  ],
+  "phase1_baseline_reproduced": {
+    "test_command": "uv run --python 3.12 pytest -v -W error tests/test_weiner_4state_facets.py",
+    "passed": 16,
+    "failed": 0,
+    "gamma_2_quantum": "6 - 4*sqrt(2)",
+    "gamma_3_quantum": "3*sqrt(3)/2 - 2",
+    "gamma_3_qubit_bracket": ["(3*sqrt(3) - 5)/2", "1/2"],
+    "gamma_4_tetrahedron_lower": "2*sqrt(6) - 8*sqrt(2)/3",
+    "gamma_4_level2_upper": "99/80",
+    "gamma_4_gpt": "5/2"
+  }
+}
