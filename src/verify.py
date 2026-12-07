@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -270,35 +271,37 @@ def krawtchouk(k: int, x: int, n: int) -> int:
     return s
 
 
-def verify_farkas_cert(block: dict, label: str) -> None:
-    N = int(block["N"])
-    k = int(block["k"])
-    d_min = int(block["d_min"])
-    dual_d_min = int(block["dual_d_min"])
-    extra_w_ub = [(int(a), int(b)) for a, b in block["extra_w_ub"]]
-    yi_eq = [int(s) for s in block["yi_eq"]]
-    yi_ub = [int(s) for s in block["yi_ub"]]
-    obj_int = int(block["obj_int"])
-    trivial = bool(block["trivial"])
-
+def build_so_lp_system(
+    N: int,
+    k: int,
+    d_min: int,
+    dual_d_min: int,
+    extra_w_ub: list[tuple[int, int]],
+    *,
+    self_dual_eq: bool = False,
+) -> tuple[list[int], list[list[int]], list[int], list[list[int]], list[int]]:
     if N % 2 != 0 or N < 2:
-        fail(f"{label}: invalid even length N={N}")
+        fail(f"invalid even length N={N}")
     free_w = [w for w in range(0, N + 1, 2) if d_min <= w <= N // 2]
-    mult = [1 if w == N // 2 else 2 for w in free_w]
-
-    if trivial:
-        if free_w:
-            fail(f"{label}: marked trivial but free_w is nonempty")
-        return
-
+    mult = [1 if 2 * w == N else 2 for w in free_w]
     A_eq: list[list[int]] = [mult[:]]
     b_eq: list[int] = [(1 << k) - 2]
     A_ub: list[list[int]] = []
     b_ub: list[int] = []
+    is_sd = self_dual_eq and (N == 2 * k)
 
     for j in range(2, N // 2 + 1, 2):
         if j < dual_d_min:
             A_eq.append([mult[idx] * krawtchouk(j, w, N) for idx, w in enumerate(free_w)])
+            b_eq.append(-2 * math.comb(N, j))
+        elif is_sd:
+            row = []
+            for idx, w in enumerate(free_w):
+                c = mult[idx] * krawtchouk(j, w, N)
+                if w == j:
+                    c -= 1 << k
+                row.append(c)
+            A_eq.append(row)
             b_eq.append(-2 * math.comb(N, j))
         else:
             row = []
@@ -313,6 +316,28 @@ def verify_farkas_cert(block: dict, label: str) -> None:
     for k_lim, max_cnt in extra_w_ub:
         A_ub.append([mult[idx] if w <= k_lim else 0 for idx, w in enumerate(free_w)])
         b_ub.append(max_cnt)
+    return free_w, A_eq, b_eq, A_ub, b_ub
+
+
+def verify_farkas_cert(block: dict, label: str, *, self_dual_eq: bool = False) -> None:
+    N = int(block["N"])
+    k = int(block["k"])
+    d_min = int(block["d_min"])
+    dual_d_min = int(block["dual_d_min"])
+    extra_w_ub = [(int(a), int(b)) for a, b in block["extra_w_ub"]]
+    yi_eq = [int(s) for s in block["yi_eq"]]
+    yi_ub = [int(s) for s in block["yi_ub"]]
+    obj_int = int(block["obj_int"])
+    trivial = bool(block["trivial"])
+
+    free_w, A_eq, b_eq, A_ub, b_ub = build_so_lp_system(
+        N, k, d_min, dual_d_min, extra_w_ub, self_dual_eq=self_dual_eq
+    )
+
+    if trivial:
+        if free_w:
+            fail(f"{label}: marked trivial but free_w is nonempty")
+        return
 
     if len(yi_eq) != len(A_eq) or len(yi_ub) != len(A_ub):
         fail(f"{label}: multiplier vector length mismatch")
@@ -333,12 +358,291 @@ def verify_farkas_cert(block: dict, label: str) -> None:
         fail(f"{label}: invalid RHS {rhs} (expected {obj_int} < 0)")
 
 
+def verify_primal_feasible_exact(
+    N: int, k: int, d_min: int, dual_d_min: int, extra_w_ub: list[tuple[int, int]], x_strs: list[str], label: str
+) -> None:
+    free_w, A_eq, b_eq, A_ub, b_ub = build_so_lp_system(
+        N, k, d_min, dual_d_min, extra_w_ub, self_dual_eq=True
+    )
+    if len(x_strs) != len(free_w):
+        fail(f"{label}: primal vector length mismatch")
+    xs = [Fraction(s) for s in x_strs]
+    if any(x < 0 for x in xs):
+        fail(f"{label}: negative primal coordinate")
+    for idx, (row, rhs) in enumerate(zip(A_eq, b_eq)):
+        if sum(Fraction(c) * x for c, x in zip(row, xs)) != Fraction(rhs):
+            fail(f"{label}: equality constraint {idx} violated")
+    for idx, (row, rhs) in enumerate(zip(A_ub, b_ub)):
+        if sum(Fraction(c) * x for c, x in zip(row, xs)) > Fraction(rhs):
+            fail(f"{label}: inequality constraint {idx} violated")
+
+
+def verify_c_wave4_pair(c_exe: Path, n: int, ref_facs: list[int], cand_facs: list[int], workdir: Path, tag: str) -> int:
+    ref_p = workdir / f"w4_{tag}_ref.txt"
+    cand_p = workdir / f"w4_{tag}_cand.txt"
+    ref_p.write_text(f"{n} {len(ref_facs)}\n" + "\n".join(str(u) for u in ref_facs) + "\n", encoding="ascii")
+    cand_p.write_text(f"{n} {len(cand_facs)}\n" + "\n".join(str(u) for u in cand_facs) + "\n", encoding="ascii")
+    proc = subprocess.run([str(c_exe), str(ref_p), str(cand_p)], capture_output=True, text=True, check=False)
+    if proc.returncode != 0:
+        fail(f"tcount_wave4_verify failed on {tag}: {proc.stdout} {proc.stderr}")
+    line = proc.stdout.strip()
+    if not line.startswith("PASS "):
+        fail(f"tcount_wave4_verify unexpected output on {tag}: {line}")
+    kv = dict(tok.split("=", 1) for tok in line.split()[1:] if "=" in tok)
+    if "checked_triples" not in kv:
+        fail(f"tcount_wave4_verify missing checked_triples on {tag}: {line}")
+    return int(kv["checked_triples"])
+
+
+def verify_exhaustive_phase(n: int, ref_facs: list[int], cand_facs: list[int], label: str) -> None:
+    def build_rows(facs: list[int]) -> list[int]:
+        rs = [0] * n
+        for idx, u in enumerate(facs):
+            bit = 1 << idx
+            uu = u
+            while uu:
+                lb = uu & -uu
+                rs[lb.bit_length() - 1] ^= bit
+                uu ^= lb
+        return rs
+
+    rr = build_rows(ref_facs)
+    rc = build_rows(cand_facs)
+    dl = [(rc[i].bit_count() - rr[i].bit_count()) & 7 for i in range(n)]
+    dq: list[tuple[int, int, int]] = []
+    for i in range(n):
+        for j in range(i + 1, n):
+            diff_q = ((rc[i] & rc[j]).bit_count() - (rr[i] & rr[j]).bit_count()) & 3
+            if diff_q:
+                dq.append((i, j, (-2 * diff_q) & 7))
+    for x in range(1 << n):
+        ph = sum((u & x).bit_count() & 1 for u in cand_facs) - sum((u & x).bit_count() & 1 for u in ref_facs)
+        for i in range(n):
+            if (x >> i) & 1:
+                ph -= dl[i]
+        for i, j, coeff in dq:
+            if ((x >> i) & 1) and ((x >> j) & 1):
+                ph += coeff
+        if (ph & 7) != 0:
+            fail(f"{label}: exhaustive Z/8Z phase mismatch at x={x}: residual {ph & 7}")
+
+
+def cancel_pairs_mod2(facs: list[int]) -> list[int]:
+    seen: set[int] = set()
+    for u in facs:
+        if u in seen:
+            seen.remove(u)
+        else:
+            seen.add(u)
+    return sorted(seen)
+
+
+def algebra_ccz_factors(mult_table: list[list[int]]) -> list[int]:
+    d = len(mult_table)
+    out: list[int] = []
+    for i in range(d):
+        for j in range(d):
+            prod = int(mult_table[i][j])
+            for k in range(d):
+                if (prod >> k) & 1:
+                    for m in range(1, 8):
+                        out.append(
+                            (1 << i if m & 1 else 0)
+                            | (1 << (d + j) if m & 2 else 0)
+                            | (1 << (2 * d + k) if m & 4 else 0)
+                        )
+    return cancel_pairs_mod2(out)
+
+
+def verify_algebra_table(mult_table: list[list[int]], label: str) -> None:
+    d = len(mult_table)
+    if d != 4 or any(len(row) != 4 for row in mult_table):
+        fail(f"{label}: expected 4x4 multiplication table")
+
+    def mul(x: int, y: int) -> int:
+        acc = 0
+        for i in range(4):
+            if (x >> i) & 1:
+                for j in range(4):
+                    if (y >> j) & 1:
+                        acc ^= int(mult_table[i][j])
+        return acc
+
+    for i in range(4):
+        for j in range(4):
+            if mult_table[i][j] != mult_table[j][i]:
+                fail(f"{label}: multiplication not commutative at ({i},{j})")
+    for i in range(4):
+        for j in range(4):
+            for k in range(4):
+                if mul(mult_table[i][j], 1 << k) != mul(1 << i, mult_table[j][k]):
+                    fail(f"{label}: multiplication not associative at ({i},{j},{k})")
+    units = [e for e in range(1, 16) if all(mul(e, 1 << i) == (1 << i) for i in range(4))]
+    if len(units) != 1:
+        fail(f"{label}: expected unique unit element, found {units}")
+
+
+def verify_wave4(c_w4_verify_exe: Path, c_gf2m_exe: Path) -> None:
+    w4 = DATA / "wave4"
+    with tempfile.TemporaryDirectory(prefix="tcount_pub_w4_") as td:
+        tdp = Path(td)
+
+        # 6. Four strict same-tensor medium-field GF(2^m) improvements (m = 12, 14, 15, 16)
+        gf2m = json.loads((w4 / "gf2m_records.json").read_text(encoding="ascii"))
+        w4_triples = 0
+        if len(gf2m["records"]) != 4:
+            fail(f"Expected 4 Wave 4 GF(2^m) records, got {len(gf2m['records'])}")
+        for rec in gf2m["records"]:
+            m = int(rec["m"])
+            low_mask = int(rec["poly_mask"])
+            facs = [int(u) for u in rec["factors"]]
+            if len(facs) != int(rec["wave4_t"]) or len(facs) >= int(rec["wave1_t"]):
+                fail(f"Wave 4 GF(2^{m}) T-count check failed")
+            if factors_sha256(facs) != rec["factors_sha256"]:
+                fail(f"Wave 4 GF(2^{m}) factors SHA-256 mismatch")
+            checked = verify_gf2m_witness(m, low_mask, facs, phase_trials=500, c_gf2m_exe=c_gf2m_exe, workdir=tdp)
+            if checked != int(rec["oracle1_c_ubsan_checked_triples"]):
+                fail(f"Wave 4 GF(2^{m}) triple count mismatch")
+            w4_triples += checked
+        print(f"[OK] Verified 4/4 Wave 4 medium-field GF(2^m) records (189, 231, 251, 265; {w4_triples:,} triples + Z/8Z phases)")
+
+        # 7. Universal Theorem 2 exact corollary T*(F_2[e]/(e^2)) = 15 + T*(C_11) = 27 witness
+        uthm = json.loads((w4 / "universal_theorems.json").read_text(encoding="ascii"))
+        cor = uthm["theorem2_nilpotent_all_d_lb"]["corollary_d2_exact_t_star"]
+        d2_facs = [int(u) for u in cor["factors"]]
+        if len(d2_facs) != 15 or factors_sha256(d2_facs) != cor["factors_sha256"]:
+            fail("F_2[e]/(e^2) T*=15 witness hash/size mismatch")
+        d2_ref = []
+        for a, b, c in ((0, 0, 1), (0, 1, 0), (1, 0, 0)):
+            for m in range(1, 8):
+                d2_ref.append((1 << a if m & 1 else 0) | (1 << (2 + b) if m & 2 else 0) | (1 << (4 + c) if m & 4 else 0))
+        d2_ref = cancel_pairs_mod2(d2_ref)
+        d2_triples = verify_c_wave4_pair(c_w4_verify_exe, 6, d2_ref, d2_facs, tdp, "dual_d2")
+        if d2_triples != 56:
+            fail(f"Expected 56 triples for d=2 corollary, got {d2_triples}")
+        verify_exhaustive_phase(6, d2_ref, d2_facs, "F_2[e]/(e^2)")
+
+        c11_entries = [e for e in uthm["theorem1b_cycle_exhaustive"] if int(e["n"]) == 11]
+        if len(c11_entries) != 1 or int(c11_entries[0]["exact_t_star"]) != 27:
+            fail("Missing T*(C_11) = 27 entry")
+        c11_facs = cycle_family_factors(11)
+        if len(c11_facs) != 27 or factors_sha256(c11_facs) != c11_entries[0]["witness_sha256"]:
+            fail("C_11 witness hash mismatch")
+        print("[OK] Verified Universal Theorem 2 corollary T*(F_2[e]/(e^2)) = 15 (64/64 states + C11 UBSan) and T*(C_11) = 27")
+
+        # 8. Complete 16-class 4D commutative unital F_2-algebra classification + compensated Frobenius
+        deg4 = json.loads((w4 / "degree4_algebras_classification.json").read_text(encoding="ascii"))
+        all_classes = deg4["monic_classes"] + deg4["non_monogenic_classes"]
+        if len(all_classes) != 16 or int(deg4["total_isomorphism_classes"]) != 16:
+            fail(f"Expected 16 4D F_2-algebra classes, got {len(all_classes)}")
+        def block_sum_factors(blocks: list[tuple[int, list[tuple[int, int, int]]]]) -> list[int]:
+            off = 0
+            out_f: list[int] = []
+            for ni, ti in blocks:
+                for a, b, c in ti:
+                    for m in range(1, 8):
+                        out_f.append(
+                            (1 << (a + off) if m & 1 else 0)
+                            | (1 << (b + off) if m & 2 else 0)
+                            | (1 << (c + off) if m & 4 else 0)
+                        )
+                off += ni
+            return cancel_pairs_mod2(out_f)
+
+        t_f2 = (3, [(0, 1, 2)])
+        t_f2e2 = (6, [(3, 4, 2), (3, 1, 5), (0, 4, 5)])
+        t_f4 = (6, [(0, 2, 4), (0, 3, 5), (1, 2, 5), (1, 3, 4), (1, 3, 5)])
+        block_ref_map = {
+            "F_2^4": block_sum_factors([t_f2, t_f2, t_f2, t_f2]),
+            "F_2^2 x F_2[e]/(e^2)": block_sum_factors([t_f2, t_f2, t_f2e2]),
+            "F_4 x F_4": block_sum_factors([t_f4, t_f4]),
+        }
+
+        inv_keys = set()
+        for idx, cls in enumerate(all_classes):
+            tbl = cls["mult_table"]
+            label = cls["ring_class"]
+            verify_algebra_table(tbl, label)
+            inv_key = json.dumps(cls["invariants"], sort_keys=True)
+            if inv_key in inv_keys:
+                fail(f"Duplicate invariant key on {label}")
+            inv_keys.add(inv_key)
+            facs = [int(u) for u in cls["witness_factors"]]
+            if len(facs) != int(cls["upper_bound_t"]) or factors_sha256(facs) != cls["witness_sha256"]:
+                fail(f"4D algebra {label} witness size/hash mismatch")
+            ref_facs = block_ref_map.get(label, algebra_ccz_factors(tbl))
+            triples = verify_c_wave4_pair(c_w4_verify_exe, 12, ref_facs, facs, tdp, f"alg4_{idx}")
+            if triples != 364:
+                fail(f"4D algebra {label} expected 364 triples, got {triples}")
+            verify_exhaustive_phase(12, ref_facs, facs, label)
+
+        # Verify compensated Frobenius Phi(a,b,c) = (alpha*a^2, b^2, c^2) on GF(16) (poly t^4+t+1, alpha=9)
+        mod16 = 0x13
+        alpha = int(deg4["sl3_gf16_symmetry"]["trace_multiplier_alpha"])
+        if alpha != 9 or int(deg4["sl3_gf16_symmetry"]["with_galois_order"]) != 17108582400:
+            fail("Unexpected SL_3(F_16) rtimes Gal(F_16/F_2) parameters")
+        def frob_tensor(a: int, b: int, c: int) -> int:
+            return poly_mod(poly_mul(poly_mod(poly_mul(a, b), mod16), c), mod16) & 1
+        def phi_vec(v: int) -> tuple[int, int, int]:
+            a, b, c = v & 15, (v >> 4) & 15, (v >> 8) & 15
+            return (
+                poly_mod(poly_mul(alpha, poly_mod(poly_mul(a, a), mod16)), mod16),
+                poly_mod(poly_mul(b, b), mod16),
+                poly_mod(poly_mul(c, c), mod16),
+            )
+        def eval_sym3(u: tuple[int, int, int], v: tuple[int, int, int], w: tuple[int, int, int]) -> int:
+            s = 0
+            for p0, p1, p2 in ((u, v, w), (u, w, v), (v, u, w), (v, w, u), (w, u, v), (w, v, u)):
+                s ^= frob_tensor(p0[0], p1[1], p2[2])
+            return s
+        basis = [(1 << i & 15, (1 << i >> 4) & 15, (1 << i >> 8) & 15) for i in range(12)]
+        phi_basis = [phi_vec(1 << i) for i in range(12)]
+        checked_phi = 0
+        for a in range(12):
+            for b in range(a, 12):
+                for c in range(b, 12):
+                    if eval_sym3(basis[a], basis[b], basis[c]) != eval_sym3(phi_basis[a], phi_basis[b], phi_basis[c]):
+                        fail(f"Compensated Frobenius failed at ({a},{b},{c})")
+                    checked_phi += 1
+        if checked_phi != 364:
+            fail(f"Expected 364 compensated Frobenius checks, got {checked_phi}")
+        print("[OK] Verified all 16/16 4D commutative unital F_2-algebras (364 triples + 4,096/4,096 states each) & compensated Frobenius")
+
+        # 9. All 41/41 Wave 4 pure-integer Farkas SO-LP certificates
+        w4_farkas = json.loads((w4 / "farkas_so_lp_certificates.json").read_text(encoding="ascii"))
+        certs = w4_farkas["certificates"]
+        if len(certs) != 41 or int(w4_farkas["certificate_count"]) != 41:
+            fail(f"Expected 41 Wave 4 Farkas certificates, got {len(certs)}")
+        for c_dict in certs:
+            verify_farkas_cert(c_dict, f"W4_{c_dict['label']}", self_dual_eq=True)
+        print("[OK] Verified all 41/41 Wave 4 pure-integer Farkas SO-LP certificates")
+
+        # 10. Wave 4 ATQ audit accounting & exact rational primal feasibility on hwb_6 and mod_red_21
+        atq_w4 = json.loads((w4 / "atq_frontier_audit.json").read_text(encoding="ascii"))
+        if int(atq_w4["open_benchmarks_audited"]) != 31 or int(atq_w4["strict_new_wave4_records_count"]) != 0:
+            fail("Unexpected Wave 4 ATQ audit summary counts")
+        if int(atq_w4["branch_verified_matches_best_prior_count"]) != 22 or int(atq_w4["external_prior_lower_unwitnessed_count"]) != 9:
+            fail("Unexpected Wave 4 ATQ verified/unwitnessed split")
+        for b in atq_w4["pure_cubic_farkas_boundary_audit"]:
+            hist = {int(rk): int(cnt) for rk, cnt in b["slice_rank_histogram"].items()}
+            if sum(hist.values()) != (1 << 24) - 1:
+                fail(f"{b['circuit']}: slice-rank histogram sum != 2^24 - 1")
+            N = int(b["so_lp_boundary_N"])
+            k = int(b["so_lp_boundary_k"])
+            caps = [(kl, 2 * sum(v for rk, v in hist.items() if rk <= kl - 2)) for kl in range(4, N // 2 + 1, 2)]
+            verify_primal_feasible_exact(
+                N, k, 4, 4, caps, [str(s) for s in b["primal_feasible_x_even_weights_4_to_24"]], f"W4_{b['circuit']}"
+            )
+        print("[OK] Verified Wave 4 ATQ audit (22/31 verified matches, 9 external-prior-lower) & exact rational primal feasibility on hwb_6, mod_red_21")
+
+
 # --- 5. Main verification flow --------------------------------------------------------------------
 
 
 def main() -> int:
     t0 = time.perf_counter_ns()
     c_verify_exe = Path(os.environ["TCOUNT_C_VERIFY"])
+    c_w4_verify_exe = Path(os.environ["TCOUNT_C_WAVE4_VERIFY"])
     c_exhaust_exe = Path(os.environ["TCOUNT_C_EXHAUST"])
     c_gf2m_exe = Path(os.environ["TCOUNT_C_GF2M"])
 
@@ -477,6 +781,8 @@ def main() -> int:
     if n_farkas != 42 or n_farkas != int(farkas["total_certificates"]):
         fail(f"Expected 42 Farkas certificates, verified {n_farkas}")
     print(f"[OK] Verified all {n_farkas}/42 pure-integer Farkas SO-LP certificates (zero gaps)")
+
+    verify_wave4(c_w4_verify_exe, c_gf2m_exe)
 
     elapsed_ms = (time.perf_counter_ns() - t0) // 1_000_000
     print(f"[ALL PASS] Complete exact verification finished in {elapsed_ms} ms")

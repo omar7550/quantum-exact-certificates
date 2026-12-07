@@ -1,0 +1,1776 @@
+{
+  "schema": "qc-lab/tcount-wave4-degree4-algebras/v2",
+  "total_isomorphism_classes": 16,
+  "total_monic_polynomials": 16,
+  "monic_isomorphism_classes": 8,
+  "non_monogenic_classes_count": 8,
+  "frobenius_classes_count": 13,
+  "non_frobenius_classes_count": 3,
+  "local_factor_partition_counts": {
+    "4": 7,
+    "3+1": 3,
+    "2+2": 3,
+    "2+1+1": 2,
+    "1+1+1+1": 1
+  },
+  "pairwise_non_isomorphic_verified": true,
+  "sl3_gf16_symmetry": {
+    "field": "GF(2^4)",
+    "poly_mask": 3,
+    "generators_verified": 6,
+    "trace_multiplier_alpha": 9,
+    "alpha_norm": 1,
+    "compensated_frobenius_map": "Phi(a, b, c) = (alpha * a^2, b^2, c^2) with alpha = t^3 + 1 (9)",
+    "compensated_frobenius_verified": true,
+    "compensated_frobenius_entries_checked": 364,
+    "compensated_frobenius_order": 4,
+    "compensated_frobenius_normalizes_sl3": true,
+    "plain_squaring_in_ell_coords_fails": true,
+    "sl3_f16_order": 4277145600,
+    "with_galois_order": 17108582400,
+    "transitive_on_4095_nonzero_vectors": true
+  },
+  "monic_classes": [
+    {
+      "ring_class": "F_2 x F_2 x F_4",
+      "family": "monogenic",
+      "monic_count": 1,
+      "polynomials": [
+        "t^4 + t"
+      ],
+      "representative_mask": 2,
+      "representative_poly": "t^4 + t",
+      "defining_relations": "F_2[t]/(t^4 + t)",
+      "mult_table": [
+        [
+          1,
+          2,
+          4,
+          8
+        ],
+        [
+          2,
+          4,
+          8,
+          2
+        ],
+        [
+          4,
+          8,
+          2,
+          4
+        ],
+        [
+          8,
+          2,
+          4,
+          8
+        ]
+      ],
+      "invariants": {
+        "local_factors": 3,
+        "local_factor_dims": [
+          1,
+          1,
+          2
+        ],
+        "residue_field_sizes": [
+          2,
+          2,
+          4
+        ],
+        "num_idempotents": 8,
+        "num_units": 3,
+        "num_nilpotents": 1,
+        "num_square_zero": 1,
+        "dim_rad": 0,
+        "dim_rad_sq": 0,
+        "dim_rad_cube": 0,
+        "dim_socle": 4,
+        "is_monogenic": true,
+        "is_frobenius": true,
+        "bilinear_form_type": null
+      },
+      "n": 12,
+      "n_eff": 12,
+      "isotropy_floor": 25,
+      "farkas_so_lp_lb": 25,
+      "algebraic_sd_lb": 25,
+      "best_proved_lb": 25,
+      "lb_source": "isotropy_floor",
+      "upper_bound_t": 29,
+      "exact_optimal": false,
+      "slice_rank_histogram": {
+        "2": 14,
+        "4": 112,
+        "6": 882,
+        "8": 3087
+      },
+      "witness_factors": [
+        12,
+        28,
+        29,
+        102,
+        111,
+        144,
+        159,
+        182,
+        189,
+        1536,
+        1549,
+        1712,
+        1718,
+        1750,
+        1757,
+        2316,
+        2317,
+        2332,
+        2333,
+        3168,
+        3174,
+        3248,
+        3261,
+        3286,
+        3293,
+        3680,
+        3695,
+        3728,
+        3743
+      ],
+      "witness_sha256": "d3a1b7a0130fe8b0f302d6d3902c7598aeb07dd1a041061e0e88cefe79005841",
+      "oracle1_c_ubsan_checked_triples": 364,
+      "oracle2_mode": "exhaustive",
+      "oracle2_points_checked": 4096
+    },
+    {
+      "ring_class": "F_2[e]/(e^2) x F_2[e]/(e^2)",
+      "family": "monogenic",
+      "monic_count": 1,
+      "polynomials": [
+        "t^4 + t^2"
+      ],
+      "representative_mask": 4,
+      "representative_poly": "t^4 + t^2",
+      "defining_relations": "F_2[t]/(t^4 + t^2)",
+      "mult_table": [
+        [
+          1,
+          2,
+          4,
+          8
+        ],
+        [
+          2,
+          4,
+          8,
+          4
+        ],
+        [
+          4,
+          8,
+          4,
+          8
+        ],
+        [
+          8,
+          4,
+          8,
+          4
+        ]
+      ],
+      "invariants": {
+        "local_factors": 2,
+        "local_factor_dims": [
+          2,
+          2
+        ],
+        "residue_field_sizes": [
+          2,
+          2
+        ],
+        "num_idempotents": 4,
+        "num_units": 4,
+        "num_nilpotents": 4,
+        "num_square_zero": 4,
+        "dim_rad": 2,
+        "dim_rad_sq": 0,
+        "dim_rad_cube": 0,
+        "dim_socle": 2,
+        "is_monogenic": true,
+        "is_frobenius": true,
+        "bilinear_form_type": null
+      },
+      "n": 12,
+      "n_eff": 12,
+      "isotropy_floor": 25,
+      "farkas_so_lp_lb": 25,
+      "algebraic_sd_lb": 25,
+      "best_proved_lb": 25,
+      "lb_source": "isotropy_floor",
+      "upper_bound_t": 29,
+      "exact_optimal": false,
+      "slice_rank_histogram": {
+        "2": 14,
+        "4": 161,
+        "6": 784,
+        "8": 3136
+      },
+      "witness_factors": [
+        3,
+        16,
+        18,
+        34,
+        35,
+        528,
+        538,
+        736,
+        746,
+        1600,
+        1615,
+        1760,
+        1775,
+        2560,
+        2563,
+        2578,
+        2591,
+        2610,
+        2611,
+        2624,
+        2639,
+        3610,
+        3615,
+        3818,
+        3823,
+        3874,
+        3875,
+        3890,
+        3891
+      ],
+      "witness_sha256": "ee01c73c2dc68f1df137195c742ff684c6e34a43876e26889201f06db690e196",
+      "oracle1_c_ubsan_checked_triples": 364,
+      "oracle2_mode": "exhaustive",
+      "oracle2_points_checked": 4096
+    },
+    {
+      "ring_class": "F_2 x F_2[e]/(e^3)",
+      "family": "monogenic",
+      "monic_count": 2,
+      "polynomials": [
+        "t^4 + t^3",
+        "t^4 + t^3 + t^2 + t"
+      ],
+      "representative_mask": 8,
+      "representative_poly": "t^4 + t^3",
+      "defining_relations": "F_2[t]/(t^4 + t^3)",
+      "mult_table": [
+        [
+          1,
+          2,
+          4,
+          8
+        ],
+        [
+          2,
+          4,
+          8,
+          8
+        ],
+        [
+          4,
+          8,
+          8,
+          8
+        ],
+        [
+          8,
+          8,
+          8,
+          8
+        ]
+      ],
+      "invariants": {
+        "local_factors": 2,
+        "local_factor_dims": [
+          1,
+          3
+        ],
+        "residue_field_sizes": [
+          2,
+          2
+        ],
+        "num_idempotents": 4,
+        "num_units": 4,
+        "num_nilpotents": 4,
+        "num_square_zero": 2,
+        "dim_rad": 2,
+        "dim_rad_sq": 1,
+        "dim_rad_cube": 0,
+        "dim_socle": 2,
+        "is_monogenic": true,
+        "is_frobenius": true,
+        "bilinear_form_type": null
+      },
+      "n": 12,
+      "n_eff": 12,
+      "isotropy_floor": 25,
+      "farkas_so_lp_lb": 25,
+      "algebraic_sd_lb": 27,
+      "best_proved_lb": 27,
+      "lb_source": "Self-dual F_2-block Walsh-inversion + Theorem 2 (d=3: T* >= 21 > 19)",
+      "upper_bound_t": 31,
+      "exact_optimal": false,
+      "slice_rank_histogram": {
+        "2": 14,
+        "4": 105,
+        "6": 840,
+        "8": 3136
+      },
+      "witness_factors": [
+        3,
+        17,
+        19,
+        32,
+        33,
+        1536,
+        1539,
+        1571,
+        1582,
+        1600,
+        1604,
+        1617,
+        1620,
+        1745,
+        1758,
+        2577,
+        2579,
+        2592,
+        2595,
+        2625,
+        2628,
+        2640,
+        2644,
+        3617,
+        3630,
+        3793,
+        3806,
+        3904,
+        3905,
+        3920,
+        3921
+      ],
+      "witness_sha256": "69ca315d84f83cba6e36e10991bb06b7f11996e4b7061edc207b03a2ae00c576",
+      "oracle1_c_ubsan_checked_triples": 364,
+      "oracle2_mode": "exhaustive",
+      "oracle2_points_checked": 4096
+    },
+    {
+      "ring_class": "F_2[e]/(e^2) x F_4",
+      "family": "monogenic",
+      "monic_count": 2,
+      "polynomials": [
+        "t^4 + t^3 + t + 1",
+        "t^4 + t^3 + t^2"
+      ],
+      "representative_mask": 11,
+      "representative_poly": "t^4 + t^3 + t + 1",
+      "defining_relations": "F_2[t]/(t^4 + t^3 + t + 1)",
+      "mult_table": [
+        [
+          1,
+          2,
+          4,
+          8
+        ],
+        [
+          2,
+          4,
+          8,
+          11
+        ],
+        [
+          4,
+          8,
+          11,
+          13
+        ],
+        [
+          8,
+          11,
+          13,
+          1
+        ]
+      ],
+      "invariants": {
+        "local_factors": 2,
+        "local_factor_dims": [
+          2,
+          2
+        ],
+        "residue_field_sizes": [
+          2,
+          4
+        ],
+        "num_idempotents": 4,
+        "num_units": 6,
+        "num_nilpotents": 2,
+        "num_square_zero": 2,
+        "dim_rad": 1,
+        "dim_rad_sq": 0,
+        "dim_rad_cube": 0,
+        "dim_socle": 3,
+        "is_monogenic": true,
+        "is_frobenius": true,
+        "bilinear_form_type": null
+      },
+      "n": 12,
+      "n_eff": 12,
+      "isotropy_floor": 25,
+      "farkas_so_lp_lb": 25,
+      "algebraic_sd_lb": 25,
+      "best_proved_lb": 25,
+      "lb_source": "isotropy_floor",
+      "upper_bound_t": 31,
+      "exact_optimal": false,
+      "slice_rank_histogram": {
+        "2": 7,
+        "4": 119,
+        "6": 441,
+        "8": 3528
+      },
+      "witness_factors": [
+        96,
+        102,
+        109,
+        189,
+        214,
+        829,
+        877,
+        914,
+        962,
+        1085,
+        1127,
+        1175,
+        1229,
+        1280,
+        1382,
+        1462,
+        1488,
+        2573,
+        2610,
+        2706,
+        2742,
+        2765,
+        2774,
+        3378,
+        3431,
+        3479,
+        3522,
+        3853,
+        3936,
+        4029,
+        4048
+      ],
+      "witness_sha256": "a3e9a297cf7cdfb94d11e335b8d09e837e00d989c2bbed9617a8c5883d41c0d2",
+      "oracle1_c_ubsan_checked_triples": 364,
+      "oracle2_mode": "exhaustive",
+      "oracle2_points_checked": 4096
+    },
+    {
+      "ring_class": "F_2 x F_8",
+      "family": "monogenic",
+      "monic_count": 4,
+      "polynomials": [
+        "t^4 + t^2 + t",
+        "t^4 + t^2 + t + 1",
+        "t^4 + t^3 + t",
+        "t^4 + t^3 + t^2 + 1"
+      ],
+      "representative_mask": 6,
+      "representative_poly": "t^4 + t^2 + t",
+      "defining_relations": "F_2[t]/(t^4 + t^2 + t)",
+      "mult_table": [
+        [
+          1,
+          2,
+          4,
+          8
+        ],
+        [
+          2,
+          4,
+          8,
+          6
+        ],
+        [
+          4,
+          8,
+          6,
+          12
+        ],
+        [
+          8,
+          6,
+          12,
+          14
+        ]
+      ],
+      "invariants": {
+        "local_factors": 2,
+        "local_factor_dims": [
+          1,
+          3
+        ],
+        "residue_field_sizes": [
+          2,
+          8
+        ],
+        "num_idempotents": 4,
+        "num_units": 7,
+        "num_nilpotents": 1,
+        "num_square_zero": 1,
+        "dim_rad": 0,
+        "dim_rad_sq": 0,
+        "dim_rad_cube": 0,
+        "dim_socle": 4,
+        "is_monogenic": true,
+        "is_frobenius": true,
+        "bilinear_form_type": null
+      },
+      "n": 12,
+      "n_eff": 12,
+      "isotropy_floor": 25,
+      "farkas_so_lp_lb": 27,
+      "algebraic_sd_lb": 27,
+      "best_proved_lb": 27,
+      "lb_source": "Farkas SO-LP AND self-dual F_2-block inheritance (GF(2^3) Farkas LB 23 > 19)",
+      "upper_bound_t": 35,
+      "exact_optimal": false,
+      "slice_rank_histogram": {
+        "2": 7,
+        "6": 511,
+        "8": 3577
+      },
+      "witness_factors": [
+        4,
+        115,
+        116,
+        224,
+        227,
+        1091,
+        1101,
+        1171,
+        1181,
+        1868,
+        1869,
+        1884,
+        1885,
+        2096,
+        2103,
+        2192,
+        2199,
+        2679,
+        2685,
+        2708,
+        2717,
+        2788,
+        2791,
+        3075,
+        3079,
+        3127,
+        3133,
+        3139,
+        3148,
+        3164,
+        3165,
+        3632,
+        3645,
+        3696,
+        3709
+      ],
+      "witness_sha256": "6fe8b7b2fc4f4ef250babdfbd04c0e0e259d46664bb8d7f9075e3f1817bf7917",
+      "oracle1_c_ubsan_checked_triples": 364,
+      "oracle2_mode": "exhaustive",
+      "oracle2_points_checked": 4096
+    },
+    {
+      "ring_class": "F_2[e]/(e^4)",
+      "family": "monogenic",
+      "monic_count": 2,
+      "polynomials": [
+        "t^4",
+        "t^4 + 1"
+      ],
+      "representative_mask": 0,
+      "representative_poly": "t^4",
+      "defining_relations": "F_2[t]/(t^4)",
+      "mult_table": [
+        [
+          1,
+          2,
+          4,
+          8
+        ],
+        [
+          2,
+          4,
+          8,
+          0
+        ],
+        [
+          4,
+          8,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0
+        ]
+      ],
+      "invariants": {
+        "local_factors": 1,
+        "local_factor_dims": [
+          4
+        ],
+        "residue_field_sizes": [
+          2
+        ],
+        "num_idempotents": 2,
+        "num_units": 8,
+        "num_nilpotents": 8,
+        "num_square_zero": 4,
+        "dim_rad": 3,
+        "dim_rad_sq": 2,
+        "dim_rad_cube": 1,
+        "dim_socle": 1,
+        "is_monogenic": true,
+        "is_frobenius": true,
+        "bilinear_form_type": null
+      },
+      "n": 12,
+      "n_eff": 12,
+      "isotropy_floor": 25,
+      "farkas_so_lp_lb": 25,
+      "algebraic_sd_lb": 27,
+      "best_proved_lb": 27,
+      "lb_source": "Theorem 2 (d=4 nilpotent self-dual obstruction)",
+      "upper_bound_t": 37,
+      "exact_optimal": false,
+      "slice_rank_histogram": {
+        "2": 7,
+        "4": 56,
+        "6": 448,
+        "8": 3584
+      },
+      "witness_factors": [
+        8,
+        16,
+        26,
+        90,
+        92,
+        121,
+        124,
+        248,
+        249,
+        2048,
+        2057,
+        2064,
+        2074,
+        2136,
+        2140,
+        2154,
+        2156,
+        2296,
+        2297,
+        2312,
+        2313,
+        2328,
+        2329,
+        2648,
+        2649,
+        2664,
+        2666,
+        2681,
+        2682,
+        3096,
+        3097,
+        3161,
+        3162,
+        3176,
+        3180,
+        3194,
+        3196
+      ],
+      "witness_sha256": "ddfe79e7200ddab24305021d3ca6d61cdeb8caf5d1a710f1e6cfd3a23d5920b7",
+      "oracle1_c_ubsan_checked_triples": 364,
+      "oracle2_mode": "exhaustive",
+      "oracle2_points_checked": 4096
+    },
+    {
+      "ring_class": "F_4[e]/(e^2)",
+      "family": "monogenic",
+      "monic_count": 1,
+      "polynomials": [
+        "t^4 + t^2 + 1"
+      ],
+      "representative_mask": 5,
+      "representative_poly": "t^4 + t^2 + 1",
+      "defining_relations": "F_2[t]/(t^4 + t^2 + 1)",
+      "mult_table": [
+        [
+          1,
+          2,
+          4,
+          8
+        ],
+        [
+          2,
+          4,
+          8,
+          5
+        ],
+        [
+          4,
+          8,
+          5,
+          10
+        ],
+        [
+          8,
+          5,
+          10,
+          1
+        ]
+      ],
+      "invariants": {
+        "local_factors": 1,
+        "local_factor_dims": [
+          4
+        ],
+        "residue_field_sizes": [
+          4
+        ],
+        "num_idempotents": 2,
+        "num_units": 12,
+        "num_nilpotents": 4,
+        "num_square_zero": 4,
+        "dim_rad": 2,
+        "dim_rad_sq": 0,
+        "dim_rad_cube": 0,
+        "dim_socle": 2,
+        "is_monogenic": true,
+        "is_frobenius": true,
+        "bilinear_form_type": null
+      },
+      "n": 12,
+      "n_eff": 12,
+      "isotropy_floor": 25,
+      "farkas_so_lp_lb": 27,
+      "algebraic_sd_lb": 25,
+      "best_proved_lb": 27,
+      "lb_source": "Farkas SO-LP",
+      "upper_bound_t": 35,
+      "exact_optimal": false,
+      "slice_rank_histogram": {
+        "4": 63,
+        "8": 4032
+      },
+      "witness_factors": [
+        6,
+        121,
+        122,
+        161,
+        164,
+        260,
+        262,
+        305,
+        314,
+        352,
+        361,
+        2048,
+        2052,
+        2150,
+        2153,
+        2177,
+        2186,
+        2614,
+        2618,
+        2688,
+        2689,
+        2724,
+        2729,
+        3377,
+        3382,
+        3444,
+        3449,
+        3456,
+        3466,
+        3680,
+        3686,
+        3700,
+        3706,
+        3745,
+        3753
+      ],
+      "witness_sha256": "c194d37645ef42dab7e87dca6e10c88dcfe5ed89469d54e4545d7c2acb12d5f5",
+      "oracle1_c_ubsan_checked_triples": 364,
+      "oracle2_mode": "exhaustive",
+      "oracle2_points_checked": 4096
+    },
+    {
+      "ring_class": "F_16",
+      "family": "monogenic",
+      "monic_count": 3,
+      "polynomials": [
+        "t^4 + t + 1",
+        "t^4 + t^3 + 1",
+        "t^4 + t^3 + t^2 + t + 1"
+      ],
+      "representative_mask": 3,
+      "representative_poly": "t^4 + t + 1",
+      "defining_relations": "F_2[t]/(t^4 + t + 1)",
+      "mult_table": [
+        [
+          1,
+          2,
+          4,
+          8
+        ],
+        [
+          2,
+          4,
+          8,
+          3
+        ],
+        [
+          4,
+          8,
+          3,
+          6
+        ],
+        [
+          8,
+          3,
+          6,
+          12
+        ]
+      ],
+      "invariants": {
+        "local_factors": 1,
+        "local_factor_dims": [
+          4
+        ],
+        "residue_field_sizes": [
+          16
+        ],
+        "num_idempotents": 2,
+        "num_units": 15,
+        "num_nilpotents": 1,
+        "num_square_zero": 1,
+        "dim_rad": 0,
+        "dim_rad_sq": 0,
+        "dim_rad_cube": 0,
+        "dim_socle": 4,
+        "is_monogenic": true,
+        "is_frobenius": true,
+        "bilinear_form_type": null
+      },
+      "n": 12,
+      "n_eff": 12,
+      "isotropy_floor": 25,
+      "farkas_so_lp_lb": 29,
+      "algebraic_sd_lb": 25,
+      "best_proved_lb": 29,
+      "lb_source": "Farkas SO-LP",
+      "upper_bound_t": 39,
+      "exact_optimal": false,
+      "slice_rank_histogram": {
+        "8": 4095
+      },
+      "witness_factors": [
+        6,
+        68,
+        70,
+        96,
+        100,
+        256,
+        304,
+        415,
+        428,
+        453,
+        454,
+        795,
+        796,
+        868,
+        875,
+        996,
+        1004,
+        1092,
+        1141,
+        1247,
+        1252,
+        1270,
+        1276,
+        2389,
+        2415,
+        2502,
+        2556,
+        2608,
+        2613,
+        2656,
+        2667,
+        2693,
+        2699,
+        3099,
+        3119,
+        3157,
+        3164,
+        3211,
+        3254
+      ],
+      "witness_sha256": "d9a1927f85550b7e26a477a6aa03b3d974e8eae450acf88fa9ff86d325dc9df1",
+      "oracle1_c_ubsan_checked_triples": 364,
+      "oracle2_mode": "exhaustive",
+      "oracle2_points_checked": 4096
+    }
+  ],
+  "non_monogenic_classes": [
+    {
+      "ring_class": "F_2^4",
+      "family": "direct_product",
+      "defining_relations": "F_2 x F_2 x F_2 x F_2",
+      "mult_table": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          8
+        ]
+      ],
+      "invariants": {
+        "local_factors": 4,
+        "local_factor_dims": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "residue_field_sizes": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "num_idempotents": 16,
+        "num_units": 1,
+        "num_nilpotents": 1,
+        "num_square_zero": 1,
+        "dim_rad": 0,
+        "dim_rad_sq": 0,
+        "dim_rad_cube": 0,
+        "dim_socle": 4,
+        "is_monogenic": false,
+        "is_frobenius": true,
+        "bilinear_form_type": null
+      },
+      "n": 12,
+      "n_eff": 12,
+      "isotropy_floor": 25,
+      "farkas_so_lp_lb": 25,
+      "algebraic_sd_lb": 25,
+      "best_proved_lb": 25,
+      "lb_source": "isotropy_floor",
+      "upper_bound_t": 25,
+      "exact_optimal": true,
+      "slice_rank_histogram": {
+        "2": 28,
+        "4": 294,
+        "6": 1372,
+        "8": 2401
+      },
+      "witness_factors": [
+        4,
+        5,
+        6,
+        7,
+        9,
+        17,
+        25,
+        33,
+        41,
+        49,
+        57,
+        66,
+        130,
+        194,
+        258,
+        322,
+        386,
+        450,
+        515,
+        1027,
+        1539,
+        2051,
+        2563,
+        3075,
+        3587
+      ],
+      "witness_sha256": "40416dd2e70ebd1047edbd5cefdf8c5fd708ea0109eb2fa5119975362128c6e4",
+      "oracle1_c_ubsan_checked_triples": 364,
+      "oracle2_mode": "exhaustive",
+      "oracle2_points_checked": 4096
+    },
+    {
+      "ring_class": "F_2^2 x F_2[e]/(e^2)",
+      "family": "direct_product",
+      "defining_relations": "F_2 x F_2 x F_2[e]/(e^2)",
+      "mult_table": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          8
+        ],
+        [
+          0,
+          0,
+          8,
+          0
+        ]
+      ],
+      "invariants": {
+        "local_factors": 3,
+        "local_factor_dims": [
+          1,
+          1,
+          2
+        ],
+        "residue_field_sizes": [
+          2,
+          2,
+          2
+        ],
+        "num_idempotents": 8,
+        "num_units": 2,
+        "num_nilpotents": 2,
+        "num_square_zero": 2,
+        "dim_rad": 1,
+        "dim_rad_sq": 0,
+        "dim_rad_cube": 0,
+        "dim_socle": 3,
+        "is_monogenic": false,
+        "is_frobenius": true,
+        "bilinear_form_type": null
+      },
+      "n": 12,
+      "n_eff": 12,
+      "isotropy_floor": 25,
+      "farkas_so_lp_lb": 25,
+      "algebraic_sd_lb": 25,
+      "best_proved_lb": 25,
+      "lb_source": "isotropy_floor",
+      "upper_bound_t": 27,
+      "exact_optimal": false,
+      "slice_rank_histogram": {
+        "2": 21,
+        "4": 203,
+        "6": 1127,
+        "8": 2744
+      },
+      "witness_factors": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        17,
+        25,
+        33,
+        41,
+        49,
+        57,
+        66,
+        130,
+        258,
+        642,
+        770,
+        1090,
+        1282,
+        1538,
+        1794,
+        2114,
+        2178,
+        2562,
+        2690,
+        3074,
+        3138
+      ],
+      "witness_sha256": "4cbb628f93e36d0b4da9773d5ac1f606c53403c185cdb22b2b73d8ee81bea2e3",
+      "oracle1_c_ubsan_checked_triples": 364,
+      "oracle2_mode": "exhaustive",
+      "oracle2_points_checked": 4096
+    },
+    {
+      "ring_class": "F_4 x F_4",
+      "family": "direct_product",
+      "defining_relations": "F_2[u]/(u^2+u+1) x F_2[v]/(v^2+v+1)",
+      "mult_table": [
+        [
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          8
+        ],
+        [
+          0,
+          0,
+          8,
+          12
+        ]
+      ],
+      "invariants": {
+        "local_factors": 2,
+        "local_factor_dims": [
+          2,
+          2
+        ],
+        "residue_field_sizes": [
+          4,
+          4
+        ],
+        "num_idempotents": 4,
+        "num_units": 9,
+        "num_nilpotents": 1,
+        "num_square_zero": 1,
+        "dim_rad": 0,
+        "dim_rad_sq": 0,
+        "dim_rad_cube": 0,
+        "dim_socle": 4,
+        "is_monogenic": false,
+        "is_frobenius": true,
+        "bilinear_form_type": null
+      },
+      "n": 12,
+      "n_eff": 12,
+      "isotropy_floor": 25,
+      "farkas_so_lp_lb": 27,
+      "algebraic_sd_lb": 25,
+      "best_proved_lb": 27,
+      "lb_source": "Farkas SO-LP",
+      "upper_bound_t": 33,
+      "exact_optimal": false,
+      "slice_rank_histogram": {
+        "4": 126,
+        "8": 3969
+      },
+      "witness_factors": [
+        5,
+        7,
+        8,
+        11,
+        32,
+        34,
+        36,
+        39,
+        42,
+        43,
+        49,
+        50,
+        52,
+        53,
+        56,
+        58,
+        65,
+        321,
+        449,
+        513,
+        705,
+        2049,
+        2177,
+        2305,
+        2497,
+        2689,
+        2753,
+        3137,
+        3201,
+        3329,
+        3393,
+        3585,
+        3713
+      ],
+      "witness_sha256": "3bf7ee071e024e314ddc931f8ea2fa0177f7bddbd3d7513c45274d813cceec2b",
+      "oracle1_c_ubsan_checked_triples": 364,
+      "oracle2_mode": "exhaustive",
+      "oracle2_points_checked": 4096
+    },
+    {
+      "ring_class": "F_2 x F_2[x,y]/(x,y)^2",
+      "family": "direct_product",
+      "defining_relations": "F_2 x F_2[x,y]/(x^2, xy, y^2)",
+      "mult_table": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          4,
+          8
+        ],
+        [
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          0,
+          0
+        ]
+      ],
+      "invariants": {
+        "local_factors": 2,
+        "local_factor_dims": [
+          1,
+          3
+        ],
+        "residue_field_sizes": [
+          2,
+          2
+        ],
+        "num_idempotents": 4,
+        "num_units": 4,
+        "num_nilpotents": 4,
+        "num_square_zero": 4,
+        "dim_rad": 2,
+        "dim_rad_sq": 0,
+        "dim_rad_cube": 0,
+        "dim_socle": 3,
+        "is_monogenic": false,
+        "is_frobenius": false,
+        "bilinear_form_type": null
+      },
+      "n": 12,
+      "n_eff": 12,
+      "isotropy_floor": 25,
+      "farkas_so_lp_lb": 25,
+      "algebraic_sd_lb": 27,
+      "best_proved_lb": 27,
+      "lb_source": "Self-dual F_2-block Walsh-inversion + T*(F_2[x,y]/(x,y)^2) >= 21 > 19",
+      "upper_bound_t": 29,
+      "exact_optimal": false,
+      "slice_rank_histogram": {
+        "2": 26,
+        "4": 241,
+        "6": 1140,
+        "8": 2688
+      },
+      "witness_factors": [
+        2,
+        135,
+        138,
+        150,
+        151,
+        166,
+        170,
+        224,
+        226,
+        390,
+        391,
+        406,
+        407,
+        640,
+        642,
+        672,
+        674,
+        1154,
+        1158,
+        1184,
+        1190,
+        1248,
+        1250,
+        2048,
+        2050,
+        2176,
+        2186,
+        2210,
+        2218
+      ],
+      "witness_sha256": "b2ef52e098ec91c38120128cdf7bcf7a7b2ea3b22f7fe9a30e1a9bef866a0694",
+      "oracle1_c_ubsan_checked_triples": 364,
+      "oracle2_mode": "exhaustive",
+      "oracle2_points_checked": 4096
+    },
+    {
+      "ring_class": "F_2[x,y,z]/(x,y,z)^2",
+      "family": "local_non_monogenic",
+      "defining_relations": "F_2[x,y,z]/(x^2, y^2, z^2, xy, xz, yz) [dim m^2 = 0]",
+      "mult_table": [
+        [
+          1,
+          2,
+          4,
+          8
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0
+        ]
+      ],
+      "invariants": {
+        "local_factors": 1,
+        "local_factor_dims": [
+          4
+        ],
+        "residue_field_sizes": [
+          2
+        ],
+        "num_idempotents": 2,
+        "num_units": 8,
+        "num_nilpotents": 8,
+        "num_square_zero": 8,
+        "dim_rad": 3,
+        "dim_rad_sq": 0,
+        "dim_rad_cube": 0,
+        "dim_socle": 3,
+        "is_monogenic": false,
+        "is_frobenius": false,
+        "bilinear_form_type": null
+      },
+      "n": 12,
+      "n_eff": 12,
+      "isotropy_floor": 25,
+      "farkas_so_lp_lb": 25,
+      "algebraic_sd_lb": 27,
+      "best_proved_lb": 27,
+      "lb_source": "Self-dual disjoint weight-4 sum obstruction on socle pair (a_3, b_3, a_3+b_3)",
+      "upper_bound_t": 31,
+      "exact_optimal": false,
+      "slice_rank_histogram": {
+        "2": 43,
+        "4": 980,
+        "8": 3072
+      },
+      "witness_factors": [
+        8,
+        17,
+        24,
+        128,
+        129,
+        258,
+        261,
+        275,
+        277,
+        370,
+        371,
+        769,
+        770,
+        784,
+        787,
+        832,
+        833,
+        882,
+        883,
+        1280,
+        1285,
+        1297,
+        1301,
+        1344,
+        1345,
+        2049,
+        2056,
+        2064,
+        2072,
+        2176,
+        2177
+      ],
+      "witness_sha256": "8f23ee777e91b79508f303147abfe488db4b31de36fee95b2102a7f0682d175a",
+      "oracle1_c_ubsan_checked_triples": 364,
+      "oracle2_mode": "exhaustive",
+      "oracle2_points_checked": 4096
+    },
+    {
+      "ring_class": "F_2[x,y]/(x^3, xy, y^2)",
+      "family": "local_non_monogenic",
+      "defining_relations": "F_2[x,y]/(x^3, xy, y^2) [dim m^2 = 1, rank-1 nonalternating]",
+      "mult_table": [
+        [
+          1,
+          2,
+          4,
+          8
+        ],
+        [
+          2,
+          8,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0
+        ]
+      ],
+      "invariants": {
+        "local_factors": 1,
+        "local_factor_dims": [
+          4
+        ],
+        "residue_field_sizes": [
+          2
+        ],
+        "num_idempotents": 2,
+        "num_units": 8,
+        "num_nilpotents": 8,
+        "num_square_zero": 4,
+        "dim_rad": 3,
+        "dim_rad_sq": 1,
+        "dim_rad_cube": 0,
+        "dim_socle": 2,
+        "is_monogenic": false,
+        "is_frobenius": false,
+        "bilinear_form_type": "rank-1 nonalternating"
+      },
+      "n": 12,
+      "n_eff": 12,
+      "isotropy_floor": 25,
+      "farkas_so_lp_lb": 25,
+      "algebraic_sd_lb": 27,
+      "best_proved_lb": 27,
+      "lb_source": "Self-dual disjoint weight-4 sum obstruction on socle pair (a_3, b_3, a_3+b_3)",
+      "upper_bound_t": 33,
+      "exact_optimal": false,
+      "slice_rank_histogram": {
+        "2": 19,
+        "4": 204,
+        "6": 800,
+        "8": 3072
+      },
+      "witness_factors": [
+        3,
+        48,
+        51,
+        272,
+        273,
+        325,
+        329,
+        341,
+        345,
+        448,
+        449,
+        530,
+        531,
+        545,
+        547,
+        561,
+        562,
+        1280,
+        1281,
+        1344,
+        1349,
+        1361,
+        1365,
+        2048,
+        2050,
+        2080,
+        2082,
+        2368,
+        2377,
+        2385,
+        2393,
+        2496,
+        2497
+      ],
+      "witness_sha256": "82f20031b892c29898d5ee0d38742a2cb81136ef8e44b2515f0ca4f9d09d9461",
+      "oracle1_c_ubsan_checked_triples": 364,
+      "oracle2_mode": "exhaustive",
+      "oracle2_points_checked": 4096
+    },
+    {
+      "ring_class": "F_2[x,y]/(x^2, y^2)",
+      "family": "local_non_monogenic",
+      "defining_relations": "F_2[x,y]/(x^2, y^2) [dim m^2 = 1, rank-2 alternating]",
+      "mult_table": [
+        [
+          1,
+          2,
+          4,
+          8
+        ],
+        [
+          2,
+          0,
+          8,
+          0
+        ],
+        [
+          4,
+          8,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0
+        ]
+      ],
+      "invariants": {
+        "local_factors": 1,
+        "local_factor_dims": [
+          4
+        ],
+        "residue_field_sizes": [
+          2
+        ],
+        "num_idempotents": 2,
+        "num_units": 8,
+        "num_nilpotents": 8,
+        "num_square_zero": 8,
+        "dim_rad": 3,
+        "dim_rad_sq": 1,
+        "dim_rad_cube": 0,
+        "dim_socle": 1,
+        "is_monogenic": false,
+        "is_frobenius": true,
+        "bilinear_form_type": "rank-2 alternating"
+      },
+      "n": 12,
+      "n_eff": 12,
+      "isotropy_floor": 25,
+      "farkas_so_lp_lb": 25,
+      "algebraic_sd_lb": 27,
+      "best_proved_lb": 27,
+      "lb_source": "Self-dual disjoint weight-4 sum obstruction on socle pair (a_3, b_3, a_3+b_3)",
+      "upper_bound_t": 35,
+      "exact_optimal": false,
+      "slice_rank_histogram": {
+        "2": 7,
+        "4": 168,
+        "6": 336,
+        "8": 3584
+      },
+      "witness_factors": [
+        1,
+        132,
+        136,
+        147,
+        152,
+        177,
+        180,
+        192,
+        195,
+        640,
+        642,
+        657,
+        658,
+        688,
+        689,
+        1152,
+        1156,
+        1169,
+        1172,
+        1232,
+        1233,
+        2064,
+        2065,
+        2179,
+        2184,
+        2196,
+        2200,
+        2224,
+        2228,
+        2241,
+        2243,
+        2370,
+        2371,
+        2386,
+        2387
+      ],
+      "witness_sha256": "588fb064c67028ee6f4241fde8ae1127b78f2cb2e56cd3acae0e98ee394592b1",
+      "oracle1_c_ubsan_checked_triples": 364,
+      "oracle2_mode": "exhaustive",
+      "oracle2_points_checked": 4096
+    },
+    {
+      "ring_class": "F_2[x,y]/(x^2+y^2, xy)",
+      "family": "local_non_monogenic",
+      "defining_relations": "F_2[x,y]/(x^2+y^2, xy) [dim m^2 = 1, rank-2 nonalternating]",
+      "mult_table": [
+        [
+          1,
+          2,
+          4,
+          8
+        ],
+        [
+          2,
+          8,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          8,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          0
+        ]
+      ],
+      "invariants": {
+        "local_factors": 1,
+        "local_factor_dims": [
+          4
+        ],
+        "residue_field_sizes": [
+          2
+        ],
+        "num_idempotents": 2,
+        "num_units": 8,
+        "num_nilpotents": 8,
+        "num_square_zero": 4,
+        "dim_rad": 3,
+        "dim_rad_sq": 1,
+        "dim_rad_cube": 0,
+        "dim_socle": 1,
+        "is_monogenic": false,
+        "is_frobenius": true,
+        "bilinear_form_type": "rank-2 nonalternating"
+      },
+      "n": 12,
+      "n_eff": 12,
+      "isotropy_floor": 25,
+      "farkas_so_lp_lb": 25,
+      "algebraic_sd_lb": 27,
+      "best_proved_lb": 27,
+      "lb_source": "Self-dual disjoint weight-4 sum obstruction on socle pair (a_3, b_3, a_3+b_3)",
+      "upper_bound_t": 35,
+      "exact_optimal": false,
+      "slice_rank_histogram": {
+        "2": 7,
+        "4": 168,
+        "6": 336,
+        "8": 3584
+      },
+      "witness_factors": [
+        3,
+        48,
+        51,
+        257,
+        264,
+        273,
+        280,
+        324,
+        325,
+        384,
+        385,
+        530,
+        531,
+        545,
+        547,
+        561,
+        562,
+        1280,
+        1285,
+        1345,
+        1348,
+        2048,
+        2050,
+        2080,
+        2082,
+        2309,
+        2312,
+        2324,
+        2328,
+        2432,
+        2433,
+        3344,
+        3348,
+        3393,
+        3397
+      ],
+      "witness_sha256": "8f3cb7f02a9a610544c22c51b758b1e56c59e42fa3002ce1f50102e1ab7cb900",
+      "oracle1_c_ubsan_checked_triples": 364,
+      "oracle2_mode": "exhaustive",
+      "oracle2_points_checked": 4096
+    }
+  ]
+}

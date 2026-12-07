@@ -27,14 +27,18 @@ TMP_BIN="$(mktemp -d)"
 trap 'rm -rf "$TMP_BIN"' EXIT
 
 CFLAGS=(-std=c11 -O3 -Wall -Wextra -Werror -DNDEBUG -fsanitize=undefined -fno-sanitize-recover=all -pthread)
+CFLAGS_PEDANTIC=(-std=c11 -pedantic-errors -O3 -Wall -Wextra -Werror -DNDEBUG -fsanitize=undefined -fno-sanitize-recover=all -pthread)
 "$CC_BIN" "${CFLAGS[@]}" src/tcount_wave3_verify.c -o "$TMP_BIN/tcount_wave3_verify"
 "$CC_BIN" "${CFLAGS[@]}" src/tcount_wave3_lns.c    -o "$TMP_BIN/tcount_wave3_lns"
 "$CC_BIN" "${CFLAGS[@]}" src/tcount_exhaust.c      -o "$TMP_BIN/tcount_exhaust"
 "$CC_BIN" "${CFLAGS[@]}" src/verify_gf2m_tensor.c  -o "$TMP_BIN/verify_gf2m_tensor"
-echo "[OK] Compiled all 4 strict-UBSan C11 binaries."
+"$CC_BIN" "${CFLAGS_PEDANTIC[@]}" src/tcount_wave4_verify.c -o "$TMP_BIN/tcount_wave4_verify"
+"$CC_BIN" "${CFLAGS_PEDANTIC[@]}" src/tcount_wave4_opt.c    -o "$TMP_BIN/tcount_wave4_opt"
+echo "[OK] Compiled all 6 strict-UBSan C11 binaries."
 
 echo "[3/3] Running zero-float standalone Python verifier (python3 -I -O)..."
 TCOUNT_C_VERIFY="$TMP_BIN/tcount_wave3_verify" \
+TCOUNT_C_WAVE4_VERIFY="$TMP_BIN/tcount_wave4_verify" \
 TCOUNT_C_EXHAUST="$TMP_BIN/tcount_exhaust" \
 TCOUNT_C_GF2M="$TMP_BIN/verify_gf2m_tensor" \
 python3 -I -O src/verify.py

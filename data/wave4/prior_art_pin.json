@@ -1,0 +1,71 @@
+{
+  "schema": "qc-lab/tcount-wave4-prior-art-pin/v1",
+  "pinned_date": "2026-12-04",
+  "scope": "Hadamard-free fixed-signature-tensor symmetric F_2 Waring rank (T-count, zero ancillas, zero measurement gadgets) across GF(2^m) multipliers, AlphaTensor-Quantum benchmarks_no_gadgets.npz, wrapped-cycle family C_n, nilpotent algebras F_2[t]/(t^d), and all 16 isomorphism classes of commutative unital 4D F_2-algebras. All novelty and comparator claims are scoped strictly to this pinned corpus as of 2026-12-04.",
+  "sources": {
+    "atq_2025": {
+      "citation": "Ruiz et al., Quantum circuit optimization with AlphaTensor, Nature Machine Intelligence (2025), arXiv:2402.14396",
+      "archive_files": [
+        "data/alphatensor_quantum/benchmarks_no_gadgets.npz",
+        "data/alphatensor_quantum/multiplication_finite_fields_no_gadgets.npz"
+      ]
+    },
+    "vandaele_2025": {
+      "citation": "V. Vandaele, Lower T-count with faster algorithms, Quantum 9, 1860 (2025), arXiv:2407.08695v2",
+      "notes": "FastTODD and TOHPE deterministic phase-polynomial optimizers; Table 3 Karatsuba GF(2^m) circuit-level T-count comparators (published circuit counts, not same-tensor Waring witnesses)."
+    },
+    "polytof_2026": {
+      "citation": "K. Khoruzhii, P. Gelss, S. Pokutta, Tensor Decomposition for Non-Clifford Gate Minimization, arXiv:2602.15285 (updated Oct 2026)",
+      "notes": "Verified GF(2^7) Waring witness T=101; Table 2 GF(2^m) auto/+MC counts."
+    },
+    "vartodd_2026": {
+      "citation": "D. Fisher, V. Khrulkov, M. Saygin, I. Oseledets, S. Straupe, LLM-Guided Evolutionary Search for Algebraic T-Count Optimization, arXiv:2603.29894v2 (Aug 2026)",
+      "notes": "Valid Khoruzhii-seeded K-column retained (GF(2^7)=101, GF(2^9)=139, GF(2^10)=157); corrupted V-column prior to commit ad7df686 excluded."
+    },
+    "mazumder_2026": {
+      "citation": "A. R. Mazumder, Exact T-counts of CCZ layers from an isotropy bound, arXiv:2610.01024v3 (Oct 29, 2026) and Supplementary Notes",
+      "notes": "Isotropy lower bound 2*n_eff - rank(Q) (+1 for Q=0); Table 2 line family f_n and wrapped cycle C_n (known only for n=5 -> 11 and n=6 -> 17)."
+    },
+    "wang_2026": {
+      "citation": "H. Wang, Escaping Local Minima in T-Count Post-Optimization: Full-Signature TODD Nullspace Walks and Anchored Reed-Muller 4-Cube Search, arXiv:2612.03497v1 (Dec 2, 2026)",
+      "notes": "Table 1 full-denominator evaluation across all AlphaTensor-Quantum *_no_gadgets.npz tensors."
+    },
+    "internal_waves_1_to_3": {
+      "notes": "Wave 1 (P^1_K subfield CRT GF(2^m) records for m=8,12,14,15,16,32,64..512), Wave 2 (17/48 ATQ exact optimality, T*(f_n)=2n+1, T*(GF(2^3))=29, T*(F_2 x F_4)=23), Wave 3 (AG-curve m=64..512 records, hamming_15_high_block8=95, exhaustive T*(C_n)=2n+5 for n=6..10, complete degree-3 algebra classification 21/23/25/29, Farkas SO-LP bounds)."
+    }
+  },
+  "gf2m_prior_best": {
+    "2": {"best_valid": 17, "source": "ATQ/Polytof (exact optimal)"},
+    "3": {"best_valid": 29, "source": "ATQ/Polytof/VarTODD-K (exact optimal, Wave 2 Thm B)"},
+    "4": {"best_valid": 39, "source": "ATQ/Polytof/VarTODD-K"},
+    "5": {"best_valid": 59, "source": "ATQ/Polytof/VarTODD-K"},
+    "6": {"best_valid": 77, "source": "ATQ/Polytof/VarTODD-K"},
+    "7": {"best_valid": 101, "source": "Polytof / VarTODD-K"},
+    "8": {"best_valid": 113, "published_external": 123, "source": "Wave 1 CRT (external ATQ/Polytof/VarTODD-K = 123)"},
+    "9": {"best_valid": 139, "source": "VarTODD-K"},
+    "10": {"best_valid": 157, "source": "VarTODD-K"},
+    "12": {"best_valid": 191, "published_7mu2": 294, "source": "Wave 1 CRT (same-tensor; 7*mu_2 constructive bilinear upper bound = 294)"},
+    "14": {"best_valid": 233, "published_7mu2": 357, "source": "Wave 1 CRT (same-tensor; 7*mu_2 constructive bilinear upper bound = 357)"},
+    "15": {"best_valid": 253, "published_7mu2": 378, "source": "Wave 1 CRT (same-tensor; 7*mu_2 constructive bilinear upper bound = 378)"},
+    "16": {"best_valid": 267, "vandaele": 425, "published_7mu2": 420, "source": "Wave 1 CRT (same-tensor; Vandaele published circuit comparator = 425; 7*mu_2 constructive bilinear upper bound = 420)"},
+    "32": {"best_valid": 569, "vandaele": 1255, "published_7mu2": 945, "source": "Wave 1 CRT (Vandaele 1255, 7*mu_2 = 945)"},
+    "64": {"best_valid": 1253, "wave1": 1429, "vandaele": 3817, "source": "Wave 3 AG-curve"},
+    "128": {"best_valid": 2773, "wave1": 3223, "vandaele": 11545, "source": "Wave 3 AG-curve"},
+    "163": {"best_valid": 4241, "wave1": 4297, "published_7mu2": 6342, "source": "Wave 3 AG-curve"},
+    "233": {"best_valid": 6245, "wave1": 6285, "published_7mu2": 9380, "source": "Wave 3 AG-curve"},
+    "256": {"best_valid": 6631, "wave1": 6807, "vandaele": 34731, "source": "Wave 3 AG-curve"},
+    "512": {"best_valid": 13907, "wave1": 13975, "vandaele": 91931, "source": "Wave 3 AG-curve"}
+  },
+  "atq_benchmarks_no_gadgets_non_tie_prior": {
+    "hamming_15_med_block2": {"n": 59, "atq": 118, "fasttodd": 116, "tohpe": 118, "wang_2612_03497": 111, "best_prior": 111, "best_source": "Wang arXiv:2612.03497v1"},
+    "hamming_15_high_block8": {"n": 58, "atq": 100, "fasttodd": 100, "tohpe": 100, "wang_2612_03497": 97, "wave3": 95, "best_prior": 95, "best_source": "Wave 3 (Wang 97)"},
+    "mod_adder_1024_block9": {"n": 56, "atq": 89, "fasttodd": 87, "tohpe": 89, "wang_2612_03497": 85, "best_prior": 85, "best_source": "Wang arXiv:2612.03497v1"},
+    "hamming_15_high_block9": {"n": 59, "atq": 99, "fasttodd": 99, "tohpe": 99, "wang_2612_03497": 97, "best_prior": 97, "best_source": "Wang arXiv:2612.03497v1"},
+    "qcla_mod_7_block2": {"n": 59, "atq": 104, "fasttodd": 104, "tohpe": 104, "wang_2612_03497": 102, "best_prior": 102, "best_source": "Wang arXiv:2612.03497v1"},
+    "mod_adder_1024_block3": {"n": 53, "atq": 76, "fasttodd": 76, "tohpe": 76, "wang_2612_03497": 75, "best_prior": 75, "best_source": "Wang arXiv:2612.03497v1"},
+    "mod_adder_1024_block7": {"n": 59, "atq": 87, "fasttodd": 87, "tohpe": 87, "wang_2612_03497": 86, "best_prior": 86, "best_source": "Wang arXiv:2612.03497v1"},
+    "hamming_15_high_block4": {"n": 57, "atq": 94, "fasttodd": 92, "tohpe": 94, "wang_2612_03497": 92, "best_prior": 92, "best_source": "FastTODD / Wang"},
+    "hamming_15_high_block6": {"n": 50, "atq": 77, "fasttodd": 75, "tohpe": 77, "wang_2612_03497": 75, "best_prior": 75, "best_source": "FastTODD / Wang"},
+    "mod_adder_1024_block6": {"n": 52, "atq": 83, "fasttodd": 81, "tohpe": 83, "wang_2612_03497": 81, "best_prior": 81, "best_source": "FastTODD / Wang"}
+  }
+}
