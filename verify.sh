@@ -64,13 +64,18 @@ assert ref == got, "Mismatch in results.json"
 print("[OK] Rebuilt results.json matches committed data/coloring_game/results.json.")
 PY
 
-echo "[4/5] Checking generated note docs/coloring_game_quantum_value_note.md against committed data..."
+echo "[4/6] Checking generated note docs/coloring_game_quantum_value_note.md against committed data..."
 python3 scripts/coloring_game_write_note.py --check
 echo "[OK] Note matches committed data exactly."
 
+echo "[5/6] Re-verifying Phase 5 universal symbolic SOS theorems (m=4 and all-(n,m)), 19 exact strategies, and 4 zero-remainder bundles..."
+python3 scripts/coloring_game_phase5_certify.py --verify-only
+python3 scripts/render_coloring_game_phase5_note.py --check
+echo "[OK] Phase 5 exact verification and note check passed."
+
 if python3 -c "import pytest" >/dev/null 2>&1; then
-  echo "[5/5] Running algebra, mutation, consistency, trine-dumping, m=2, and hygiene tests (all 37 certificates already verified in steps 1-2)..."
+  echo "[6/6] Running algebra, mutation, consistency, trine-dumping, m=2, Phase 5, and hygiene tests..."
   python3 -m pytest -q tests/ -k "not test_certificate_exact and not test_block_certificate_exact"
 else
-  echo "[5/5] pytest not installed in active python3; core exact verification above already passed."
+  echo "[6/6] pytest not installed in active python3; core exact verification above already passed."
 fi
