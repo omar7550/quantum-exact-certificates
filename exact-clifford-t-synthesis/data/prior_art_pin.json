@@ -1,0 +1,76 @@
+{
+  "schema": "qc-lab/tcount-wave3-prior-art-pin/v1",
+  "pinned_date": "2026-12-04",
+  "scope": "Hadamard-free fixed-signature-tensor symmetric F_2 Waring rank (T-count, zero ancillas, zero measurement gadgets) across GF(2^m) multipliers, AlphaTensor-Quantum benchmarks_no_gadgets.npz, and canonical cubic families.",
+  "sources": {
+    "atq_2025": {
+      "citation": "Ruiz et al., Quantum circuit optimization with AlphaTensor, Nature Machine Intelligence (2025), arXiv:2402.14396",
+      "archive_files": [
+        "data/alphatensor_quantum/benchmarks_no_gadgets.npz",
+        "data/alphatensor_quantum/multiplication_finite_fields_no_gadgets.npz"
+      ]
+    },
+    "vandaele_2025": {
+      "citation": "V. Vandaele, Lower T-count with faster algorithms, Quantum 9, 1860 (2025), arXiv:2407.08695v2",
+      "notes": "FastTODD and TOHPE deterministic phase-polynomial optimizers; Table 3 Karatsuba GF(2^m) benchmarks."
+    },
+    "polytof_2026": {
+      "citation": "K. Khoruzhii, P. Gelss, S. Pokutta, Tensor Decomposition for Non-Clifford Gate Minimization, arXiv:2602.15285 (updated Oct 2026)",
+      "notes": "Verified GF(2^7) Waring witness T=101 (ZIB-IOL/polytof data/paper/waring/0730-00101.npy); Table 2 GF(2^m) auto/+MC counts."
+    },
+    "vartodd_2026": {
+      "citation": "D. Fisher, V. Khrulkov, M. Saygin, I. Oseledets, S. Straupe, LLM-Guided Evolutionary Search for Algebraic T-Count Optimization, arXiv:2603.29894v2 (Aug 2026)",
+      "notes": "Valid Khoruzhii-seeded K-column retained (GF(2^7)=101, GF(2^9)=139, GF(2^10)=157); V-column excluded due to corrupted initial matrices with zero divisors prior to commit ad7df686."
+    },
+    "mazumder_2026": {
+      "citation": "A. R. Mazumder, Exact T-counts of CCZ layers from an isotropy bound, arXiv:2610.01024v3 (Oct 29, 2026) and Supplementary Notes",
+      "notes": "Isotropy lower bound 2*n_eff - rank(Q) (+1 for Q=0); Table 2 open line family (resolved in Wave 2) and wrapped cycle C_n (known only for n=5 -> 11 and n=6 -> 17); Conjecture 43 on linear-overlap layers."
+    },
+    "wang_2026": {
+      "citation": "H. Wang, Escaping Local Minima in T-Count Post-Optimization: Full-Signature TODD Nullspace Walks and Anchored Reed-Muller 4-Cube Search, arXiv:2612.03497v1 (Dec 2, 2026)",
+      "notes": "Table 1 full-denominator evaluation across all 60 AlphaTensor-Quantum *_no_gadgets.npz tensors (beating ATQ/FastTODD/TOHPE on 7/60 circuits, tying FastTODD on 3/60, tying all on 48/60, trailing FastTODD on 2/60)."
+    },
+    "wave1_wave2_internal": {
+      "files": [
+        "docs/gf2_crt_and_isotropy_paper_draft.md",
+        "docs/tcount_wave2_exact_optimality_note.md"
+      ],
+      "notes": "P^1_K subfield CRT + direct F_2[t] CRT GF(2^m) records, 17/48 ATQ fixed-tensor optimality proofs, exact T*(f_n) = 2n+1 (n>=5), exact T*(GF(2^3)) = 29, exact T*(F_2[t]/(t^3+1)) = 23."
+    }
+  },
+  "gf2m_published_best_valid": {
+    "2": {"best_valid": 17, "source": "ATQ/Polytof (exact optimal)", "wave1": 17},
+    "3": {"best_valid": 29, "source": "ATQ/Polytof/VarTODD-K (exact optimal, Wave 2 Thm B)", "wave1": 29},
+    "4": {"best_valid": 39, "source": "ATQ/Polytof/VarTODD-K", "wave1": 39},
+    "5": {"best_valid": 59, "source": "ATQ/Polytof/VarTODD-K", "wave1": 59},
+    "6": {"best_valid": 77, "source": "ATQ/Polytof/VarTODD-K", "wave1": 77},
+    "7": {"best_valid": 101, "source": "Polytof / VarTODD-K", "atq": 104, "wave1": 103},
+    "8": {"best_valid": 123, "source": "ATQ/Polytof/VarTODD-K", "wave1": 113},
+    "9": {"best_valid": 139, "source": "VarTODD-K", "atq": 161, "polytof_mc": 147, "wave1": 141},
+    "10": {"best_valid": 157, "source": "VarTODD-K", "atq": 196, "polytof_mc": 173, "wave1": 173},
+    "12": {"best_valid_7mu2": 294, "wave1": 191},
+    "14": {"best_valid_7mu2": 357, "wave1": 233},
+    "15": {"best_valid_7mu2": 378, "wave1": 253},
+    "16": {"vandaele": 425, "best_valid_7mu2": 420, "wave1": 267},
+    "32": {"vandaele": 1255, "best_valid_7mu2": 945, "wave1": 569},
+    "64": {"vandaele": 3817, "best_valid_7mu2": 2100, "wave1": 1429},
+    "128": {"vandaele": 11545, "best_valid_7mu2": 4704, "wave1": 3223},
+    "163": {"best_valid_7mu2": 6342, "wave1": 4297},
+    "233": {"best_valid_7mu2": 9380, "wave1": 6285},
+    "256": {"vandaele": 34731, "wave1": 6807},
+    "512": {"vandaele": 91931, "wave1": 13975}
+  },
+  "atq_benchmarks_no_gadgets_non_tie_published": {
+    "hamming_15_med_block2": {"n": 59, "atq": 118, "fasttodd": 116, "tohpe": 118, "wang_2612_03497": 111, "best_published": 111},
+    "hamming_15_high_block8": {"n": 58, "atq": 100, "fasttodd": 100, "tohpe": 100, "wang_2612_03497": 97, "best_published": 97},
+    "mod_adder_1024_block9": {"n": 56, "atq": 89, "fasttodd": 87, "tohpe": 89, "wang_2612_03497": 85, "best_published": 85},
+    "hamming_15_high_block9": {"n": 59, "atq": 99, "fasttodd": 99, "tohpe": 99, "wang_2612_03497": 97, "best_published": 97},
+    "qcla_mod_7_block2": {"n": 59, "atq": 104, "fasttodd": 104, "tohpe": 104, "wang_2612_03497": 102, "best_published": 102},
+    "mod_adder_1024_block3": {"n": 53, "atq": 76, "fasttodd": 76, "tohpe": 76, "wang_2612_03497": 75, "best_published": 75},
+    "mod_adder_1024_block7": {"n": 59, "atq": 87, "fasttodd": 87, "tohpe": 87, "wang_2612_03497": 86, "best_published": 86},
+    "hamming_15_high_block4": {"n": 57, "atq": 94, "fasttodd": 92, "tohpe": 94, "wang_2612_03497": 92, "best_published": 92},
+    "hamming_15_high_block6": {"n": 50, "atq": 77, "fasttodd": 75, "tohpe": 77, "wang_2612_03497": 75, "best_published": 75},
+    "mod_adder_1024_block6": {"n": 52, "atq": 83, "fasttodd": 81, "tohpe": 83, "wang_2612_03497": 81, "best_published": 81}
+  },
+  "note_on_remaining_38_atq_benchmarks": "Per Wang arXiv:2612.03497v1 Table 1, all remaining 38 circuits in benchmarks_no_gadgets.npz are four-way ties between ATQ, FastTODD, TOHPE, and Wang (17 of which are proved exact-optimal by Wave 1 Theorem 4)."
+}

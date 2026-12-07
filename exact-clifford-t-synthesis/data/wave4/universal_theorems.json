@@ -1,0 +1,895 @@
+{
+  "schema": "qc-lab/tcount-wave4-universal-theorems/v1",
+  "theorem1_cycle_all_n_lb": {
+    "statement": "For every n >= 6, T*(C_n) >= 2n + 3 (ruling out the isotropy floor 2n + 1 universally via the Support-Shortening Lemma, dual direct-sum centralizer indecomposability, and exact aggregate weight contradiction 6n <= 3t + 2(N - t) <= 5n + 4 for t <= n).",
+    "verified_range": [
+      6,
+      20
+    ],
+    "checks": [
+      {
+        "n": 6,
+        "isotropy_floor": 13,
+        "proved_lower_bound": 15,
+        "w_dim": 1,
+        "algebra_dim": 1,
+        "total_ones": 36,
+        "max_total_ones": 34,
+        "weight_deficit": 2,
+        "verified": true
+      },
+      {
+        "n": 7,
+        "isotropy_floor": 15,
+        "proved_lower_bound": 17,
+        "w_dim": 2,
+        "algebra_dim": 3,
+        "total_ones": 42,
+        "max_total_ones": 39,
+        "weight_deficit": 3,
+        "verified": true
+      },
+      {
+        "n": 8,
+        "isotropy_floor": 17,
+        "proved_lower_bound": 19,
+        "w_dim": 3,
+        "algebra_dim": 1,
+        "total_ones": 48,
+        "max_total_ones": 44,
+        "weight_deficit": 4,
+        "verified": true
+      },
+      {
+        "n": 9,
+        "isotropy_floor": 19,
+        "proved_lower_bound": 21,
+        "w_dim": 4,
+        "algebra_dim": 1,
+        "total_ones": 54,
+        "max_total_ones": 49,
+        "weight_deficit": 5,
+        "verified": true
+      },
+      {
+        "n": 10,
+        "isotropy_floor": 21,
+        "proved_lower_bound": 23,
+        "w_dim": 5,
+        "algebra_dim": 1,
+        "total_ones": 60,
+        "max_total_ones": 54,
+        "weight_deficit": 6,
+        "verified": true
+      },
+      {
+        "n": 11,
+        "isotropy_floor": 23,
+        "proved_lower_bound": 25,
+        "w_dim": 6,
+        "algebra_dim": 1,
+        "total_ones": 66,
+        "max_total_ones": 59,
+        "weight_deficit": 7,
+        "verified": true
+      },
+      {
+        "n": 12,
+        "isotropy_floor": 25,
+        "proved_lower_bound": 27,
+        "w_dim": 7,
+        "algebra_dim": 1,
+        "total_ones": 72,
+        "max_total_ones": 64,
+        "weight_deficit": 8,
+        "verified": true
+      },
+      {
+        "n": 13,
+        "isotropy_floor": 27,
+        "proved_lower_bound": 29,
+        "w_dim": 8,
+        "algebra_dim": 1,
+        "total_ones": 78,
+        "max_total_ones": 69,
+        "weight_deficit": 9,
+        "verified": true
+      },
+      {
+        "n": 14,
+        "isotropy_floor": 29,
+        "proved_lower_bound": 31,
+        "w_dim": 9,
+        "algebra_dim": 1,
+        "total_ones": 84,
+        "max_total_ones": 74,
+        "weight_deficit": 10,
+        "verified": true
+      },
+      {
+        "n": 15,
+        "isotropy_floor": 31,
+        "proved_lower_bound": 33,
+        "w_dim": 10,
+        "algebra_dim": null,
+        "total_ones": 90,
+        "max_total_ones": 79,
+        "weight_deficit": 11,
+        "verified": true
+      },
+      {
+        "n": 16,
+        "isotropy_floor": 33,
+        "proved_lower_bound": 35,
+        "w_dim": 11,
+        "algebra_dim": null,
+        "total_ones": 96,
+        "max_total_ones": 84,
+        "weight_deficit": 12,
+        "verified": true
+      },
+      {
+        "n": 17,
+        "isotropy_floor": 35,
+        "proved_lower_bound": 37,
+        "w_dim": 12,
+        "algebra_dim": null,
+        "total_ones": 102,
+        "max_total_ones": 89,
+        "weight_deficit": 13,
+        "verified": true
+      },
+      {
+        "n": 18,
+        "isotropy_floor": 37,
+        "proved_lower_bound": 39,
+        "w_dim": 13,
+        "algebra_dim": null,
+        "total_ones": 108,
+        "max_total_ones": 94,
+        "weight_deficit": 14,
+        "verified": true
+      },
+      {
+        "n": 19,
+        "isotropy_floor": 39,
+        "proved_lower_bound": 41,
+        "w_dim": 14,
+        "algebra_dim": null,
+        "total_ones": 114,
+        "max_total_ones": 99,
+        "weight_deficit": 15,
+        "verified": true
+      },
+      {
+        "n": 20,
+        "isotropy_floor": 41,
+        "proved_lower_bound": 43,
+        "w_dim": 15,
+        "algebra_dim": null,
+        "total_ones": 120,
+        "max_total_ones": 104,
+        "weight_deficit": 16,
+        "verified": true
+      }
+    ],
+    "upper_bound_verified_range": [
+      5,
+      30
+    ],
+    "upper_bound_checks": [
+      {
+        "n": 5,
+        "t_count": 11,
+        "factors_sha256": "55f17ed42ce3344f29a64bdf03c2f60abb0c8ecc3fd8bf48e4fe2f995ab8ff5e",
+        "oracle2_mode": "exhaustive",
+        "dyadic_passed": true
+      },
+      {
+        "n": 6,
+        "t_count": 17,
+        "factors_sha256": "4c329918822b10dd2672ae0663598786e0b8208ed27202d7dfbbfc8e17a8817c",
+        "oracle2_mode": "exhaustive",
+        "dyadic_passed": true
+      },
+      {
+        "n": 7,
+        "t_count": 19,
+        "factors_sha256": "226c63e4aae45295276f15080befe1497f2f3171294c7cccdc1dfeda91f13dae",
+        "oracle2_mode": "exhaustive",
+        "dyadic_passed": true
+      },
+      {
+        "n": 8,
+        "t_count": 21,
+        "factors_sha256": "661f065a3bb158a6699ddab5b20444c7db9467c2cefcbf3857590484b941f91d",
+        "oracle2_mode": "exhaustive",
+        "dyadic_passed": null
+      },
+      {
+        "n": 9,
+        "t_count": 23,
+        "factors_sha256": "f28e13214312a7a6a5139a1d0c59e933328ac61c10bea0201a6d67d71ef33fd3",
+        "oracle2_mode": "exhaustive",
+        "dyadic_passed": null
+      },
+      {
+        "n": 10,
+        "t_count": 25,
+        "factors_sha256": "308cb5949cb0ba33cb46c511c2a424adfd6d607707c85dd8ae1c5ddff24639e0",
+        "oracle2_mode": "exhaustive",
+        "dyadic_passed": null
+      },
+      {
+        "n": 11,
+        "t_count": 27,
+        "factors_sha256": "daac85e4eafceb43e0f730745609aa0ddca6ddc2a44695c6c904ee3bd995737b",
+        "oracle2_mode": "exhaustive",
+        "dyadic_passed": null
+      },
+      {
+        "n": 12,
+        "t_count": 29,
+        "factors_sha256": "357beb75c21a251a550939bb4f7c2f72491dbe139a381d766575f7ffeca4525a",
+        "oracle2_mode": "exhaustive",
+        "dyadic_passed": null
+      },
+      {
+        "n": 13,
+        "t_count": 31,
+        "factors_sha256": "8b44dfc3dd51f4861b71710cead202086efa25c56037a66fdb96d0315de21777",
+        "oracle2_mode": "exhaustive",
+        "dyadic_passed": null
+      },
+      {
+        "n": 14,
+        "t_count": 33,
+        "factors_sha256": "071384cc5558b720b91f7b15f3f0448bc3529766a0945794bbe8aa21ee5f06b5",
+        "oracle2_mode": "exhaustive",
+        "dyadic_passed": null
+      },
+      {
+        "n": 15,
+        "t_count": 35,
+        "factors_sha256": "186cc3d0e20633024f6886d13b0002e451dec4e01b4148146d62b00ff9f787fb",
+        "oracle2_mode": "exhaustive",
+        "dyadic_passed": null
+      },
+      {
+        "n": 16,
+        "t_count": 37,
+        "factors_sha256": "035e51d7dec834743ed9fab79e3734631dc06a6f2eba180c87a7678a89546e9c",
+        "oracle2_mode": "exhaustive",
+        "dyadic_passed": null
+      },
+      {
+        "n": 17,
+        "t_count": 39,
+        "factors_sha256": "aa28c53d9c7e15b5c8057ebbfcd92c87639249f9744c4da733a14f22cc5d78d6",
+        "oracle2_mode": "seeded_trials",
+        "dyadic_passed": null
+      },
+      {
+        "n": 18,
+        "t_count": 41,
+        "factors_sha256": "b8c96571060ad7308f2c177a6c25d7ca3ffde46cc94f793ea3e99b5a589de89a",
+        "oracle2_mode": "seeded_trials",
+        "dyadic_passed": null
+      },
+      {
+        "n": 19,
+        "t_count": 43,
+        "factors_sha256": "8ede4f32804e46fbcaecd290c340d926b8db7034378a1fcf5f153800238cbe03",
+        "oracle2_mode": "seeded_trials",
+        "dyadic_passed": null
+      },
+      {
+        "n": 20,
+        "t_count": 45,
+        "factors_sha256": "f506b9f2fb9438e59dae37ea4d512b22ae31fdf2650ebe4c76748b83381dbd4e",
+        "oracle2_mode": "seeded_trials",
+        "dyadic_passed": null
+      },
+      {
+        "n": 21,
+        "t_count": 47,
+        "factors_sha256": "ae8e33324534f2de5e4f3109bbb1d58cc8caa154328410d4643be7784788f4d3",
+        "oracle2_mode": "seeded_trials",
+        "dyadic_passed": null
+      },
+      {
+        "n": 22,
+        "t_count": 49,
+        "factors_sha256": "faf9e3e84bd3f15058d3da107ac797961c914bfd111354313c679f758174227b",
+        "oracle2_mode": "seeded_trials",
+        "dyadic_passed": null
+      },
+      {
+        "n": 23,
+        "t_count": 51,
+        "factors_sha256": "20e6fab6102169aefc9617dee991b1f7149234a1c13aca122261aefd34d21e3b",
+        "oracle2_mode": "seeded_trials",
+        "dyadic_passed": null
+      },
+      {
+        "n": 24,
+        "t_count": 53,
+        "factors_sha256": "62bbbbf846bac1534bc776e6f3c99a16f339c4b5ed83d50c3f1e236c895098b8",
+        "oracle2_mode": "seeded_trials",
+        "dyadic_passed": null
+      },
+      {
+        "n": 25,
+        "t_count": 55,
+        "factors_sha256": "0680df10c5aba12a9dad60cf0e882599ec53716178b60e344dca0a21d12e1bea",
+        "oracle2_mode": "seeded_trials",
+        "dyadic_passed": null
+      },
+      {
+        "n": 26,
+        "t_count": 57,
+        "factors_sha256": "f0bbd1655aed54ada98141f02d86745b47ae004df2e9f6564c00361a76a6240c",
+        "oracle2_mode": "seeded_trials",
+        "dyadic_passed": null
+      },
+      {
+        "n": 27,
+        "t_count": 59,
+        "factors_sha256": "6728a3ec1ce9d7065b89f0d9fd6db295014274175b7a8c0fe2e30dc4443fe843",
+        "oracle2_mode": "seeded_trials",
+        "dyadic_passed": null
+      },
+      {
+        "n": 28,
+        "t_count": 61,
+        "factors_sha256": "08df1e28bf4d20752405e1429de7f502fb783a936c175cbfffb8dce61a0a6d8f",
+        "oracle2_mode": "seeded_trials",
+        "dyadic_passed": null
+      },
+      {
+        "n": 29,
+        "t_count": 63,
+        "factors_sha256": "695e0b54521ddeeab27b03c25f9e1efb3224784a44844f1a729997b98c33af0d",
+        "oracle2_mode": "seeded_trials",
+        "dyadic_passed": null
+      },
+      {
+        "n": 30,
+        "t_count": 65,
+        "factors_sha256": "b26da1a5a0164065b6d32517933fb12b85e133ad7f81bd412b0395a23a2061af",
+        "oracle2_mode": "seeded_trials",
+        "dyadic_passed": null
+      }
+    ]
+  },
+  "theorem1b_cycle_exhaustive": [
+    {
+      "n": 6,
+      "isotropy_floor": 13,
+      "universal_thm1_lb": 15,
+      "excluded_r_exhaust": 15,
+      "exact_t_star": 17,
+      "symmetry": "D_6 (order 12, half_first=1)",
+      "stabilizer_chain": [
+        [
+          1,
+          6,
+          12
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "order_pairs_count": 6,
+      "total_nodes": 52,
+      "nodes_per_level": [
+        1,
+        2,
+        5,
+        16,
+        28,
+        0,
+        0
+      ],
+      "elapsed_ms": 51,
+      "positive_replay": 2,
+      "witness_factors": [
+        2,
+        3,
+        4,
+        6,
+        9,
+        13,
+        14,
+        19,
+        27,
+        28,
+        29,
+        39,
+        46,
+        55,
+        60,
+        61,
+        63
+      ],
+      "witness_sha256": "4c329918822b10dd2672ae0663598786e0b8208ed27202d7dfbbfc8e17a8817c"
+    },
+    {
+      "n": 7,
+      "isotropy_floor": 15,
+      "universal_thm1_lb": 17,
+      "excluded_r_exhaust": 17,
+      "exact_t_star": 19,
+      "symmetry": "D_7 (order 14, half_first=1)",
+      "stabilizer_chain": [
+        [
+          1,
+          7,
+          14
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "order_pairs_count": 7,
+      "total_nodes": 136,
+      "nodes_per_level": [
+        1,
+        2,
+        12,
+        32,
+        49,
+        40,
+        0,
+        0
+      ],
+      "elapsed_ms": 52,
+      "positive_replay": 2,
+      "witness_factors": [
+        2,
+        3,
+        4,
+        6,
+        9,
+        13,
+        19,
+        27,
+        30,
+        39,
+        55,
+        60,
+        61,
+        79,
+        94,
+        111,
+        124,
+        125,
+        127
+      ],
+      "witness_sha256": "226c63e4aae45295276f15080befe1497f2f3171294c7cccdc1dfeda91f13dae"
+    },
+    {
+      "n": 8,
+      "isotropy_floor": 17,
+      "universal_thm1_lb": 19,
+      "excluded_r_exhaust": 19,
+      "exact_t_star": 21,
+      "symmetry": "D_8 (order 16, half_first=1)",
+      "stabilizer_chain": [
+        [
+          1,
+          8,
+          16
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "order_pairs_count": 8,
+      "total_nodes": 2076,
+      "nodes_per_level": [
+        1,
+        3,
+        21,
+        126,
+        815,
+        1072,
+        38,
+        0,
+        0
+      ],
+      "elapsed_ms": 52,
+      "positive_replay": 2,
+      "witness_factors": [
+        2,
+        3,
+        4,
+        6,
+        9,
+        13,
+        19,
+        27,
+        39,
+        55,
+        62,
+        79,
+        111,
+        124,
+        125,
+        159,
+        190,
+        223,
+        252,
+        253,
+        255
+      ],
+      "witness_sha256": "661f065a3bb158a6699ddab5b20444c7db9467c2cefcbf3857590484b941f91d"
+    },
+    {
+      "n": 9,
+      "isotropy_floor": 19,
+      "universal_thm1_lb": 21,
+      "excluded_r_exhaust": 21,
+      "exact_t_star": 23,
+      "symmetry": "D_9 (order 18, half_first=1)",
+      "stabilizer_chain": [
+        [
+          1,
+          9,
+          18
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "order_pairs_count": 9,
+      "total_nodes": 16118,
+      "nodes_per_level": [
+        1,
+        3,
+        34,
+        356,
+        7807,
+        7768,
+        121,
+        28,
+        0,
+        0
+      ],
+      "elapsed_ms": 53,
+      "positive_replay": 2,
+      "witness_factors": [
+        2,
+        3,
+        4,
+        6,
+        9,
+        13,
+        19,
+        27,
+        39,
+        55,
+        79,
+        111,
+        126,
+        159,
+        223,
+        252,
+        253,
+        319,
+        382,
+        447,
+        508,
+        509,
+        511
+      ],
+      "witness_sha256": "f28e13214312a7a6a5139a1d0c59e933328ac61c10bea0201a6d67d71ef33fd3"
+    },
+    {
+      "n": 10,
+      "isotropy_floor": 21,
+      "universal_thm1_lb": 23,
+      "excluded_r_exhaust": 23,
+      "exact_t_star": 25,
+      "symmetry": "D_10 (order 20, half_first=1)",
+      "stabilizer_chain": [
+        [
+          1,
+          10,
+          20
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "order_pairs_count": 10,
+      "total_nodes": 398318,
+      "nodes_per_level": [
+        1,
+        4,
+        50,
+        825,
+        42436,
+        324995,
+        29947,
+        28,
+        32,
+        0,
+        0
+      ],
+      "elapsed_ms": 202,
+      "positive_replay": 2,
+      "witness_factors": [
+        2,
+        3,
+        4,
+        6,
+        9,
+        13,
+        19,
+        27,
+        39,
+        55,
+        79,
+        111,
+        159,
+        223,
+        254,
+        319,
+        447,
+        508,
+        509,
+        639,
+        766,
+        895,
+        1020,
+        1021,
+        1023
+      ],
+      "witness_sha256": "308cb5949cb0ba33cb46c511c2a424adfd6d607707c85dd8ae1c5ddff24639e0"
+    },
+    {
+      "n": 11,
+      "isotropy_floor": 23,
+      "universal_thm1_lb": 25,
+      "excluded_r_exhaust": 25,
+      "exact_t_star": 27,
+      "symmetry": "D_11 (order 22, half_first=1)",
+      "stabilizer_chain": [
+        [
+          1,
+          11,
+          22
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "order_pairs_count": 11,
+      "total_nodes": 17282418,
+      "nodes_per_level": [
+        1,
+        4,
+        70,
+        1660,
+        165929,
+        5048884,
+        12036030,
+        29772,
+        32,
+        36,
+        0,
+        0
+      ],
+      "elapsed_ms": 7521,
+      "positive_replay": 2,
+      "witness_factors": [
+        2,
+        3,
+        4,
+        6,
+        9,
+        13,
+        19,
+        27,
+        39,
+        55,
+        79,
+        111,
+        159,
+        223,
+        319,
+        447,
+        510,
+        639,
+        895,
+        1020,
+        1021,
+        1279,
+        1534,
+        1791,
+        2044,
+        2045,
+        2047
+      ],
+      "witness_sha256": "daac85e4eafceb43e0f730745609aa0ddca6ddc2a44695c6c904ee3bd995737b"
+    }
+  ],
+  "theorem2_nilpotent_all_d_lb": {
+    "statement": "For every d >= 2, T*(F_2[t]/(t^d)) >= 6d + 3 via the Support-Shortening Lemma, dual cross-term elimination on Z(a_{d-1})/<a_{d-1}>, the determinant-1 shear tau(a,b,c)=(a,a+b,c), and disjoint weight-4 sum contradiction 8 not in {4, 6d-2}.",
+    "verified_range": [
+      2,
+      10
+    ],
+    "checks": [
+      {
+        "d": 2,
+        "n": 6,
+        "isotropy_floor": 13,
+        "proved_lower_bound": 15,
+        "algebra_dim": 3,
+        "disjoint_sum_weight": 8,
+        "complement_weight": 6,
+        "required_weight_set": [
+          4,
+          10
+        ],
+        "verified": true
+      },
+      {
+        "d": 3,
+        "n": 9,
+        "isotropy_floor": 19,
+        "proved_lower_bound": 21,
+        "algebra_dim": 4,
+        "disjoint_sum_weight": 8,
+        "complement_weight": 12,
+        "required_weight_set": [
+          4,
+          16
+        ],
+        "verified": true
+      },
+      {
+        "d": 4,
+        "n": 12,
+        "isotropy_floor": 25,
+        "proved_lower_bound": 27,
+        "algebra_dim": 5,
+        "disjoint_sum_weight": 8,
+        "complement_weight": 18,
+        "required_weight_set": [
+          4,
+          22
+        ],
+        "verified": true
+      },
+      {
+        "d": 5,
+        "n": 15,
+        "isotropy_floor": 31,
+        "proved_lower_bound": 33,
+        "algebra_dim": 6,
+        "disjoint_sum_weight": 8,
+        "complement_weight": 24,
+        "required_weight_set": [
+          4,
+          28
+        ],
+        "verified": true
+      },
+      {
+        "d": 6,
+        "n": 18,
+        "isotropy_floor": 37,
+        "proved_lower_bound": 39,
+        "algebra_dim": 7,
+        "disjoint_sum_weight": 8,
+        "complement_weight": 30,
+        "required_weight_set": [
+          4,
+          34
+        ],
+        "verified": true
+      },
+      {
+        "d": 7,
+        "n": 21,
+        "isotropy_floor": 43,
+        "proved_lower_bound": 45,
+        "algebra_dim": 8,
+        "disjoint_sum_weight": 8,
+        "complement_weight": 36,
+        "required_weight_set": [
+          4,
+          40
+        ],
+        "verified": true
+      },
+      {
+        "d": 8,
+        "n": 24,
+        "isotropy_floor": 49,
+        "proved_lower_bound": 51,
+        "algebra_dim": 9,
+        "disjoint_sum_weight": 8,
+        "complement_weight": 42,
+        "required_weight_set": [
+          4,
+          46
+        ],
+        "verified": true
+      },
+      {
+        "d": 9,
+        "n": 27,
+        "isotropy_floor": 55,
+        "proved_lower_bound": 57,
+        "algebra_dim": 10,
+        "disjoint_sum_weight": 8,
+        "complement_weight": 48,
+        "required_weight_set": [
+          4,
+          52
+        ],
+        "verified": true
+      },
+      {
+        "d": 10,
+        "n": 30,
+        "isotropy_floor": 61,
+        "proved_lower_bound": 63,
+        "algebra_dim": 11,
+        "disjoint_sum_weight": 8,
+        "complement_weight": 54,
+        "required_weight_set": [
+          4,
+          58
+        ],
+        "verified": true
+      }
+    ],
+    "corollary_d2_exact_t_star": {
+      "algebra": "F_2[e]/(e^2)",
+      "n": 6,
+      "isotropy_floor": 13,
+      "proved_lower_bound": 15,
+      "exact_t_star": 15,
+      "factors": [
+        2,
+        5,
+        6,
+        8,
+        9,
+        17,
+        18,
+        20,
+        22,
+        24,
+        25,
+        32,
+        33,
+        36,
+        37
+      ],
+      "factors_sha256": "9dc78283bebada2a30d529eaf76e7ae08988965e8620eba4fb91adaa8aa0b344",
+      "oracle1_c_ubsan_checked_triples": 56,
+      "oracle2_mode": "exhaustive",
+      "oracle2_points_checked": 64,
+      "dyadic_checked": true,
+      "dyadic_passed": true
+    }
+  }
+}
