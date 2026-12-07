@@ -1,0 +1,116 @@
+{
+  "schema": "qmaxcut_swap_l2_prior_art_pin_v1",
+  "observed_utc": "2026-12-04T20:36:00Z",
+  "target_open_question": {
+    "source": "Bene Watts, Chowdhury, Epperly, Helton, Klep, Quantum 8, 1352 (2024)",
+    "arxiv": "2307.15661v3",
+    "doi": "10.22331/q-2024-05-22-1352",
+    "reference_in_paper": "Section 4.3.4, Proposition 4.14 and following open question (normalization in Definition 2.1, Eq. (2.13)-(2.14), and Proposition 2.3): 'For n <= 8 the 2nd relaxed value of an n vertex Quantum Max Cut Hamiltonian with uniform edge weights is up to the tolerance of 10^-7 equal to the max eigenvalue of that Hamiltonian. It would be interesting to find the smallest graph on which the second relaxation is not exact.'",
+    "hamiltonian_convention_in_paper": "H_G = sum_{(i,j) in E(G)} (I - X_i X_j - Y_i Y_j - Z_i Z_j) = sum_{(i,j) in E(G)} 2 (I - SWAP_{ij}) = 4 sum_{(i,j) in E(G)} P^-_{ij}"
+  },
+  "credited_prior_art": [
+    {
+      "id": "bene_watts_2024_quantum_1352",
+      "authors": [
+        "Adam Bene Watts",
+        "Anirban Chowdhury",
+        "Aidan Epperly",
+        "J. William Helton",
+        "Igor Klep"
+      ],
+      "title": "Relaxations and Exact Solutions to Quantum Max Cut via the Algebraic Structure of Swap Operators",
+      "venue": "Quantum 8, 1352 (2024)",
+      "arxiv": "2307.15661v3",
+      "doi": "10.22331/q-2024-05-22-1352",
+      "published": "2024-05-22",
+      "scope": "Introduces the swap-operator algebra A_n = C[S_n]/I_n and its ncSoS hierarchy (Algorithm 1); numerically checks L_2^swap(G) exactness for all unweighted graphs with n <= 8 (Proposition 4.14) and asks for the smallest non-exact graph."
+    },
+    {
+      "id": "he_2026_zenodo_24699474",
+      "authors": [
+        "Zixuan He"
+      ],
+      "title": "Exact linear-degree obstruction for odd complete-graph Pauli sum of squares",
+      "venue": "Zenodo v1.0",
+      "doi": "10.5281/zenodo.24699474",
+      "concept_doi": "10.5281/zenodo.24699473",
+      "published": "2026-12-01",
+      "scope": "Proves that on odd complete graphs K_{2k+1} (n >= 3), the Pauli moment/SoS hierarchy without added total-spin constraints first becomes exact at level l = (n+1)/2, with exact gap 3/8 in singlet-projector units (= 3/2 in Bene Watts et al. units) for all 1 <= l <= (n-1)/2. Substituting each swap S_{ij} = (I + X_i X_j + Y_i Y_j + Z_i Z_j)/2 sends the level-2 swap test into Pauli level 4, yielding the lower bound L_2^swap(K_9) >= 99/2; combining with the exact degree-1 swap-SOS upper certificate [n(n+2)/2]I - H_{K_n} = [2/(n+2)] sum_i (sum_{j!=i} S_{ij} - ((n-4)/2)I)^2 establishes sharp equality L_2^swap(K_9) = 99/2 (and L_2^swap(K_8) = 40). Explicitly limited to odd complete graphs K_{2k+1}; does NOT cover non-complete 9-vertex graphs."
+    },
+    {
+      "id": "he_2026_zenodo_24699478",
+      "authors": [
+        "Zixuan He"
+      ],
+      "title": "An exact first-level projector certificate for the six-cycle quantum Max Cut",
+      "venue": "Zenodo v1.0",
+      "doi": "10.5281/zenodo.24699478",
+      "published": "2026-12-01",
+      "scope": "Exact level-1 NPA projector SoS certificate for C_6 (m = (5 + sqrt(13))/2 in singlet-projector units). Does not address level-2 swap-hierarchy non-exactness."
+    },
+    {
+      "id": "takahashi_2023_su2_hierarchy",
+      "authors": [
+        "Jun Takahashi",
+        "Chaithanya Rayudu",
+        "Cunlu Zhou",
+        "Robbie King",
+        "Kevin Thompson",
+        "Ojas Parekh"
+      ],
+      "title": "An SU(2)-symmetric Semidefinite Programming Hierarchy for Quantum Max Cut",
+      "arxiv": "2307.15688v3",
+      "published": "2023-07-28",
+      "updated": "2026-04-09",
+      "scope": "Parallel SU(2)-symmetric SDP hierarchy for Quantum Max Cut; does not establish non-complete n=9 or n=10 level-2 swap-hierarchy non-exactness certificates."
+    },
+    {
+      "id": "klep_2026_qudit_swap",
+      "authors": [
+        "Igor Klep",
+        "Tea Strekelj",
+        "Jurij Volcic"
+      ],
+      "title": "Quantum Max d-Cut via qudit swap operators",
+      "venue": "Quantum 10, 2203 (2026)",
+      "arxiv": "2503.20942v5",
+      "doi": "10.22331/q-2026-09-03-2203",
+      "published": "2026-09-03",
+      "scope": "Extends the swap-operator algebra and hierarchy to qudits (local dimension d); exact solutions for complete bipartite graphs and isotypic-component refinements. Does not establish non-complete qubit level-2 non-exactness at n=9 or n=10."
+    },
+    {
+      "id": "strekelj_2025_tripartite",
+      "authors": [
+        "Tea Strekelj"
+      ],
+      "title": "Quantum Max Cut for complete tripartite graphs",
+      "arxiv": "2512.03740v1",
+      "published": "2025-12-03",
+      "scope": "Exact QMC maximum eigenvalues for complete tripartite graphs for local dimensions d <= 3."
+    }
+  ],
+  "live_queries_checked_through_2026_12_04": [
+    {
+      "source": "arXiv API",
+      "query": "all:\"Quantum Max Cut\" OR all:\"Quantum MaxCut\" AND all:swap (sorted by submittedDate desc, top 15)",
+      "latest_entry": "2610.03670v1 (2026-10-02)",
+      "non_complete_n9_n10_swap_l2_counterexamples_found": false
+    },
+    {
+      "source": "arXiv API",
+      "query": "all:\"Quantum Max Cut\" AND (all:Lasserre OR all:hierarchy OR all:SoS) (sorted by submittedDate desc, top 15)",
+      "latest_entry": "2503.20942v5 (2025-03-26 / updated 2026-09-02)",
+      "non_complete_n9_n10_swap_l2_counterexamples_found": false
+    },
+    {
+      "source": "Zenodo API",
+      "query": "\"Quantum Max Cut\" OR \"Quantum MaxCut\" OR \"swap hierarchy\" (sorted by mostrecent, top 20)",
+      "latest_entries": [
+        "zenodo.24699478 (2026-12-01, Zixuan He, C_6 level-1)",
+        "zenodo.24699474 (2026-12-01, Zixuan He, odd complete K_{2k+1})"
+      ],
+      "non_complete_n9_n10_swap_l2_counterexamples_found": false
+    }
+  ],
+  "novelty_boundary": "Z. He (2026-12-01, Zenodo 10.5281/zenodo.24699474) established the odd complete-graph Pauli hierarchy obstruction on K_{2k+1} (yielding the level-2 swap lower bound L_2^swap(K_9) >= 99/2 via degree-2 Pauli substitution; paired with our exact degree-1 swap-SOS upper certificate this gives sharp equality L_2^swap(K_9) = 99/2 and L_2^swap(K_8) = 40). This work explicitly credits Bene Watts et al. (2024) and Z. He (2026), and establishes strictly new, 100% zero-float exact rational LDL^T non-exactness certificates strictly outside the odd complete-graph family: eight directly certified non-complete 9-vertex graphs spanning every edge count from 35 down to 30 edges (K_9 - e, K_9 - 2K_2, K_9 - 3K_2, K_9 - K_3, K_9 - (K_3 + K_2), K_9 - 4K_2, K_9 - (K_3 + 2K_2), and K_9 - 2K_3 at 30 edges), extending via exact edge-deletion monotonicity to 13 provably non-exact non-complete 9-vertex graphs with lambda_max = 48 and unconditionally proving e_min(9; lambda_max = 48) <= 30. Completeness of the 13-graph family and equality e_min(9; lambda_max = 48) = 30 remain open pending exact degree-2 swap-SOS upper certificates on the five boundary complements."
+}
