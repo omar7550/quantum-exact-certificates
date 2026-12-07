@@ -1,0 +1,116 @@
+{
+  "schema": "qmaxcut_swap_l2_phase2_prior_art_pin_v1",
+  "observed_utc": "2026-12-07T17:34:00Z",
+  "target_open_questions_closed": [
+    "Complete exact classification of all 9-vertex graphs with lambda_max(H_G) = 48 that fail Level-2 of the Bene Watts et al. (2024) swap-operator ncSoS hierarchy.",
+    "Exact unconditional equality e_min(9; lambda_max = 48) = 30 (improving Q21's upper bound <= 30) and global inclusion-minimality of the three 30-32 edge witnesses {K_9 - 2K_3, K_9 - (K_3 + 2K_2), K_9 - 4K_2}.",
+    "Combinatorial sharpening of the minimal forbidden complement antichain from 5 conjectured graphs to the exact 4-element antichain F_min = {K_{1,3}, P_4, 3K_2 + P_3, 2P_3 + K_2} (proving 3P_3 is strictly redundant since 2P_3 + K_2 subseteq 3P_3), with 100% zero-float exact rational degree-2 swap-SOS upper certificates for all four maximal boundary graphs.",
+    "Exploratory Phase 2 numerical Clarabel screening across 36 recorded graphs spanning n = 8 (7 graphs), sparse/regular n = 9 outside the 14-graph family (12 graphs), and connected sparse/regular/near-complete n = 10 graphs (17 graphs)."
+  ],
+  "credited_prior_art": [
+    {
+      "id": "bene_watts_2024_quantum_1352",
+      "authors": [
+        "Adam Bene Watts",
+        "Anirban Chowdhury",
+        "Aidan Epperly",
+        "J. William Helton",
+        "Igor Klep"
+      ],
+      "title": "Relaxations and Exact Solutions to Quantum Max Cut via the Algebraic Structure of Swap Operators",
+      "venue": "Quantum 8, 1352 (2024)",
+      "arxiv": "2307.15661v3",
+      "doi": "10.22331/q-2024-05-22-1352",
+      "published": "2024-05-22",
+      "scope": "Introduces the swap-operator algebra A_n = C[S_n]/I_n and its ncSoS hierarchy; reports numerical exactness of L_2^{swap}(G) for all unweighted graphs with n <= 8 (Proposition 4.14) and asks for the smallest non-exact graph."
+    },
+    {
+      "id": "he_2026_zenodo_24699474",
+      "authors": [
+        "Zixuan He"
+      ],
+      "title": "Exact linear-degree obstruction for odd complete-graph Pauli sum of squares",
+      "venue": "Zenodo v1.0",
+      "doi": "10.5281/zenodo.24699474",
+      "concept_doi": "10.5281/zenodo.24699473",
+      "published": "2026-12-01",
+      "scope": "Proves the odd complete-graph Pauli SoS obstruction on K_{2k+1} (n >= 3), giving L_2^{swap}(K_9) >= 99/2 (exact gap 3/8 in singlet-projector units = 3/2 in Bene Watts et al. units). Explicitly limited to odd complete graphs K_{2k+1}."
+    },
+    {
+      "id": "omar_2026_q21_qmaxcut_swap_l2_sparse",
+      "authors": [
+        "Omar"
+      ],
+      "title": "Exact Rational Level-2 Swap-Hierarchy Non-Exactness on Non-Complete 9-Vertex Graphs (Q21)",
+      "venue": "GitHub",
+      "repo": "omar7550/qmaxcut-swap-level2-sparse",
+      "published": "2026-12-04",
+      "scope": "Certifies 8 non-complete 9-vertex graphs down to 30 edges (K_9 - 2K_3) via exact rational LDL^T moment matrices, proving via spanning-supergraph monotonicity that all 13 non-complete graphs whose complements are nonempty subgraphs of {2K_3, K_3 + 2K_2, 4K_2} have lambda_max(H_G) = 48 < L_2^{swap}(G) and e_min(9; lambda_max = 48) <= 30. Explicitly leaves open completeness of the 13-graph family, exact equality e_min = 30, global inclusion-minimality, and exact degree-2 swap-SOS upper certificates on the boundary complements and 29-edge deletions."
+    },
+    {
+      "id": "takahashi_2023_su2_hierarchy",
+      "authors": [
+        "Jun Takahashi",
+        "Chaithanya Rayudu",
+        "Cunlu Zhou",
+        "Robbie King",
+        "Kevin Thompson",
+        "Ojas Parekh"
+      ],
+      "title": "An SU(2)-symmetric Semidefinite Programming Hierarchy for Quantum Max Cut",
+      "venue": "arXiv",
+      "arxiv": "2307.15688v3",
+      "published": "2023-07-28",
+      "updated": "2026-04-09",
+      "scope": "SU(2)-symmetric SDP hierarchy for Quantum Max Cut; does not establish exact n=9 swap-level-2 classification or degree-2 swap-SOS certificates."
+    },
+    {
+      "id": "klep_2026_qudit_swap",
+      "authors": [
+        "Igor Klep",
+        "Tea Strekelj",
+        "Jurij Volcic"
+      ],
+      "title": "Quantum Max d-Cut via qudit swap operators",
+      "venue": "Quantum 10, 2203 (2026)",
+      "arxiv": "2503.20942v5",
+      "doi": "10.22331/q-2026-09-03-2203",
+      "published": "2026-09-03",
+      "scope": "Extends the swap-operator algebra and hierarchy to qudits (local dimension d); exact solutions for complete bipartite graphs."
+    },
+    {
+      "id": "strekelj_2025_tripartite",
+      "authors": [
+        "Tea Strekelj"
+      ],
+      "title": "Quantum Max Cut for complete tripartite graphs",
+      "venue": "arXiv",
+      "arxiv": "2512.03740v1",
+      "published": "2025-12-03",
+      "scope": "Exact QMC maximum eigenvalues for complete tripartite graphs for local dimensions d <= 3."
+    }
+  ],
+  "live_queries_checked_through_2026_12_07": [
+    {
+      "source": "arXiv API",
+      "query": "all:\"Quantum Max Cut\" OR all:\"Quantum MaxCut\" AND all:swap (submittedDate desc)",
+      "latest_entry": "2610.03670v1 (2026-10-02)",
+      "competing_n9_classification_or_sos_found": false
+    },
+    {
+      "source": "arXiv API",
+      "query": "all:\"Quantum Max Cut\" AND (all:Lasserre OR all:hierarchy OR all:SoS) (submittedDate desc)",
+      "latest_entry": "2503.20942v5 (updated 2026-09-02)",
+      "competing_n9_classification_or_sos_found": false
+    },
+    {
+      "source": "Zenodo API",
+      "query": "\"Quantum Max Cut\" OR \"Quantum MaxCut\" OR \"swap hierarchy\" (mostrecent)",
+      "latest_entries": [
+        "10.5281/zenodo.24699478 (2026-12-01, Zixuan He, C_6 level-1)",
+        "10.5281/zenodo.24699474 (2026-12-01, Zixuan He, odd complete K_{2k+1})"
+      ],
+      "competing_n9_classification_or_sos_found": false
+    }
+  ]
+}
