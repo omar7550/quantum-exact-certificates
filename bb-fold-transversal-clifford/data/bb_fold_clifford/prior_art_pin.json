@@ -1,0 +1,439 @@
+{
+  "schema": "qc-lab/bb-fold-clifford-prior-art/v1",
+  "track": "qc-bb-fold-transversal-clifford-frontier",
+  "sources": [
+    {
+      "id": "bravyi_nature_2024",
+      "arxiv": "2308.07915v2",
+      "title": "High-threshold and low-overhead fault-tolerant quantum memory",
+      "authors": [
+        "Sergey Bravyi",
+        "Andrew W. Cross",
+        "Jay M. Gambetta",
+        "Dmitri Maslov",
+        "Patrick Rall",
+        "Theodore J. Yoder"
+      ],
+      "venue": "Nature 627, 778-782 (2024)",
+      "published_date": "2023-08-15",
+      "updated_date": "2024-02-21",
+      "verified_from": "arXiv e-print arXiv_v2.tex Table 1 & Table 3",
+      "table3_codes": [
+        {
+          "name": "IBM_72",
+          "n": 72,
+          "k": 12,
+          "d": 6,
+          "d_exact": true,
+          "ell": 6,
+          "m": 6,
+          "A": "x^3 + y + y^2",
+          "B": "y^3 + x + x^2",
+          "weight": 6,
+          "symmetric_swap": true,
+          "certified_in_track": true
+        },
+        {
+          "name": "IBM_90",
+          "n": 90,
+          "k": 8,
+          "d": 10,
+          "d_exact": true,
+          "ell": 15,
+          "m": 3,
+          "A": "x^9 + y + y^2",
+          "B": "1 + x^2 + x^7",
+          "weight": 6,
+          "symmetric_swap": false,
+          "certified_in_track": true
+        },
+        {
+          "name": "IBM_108",
+          "n": 108,
+          "k": 8,
+          "d": 10,
+          "d_exact": true,
+          "ell": 9,
+          "m": 6,
+          "A": "x^3 + y + y^2",
+          "B": "y^3 + x + x^2",
+          "weight": 6,
+          "symmetric_swap": false,
+          "certified_in_track": true
+        },
+        {
+          "name": "IBM_144_Gross",
+          "n": 144,
+          "k": 12,
+          "d": 12,
+          "d_exact": true,
+          "ell": 12,
+          "m": 6,
+          "A": "x^3 + y + y^2",
+          "B": "y^3 + x + x^2",
+          "weight": 6,
+          "symmetric_swap": false,
+          "certified_in_track": true
+        },
+        {
+          "name": "IBM_288",
+          "n": 288,
+          "k": 12,
+          "d": 18,
+          "d_exact": true,
+          "ell": 12,
+          "m": 12,
+          "A": "x^3 + y^2 + y^7",
+          "B": "y^3 + x + x^2",
+          "weight": 6,
+          "symmetric_swap": false,
+          "certified_in_track": false,
+          "ceiling_note": "Above our n <= 210 dual-prover exact-distance certification window."
+        },
+        {
+          "name": "IBM_360",
+          "n": 360,
+          "k": 12,
+          "d_ub": 24,
+          "d_exact": false,
+          "ell": 30,
+          "m": 6,
+          "A": "x^9 + y + y^2",
+          "B": "y^3 + x^25 + x^26",
+          "weight": 6,
+          "symmetric_swap": false,
+          "certified_in_track": false
+        },
+        {
+          "name": "IBM_756",
+          "n": 756,
+          "k": 16,
+          "d_ub": 34,
+          "d_exact": false,
+          "ell": 21,
+          "m": 18,
+          "A": "x^3 + y^10 + y^17",
+          "B": "y^5 + x^3 + x^19",
+          "weight": 6,
+          "symmetric_swap": false,
+          "certified_in_track": false
+        }
+      ]
+    },
+    {
+      "id": "breuckmann_burton_2024",
+      "arxiv": "2202.06647v3",
+      "title": "Fold-Transversal Clifford Gates for Quantum Codes",
+      "authors": [
+        "Nikolas P. Breuckmann",
+        "Simon Burton"
+      ],
+      "venue": "Quantum 8, 1372 (2024)",
+      "published_date": "2022-02-14",
+      "updated_date": "2024-06-10",
+      "verified_from": "arXiv e-print main.tex Theorem 6 & Theorem thm:S_type_gate",
+      "key_theorems": {
+        "hadamard_theorem": "Given a ZX-duality tau for a CSS code, H_tau = H^(x n) P_tau is a logical Clifford gate.",
+        "phase_theorem": "Theorem thm:S_type_gate requires tau^2 = id, even |Fix(tau)|, (a) even |supp(x) cap Fix(tau)| for every X-check x, and (b) even number of 2-element orbits in every X-check x to obtain zero-Pauli-frame S_tau.",
+        "pauli_frame_generalization": "When a depth-1 single-qubit Pauli Z(u) frame correction is permitted, condition (a) alone is necessary and sufficient for EVERY CSS code, because commutativity H_X H_Z^T = 0 forces the sign vector c(x) into im(H_X) automatically. In particular, every fixed-point-free ZX-duality involution tau_0 * t on EVERY BB/2BGA code (even non-symmetric) yields an exact full-rank depth-1 logical CZ gate Z(u_t) U_CZ(tau_0 * t)."
+      }
+    },
+    {
+      "id": "eberhardt_steffan_2024",
+      "arxiv": "2407.03973v1",
+      "title": "Logical Operators and Fold-Transversal Gates of Bivariate Bicycle Codes",
+      "authors": [
+        "Jens Niklas Eberhardt",
+        "Vincent Steffan"
+      ],
+      "venue": "arXiv:2407.03973v1 (2024)",
+      "published_date": "2024-07-04",
+      "updated_date": "2024-07-04",
+      "verified_from": "arXiv e-print tableofcodes.tex, examples.tex, bbcodes.tex, groupalgebracodesandgates.tex",
+      "table1_codes": [
+        {
+          "name": "IBM_90",
+          "ell": 3,
+          "m": 15,
+          "c": "1 + y + y^5",
+          "d_poly": "y^3 + x + x^2",
+          "n": 90,
+          "k": 8,
+          "d": 10,
+          "weight": 6,
+          "pure": true,
+          "principal": true,
+          "symmetric": false
+        },
+        {
+          "name": "IBM_144",
+          "ell": 6,
+          "m": 12,
+          "c": "x^3 + y + y^2",
+          "d_poly": "y^3 + x + x^2",
+          "n": 144,
+          "k": 12,
+          "d": 12,
+          "weight": 6,
+          "pure": false,
+          "principal": false,
+          "symmetric": false
+        },
+        {
+          "name": "ES_108_K16",
+          "ell": 6,
+          "m": 9,
+          "c": "1 + y + y^2",
+          "d_poly": "y^3 + x^2 + x^4",
+          "n": 108,
+          "k": 16,
+          "d": 6,
+          "weight": 6,
+          "pure": true,
+          "principal": true,
+          "symmetric": false,
+          "tanner_connected": false
+        },
+        {
+          "name": "ES_128_W8",
+          "ell": 8,
+          "m": 8,
+          "c": "x^2 + y + y^3 + y^4",
+          "d_poly": "y^2 + x + x^3 + x^4",
+          "n": 128,
+          "k": 14,
+          "d": 12,
+          "weight": 8,
+          "pure": false,
+          "principal": false,
+          "symmetric": true,
+          "tanner_connected": true
+        },
+        {
+          "name": "ES_162_K4",
+          "ell": 9,
+          "m": 9,
+          "c": "1 + x + y",
+          "d_poly": "x^3 + y + y^2",
+          "n": 162,
+          "k": 4,
+          "d": 16,
+          "weight": 6,
+          "pure": true,
+          "principal": true,
+          "symmetric": false,
+          "tanner_connected": true
+        },
+        {
+          "name": "ES_162_K12",
+          "ell": 9,
+          "m": 9,
+          "c": "1 + x + y^6",
+          "d_poly": "y^3 + x^2 + x^3",
+          "n": 162,
+          "k": 12,
+          "d": 8,
+          "weight": 6,
+          "pure": true,
+          "principal": true,
+          "symmetric": false,
+          "tanner_connected": false
+        },
+        {
+          "name": "ES_162_K24",
+          "ell": 9,
+          "m": 9,
+          "c": "1 + y + y^2",
+          "d_poly": "y^3 + x^3 + x^6",
+          "n": 162,
+          "k": 24,
+          "d": 6,
+          "weight": 6,
+          "pure": true,
+          "principal": true,
+          "symmetric": false,
+          "tanner_connected": false
+        },
+        {
+          "name": "ES_270_K8",
+          "ell": 9,
+          "m": 15,
+          "c": "x^3 + y + y^2",
+          "d_poly": "y^3 + x + x^2",
+          "n": 270,
+          "k": 8,
+          "d": 18,
+          "weight": 6,
+          "pure": true,
+          "principal": true,
+          "symmetric": false
+        },
+        {
+          "name": "ES_98",
+          "ell": 7,
+          "m": 7,
+          "c": "x + y^3 + y^4",
+          "d_poly": "y + x^3 + x^4",
+          "n": 98,
+          "k": 6,
+          "d": 12,
+          "weight": 6,
+          "pure": true,
+          "principal": true,
+          "symmetric": true,
+          "tanner_connected": true,
+          "reported_group": "C_2 x Sp_2(F_8)",
+          "reported_order": 1008,
+          "verified_order": 1008,
+          "note": "Figure captions in v1 have a typo [[98,8,12]]; Table 1, abstract, Section 6.1, and exact GF(2) rank confirm [[98,6,12]] and exact order 1008."
+        },
+        {
+          "name": "ES_162",
+          "ell": 9,
+          "m": 9,
+          "c": "x^3 + y + y^2",
+          "d_poly": "y^3 + x + x^2",
+          "n": 162,
+          "k": 8,
+          "d": 12,
+          "weight": 6,
+          "pure": true,
+          "principal": true,
+          "symmetric": true,
+          "tanner_connected": true,
+          "reported_group": "Sp_2(F_4) x (Sp_2(F_4) rtimes C_2)",
+          "reported_order": 7200,
+          "verified_group": "(S_3 x S_3) x Sp_2(F_4)",
+          "verified_order": 2160,
+          "exact_correction_note": "Direct BFS and exact Schreier-Sims in both H_X=[A|B] and ES Eq.(3) conventions prove |<Swap_x, Swap_y, Swap_omega, H_{tau_0}, CZ_{tau_0 omega}>| = 2160 (NOT 7200), isomorphic to A_5 x (S_3 x S_3) ~= Sp_2(F_4) x (S_3 x S_3), with element order distribution {1:1, 2:255, 3:188, 5:24, 6:852, 10:360, 15:192, 30:288}. On the two 8D invariant subspaces spanning the 16D symplectic space, ker(T_x + T_y) (diagonal x=y) has restricted image order 120 (containing the A_5 factor of order 60 plus a commuting involution from the order-36 factor), while ker(T_x + T_y^{-1}) (x=y^{-1}) has restricted image order 36 (S_3 x S_3, faithful image of the centralizer of the order-60 projection kernel); thus the abstract direct factors do not coincide with the two restricted images."
+        }
+      ]
+    },
+    {
+      "id": "sayginel_automorphisms_2025",
+      "arxiv": "2409.18175v3",
+      "title": "Fault-Tolerant Logical Clifford Gates from Code Automorphisms",
+      "authors": [
+        "Hasan Sayginel",
+        "Stergios Koutsioumpas",
+        "Mark Webster",
+        "Abhishek Rajput",
+        "Dan E Browne"
+      ],
+      "venue": "arXiv:2409.18175v3 (updated 2025-05-09)",
+      "published_date": "2024-09-26",
+      "updated_date": "2025-05-09",
+      "verified_from": "arXiv e-print main.tex Table tab:bb_codes",
+      "table_bb_codes": [
+        {
+          "name": "IBM_72",
+          "aut_G": 864,
+          "aut_IBM": 72,
+          "lambda": 864,
+          "lambda_IBM": 72
+        },
+        {
+          "name": "IBM_90",
+          "aut_G": 360,
+          "aut_IBM": 90,
+          "lambda": 72,
+          "lambda_IBM": null
+        },
+        {
+          "name": "IBM_108",
+          "aut_G": 216,
+          "aut_IBM": 108,
+          "lambda": 36,
+          "lambda_IBM": null
+        },
+        {
+          "name": "IBM_144",
+          "aut_G": 288,
+          "aut_IBM": 144,
+          "lambda": 144,
+          "lambda_IBM": 72
+        },
+        {
+          "name": "IBM_288",
+          "aut_G": 1728,
+          "aut_IBM": 288,
+          "lambda": 432,
+          "lambda_IBM": null
+        },
+        {
+          "name": "IBM_360",
+          "aut_G": 720,
+          "aut_IBM": 360,
+          "lambda": 144,
+          "lambda_IBM": null
+        }
+      ],
+      "note": "Our affine CSS automorphism + H_{tau_0} engine reproduces |Lambda| = 864, 72, 36, 144 exactly on all four certified IBM BB codes without any external graph-isomorphism solver."
+    },
+    {
+      "id": "swaroop_adapters_2025",
+      "arxiv": "2410.03628v4",
+      "title": "Universal adapters between quantum LDPC codes",
+      "authors": [
+        "Esha Swaroop",
+        "Tomas Jochym-O'Connor",
+        "Theodore J. Yoder"
+      ],
+      "venue": "PRX Quantum / arXiv:2410.03628v4 (updated 2025-12-11)",
+      "published_date": "2024-10-04",
+      "updated_date": "2025-12-11",
+      "verified_from": "arXiv e-print prxQ_arxiv_1col.tex Eq. (BB_1)",
+      "bb1_code": {
+        "name": "Swaroop_BB1",
+        "n": 98,
+        "k": 6,
+        "d": 12,
+        "ell": 7,
+        "m": 7,
+        "A": "x^3 + y^3 + y^4",
+        "B": "y^6 + x^2 + x^5",
+        "exact_isomorphism_to_ES_98": "Group automorphism (i, j) -> (3i, 6j) mod 7 maps ES_98 (x + y^3 + y^4, y + x^3 + x^4) identically onto Swaroop BB_1 (x^3 + y^3 + y^4, y^6 + x^2 + x^5)."
+      }
+    },
+    {
+      "id": "quintavalle_partitioning_2023",
+      "arxiv": "2204.10812v3",
+      "title": "Partitioning qubits in hypergraph product codes to implement logical gates",
+      "authors": [
+        "Armanda O. Quintavalle",
+        "Paul Webster",
+        "Michael Vasmer"
+      ],
+      "venue": "Quantum 7, 1153 (2023)",
+      "published_date": "2022-04-22",
+      "updated_date": "2023-10-17"
+    },
+    {
+      "id": "davenport_gb_aut_2026",
+      "arxiv": "2606.05044v1",
+      "title": "Generalized Bicycle Codes as Cyclic Submodules and their Automorphism Structure",
+      "authors": [
+        "AJ Davenport",
+        "John Blue",
+        "Isaac Chuang"
+      ],
+      "venue": "arXiv:2606.05044v1 (2026)",
+      "published_date": "2026-06-03",
+      "updated_date": "2026-06-03"
+    },
+    {
+      "id": "matsuura_full_clifford_2026",
+      "arxiv": "2609.37699v1",
+      "title": "Constant-rate quantum codes with low-weight stabilizers and full logical Clifford actions via transversal and fold-transversal gates",
+      "authors": [
+        "Takaya Matsuura",
+        "Yohji Chin",
+        "Shohei Kiryu",
+        "Kosuke Fukui"
+      ],
+      "venue": "arXiv:2609.37699v1 (2026)",
+      "published_date": "2026-09-29",
+      "updated_date": "2026-09-29"
+    }
+  ]
+}

@@ -1,7 +1,15 @@
 {
   "repository": "omar7550/quantum-exact-certificates",
-  "module_count": 9,
+  "module_count": 10,
   "modules": [
+    {
+      "folder": "bb-fold-transversal-clifford",
+      "previous_repo": "omar7550/qc-lab",
+      "imported_commit": "97836f424eb8aa82cc03a8c8a492190175bcf259",
+      "file_count": 30,
+      "has_verify_sh": true,
+      "has_checksums": true
+    },
     {
       "folder": "coloring-game-quantum-value",
       "previous_repo": "omar7550/coloring-game-quantum-value",
