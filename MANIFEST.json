@@ -11,6 +11,14 @@
       "has_checksums": true
     },
     {
+      "folder": "biased-noise-clifford-qldpc",
+      "previous_repo": "omar7550/qc-lab",
+      "imported_commit": "d815888414031221da2525d854317cc9da689762",
+      "file_count": 137,
+      "has_verify_sh": true,
+      "has_checksums": true
+    },
+    {
       "folder": "coloring-game-quantum-value",
       "previous_repo": "omar7550/coloring-game-quantum-value",
       "imported_commit": "74df1661b9be9e32a8269b6ee94639b221c9b21d",

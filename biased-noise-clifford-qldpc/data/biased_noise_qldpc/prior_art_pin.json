@@ -1,0 +1,270 @@
+{
+  "schema": "qc-lab/biased-noise-clifford-qldpc-prior-art/v1",
+  "sources": [
+    {
+      "arxiv": "2009.07851v3",
+      "authors": [
+        "J. Pablo Bonilla Ataides",
+        "David K. Tuckett",
+        "Stephen D. Bartlett",
+        "Steven T. Flammia",
+        "Benjamin J. Brown"
+      ],
+      "baseline_codes": [
+        {
+          "certified_in_track": true,
+          "d_Z_bias": 12,
+          "d_pauli": 3,
+          "k": 1,
+          "n": 12,
+          "name": "XZZX_Torus_3x4",
+          "w_stab": 4
+        },
+        {
+          "certified_in_track": true,
+          "d_Z_bias": 5,
+          "d_pauli": 5,
+          "k": 1,
+          "n": 25,
+          "name": "XZZX_Torus_5x5",
+          "w_stab": 4
+        },
+        {
+          "certified_in_track": true,
+          "d_Z_bias": 30,
+          "d_pauli": 5,
+          "k": 1,
+          "n": 30,
+          "name": "XZZX_Torus_5x6",
+          "w_stab": 4
+        }
+      ],
+      "id": "bonilla_ataides_natcommun_2021",
+      "published_date": "2020-09-16",
+      "title": "The XZZX Surface Code",
+      "updated_date": "2021-04-19",
+      "venue": "Nature Communications 12, 2172 (2021)",
+      "verified_from": "arXiv API metadata & primary LaTeX XZZX.tex (Section 'Overheads' & Fig. 1)"
+    },
+    {
+      "arxiv": "2201.07802v3",
+      "authors": [
+        "Arpit Dua",
+        "Aleksander Kubica",
+        "Liang Jiang",
+        "Steven T. Flammia",
+        "Michael J. Gullans"
+      ],
+      "baseline_codes": [],
+      "id": "dua_prxq_2024",
+      "published_date": "2022-01-19",
+      "title": "Clifford-deformed Surface Codes",
+      "updated_date": "2024-02-28",
+      "venue": "PRX Quantum 5, 020305 (2024)",
+      "verified_from": "arXiv API metadata (Clifford-deformed XZZX, XY, domain-wall, and random surface codes)"
+    },
+    {
+      "arxiv": "2202.01702v3",
+      "authors": [
+        "Joschka Roffe",
+        "Lawrence Z. Cohen",
+        "Armanda O. Quintavalle",
+        "Daryus Chandra",
+        "Earl T. Campbell"
+      ],
+      "baseline_codes": [
+        {
+          "certified_in_track": true,
+          "d_Z_bias": 6,
+          "d_pauli": 3,
+          "k": 2,
+          "n": 12,
+          "name": "Roffe_Twisted_XZZX_12",
+          "note": "Twisted (3,2) XZZX toric code from Sec. 4.4 Eq. 29 & Figs. 6-7 / Sec. 4.5 Eqs. 31-33; matched up to transversal Hadamard (swapping the paper's pure-X d_X=6 into our strong-Z d_Z=6) and row reordering.",
+          "w_stab": 4
+        },
+        {
+          "certified_in_track": true,
+          "d_Z_bias": 15,
+          "d_pauli": 4,
+          "k": 2,
+          "n": 30,
+          "name": "Roffe_Twisted_XZZX_30",
+          "note": "Track instantiation of Sec. 4.5 Eq. 32 at (n_1,n_2)=(5,3) up to transversal Hadamard (swapping the paper's pure-X d_X=15 into our strong-Z d_Z=15) and row reordering; dual-prover replay establishes exact d_Pauli=4.",
+          "w_stab": 4
+        },
+        {
+          "certified_in_track": false,
+          "d_X_bias": 26,
+          "d_pauli_ub": 20,
+          "k": 18,
+          "n": 416,
+          "name": "Roffe_BTLP_416",
+          "note": "Reference w=8 bias-tailored lifted product (Sec. 4.6 Example 4.1 Eqs. 34-35, protograph Eq. 23, L=13; d_X=26 also discussed in Sec. 5.3; v_inf=18*26/416=1.125).",
+          "w_stab": 8
+        },
+        {
+          "certified_in_track": false,
+          "d_pauli_ub": 24,
+          "k": 24,
+          "n": 882,
+          "name": "Roffe_BTLP_882",
+          "note": "Reference w=6 bias-tailored lifted product (Appendix B, L=63; above our compact n <= 144 exact window).",
+          "w_stab": 6
+        }
+      ],
+      "id": "roffe_quantum_2023",
+      "published_date": "2022-02-03",
+      "title": "Bias-tailored quantum LDPC codes",
+      "updated_date": "2023-05-05",
+      "venue": "Quantum 7, 1005 (2023)",
+      "verified_from": "arXiv API metadata & primary LaTeX main.tex (Sec. 4.4 Eq. 29 & Figs. 6-7, Sec. 4.5 Eqs. 31-33, Sec. 4.6 Example 4.1 Eqs. 34-35 & Eq. 23, Sec. 5.3, App. B)"
+    },
+    {
+      "arxiv": "2208.02191v5",
+      "authors": [
+        "Konstantin Tiurev",
+        "Peter-Jan H. S. Derks",
+        "Joschka Roffe",
+        "Jens Eisert",
+        "Jan-Michael Reiner"
+      ],
+      "baseline_codes": [],
+      "id": "tiurev_prxq_2023",
+      "published_date": "2022-08-03",
+      "title": "Correcting non-independent and non-identically distributed errors with surface codes",
+      "updated_date": "2023-09-19",
+      "venue": "PRX Quantum 4, 040319 (2023)",
+      "verified_from": "arXiv API metadata (surface-code Clifford deformation under non-i.i.d. biased noise)"
+    },
+    {
+      "arxiv": "2308.07915v2",
+      "authors": [
+        "Sergey Bravyi",
+        "Andrew W. Cross",
+        "Jay M. Gambetta",
+        "Dmitri Maslov",
+        "Patrick Rall",
+        "Theodore J. Yoder"
+      ],
+      "baseline_codes": [
+        {
+          "certified_in_track": true,
+          "d_Z_bias": 6,
+          "d_pauli": 6,
+          "k": 12,
+          "n": 72,
+          "name": "IBM_72_CSS",
+          "w_stab": 6
+        },
+        {
+          "certified_in_track": true,
+          "d_Z_bias": 10,
+          "d_pauli": 10,
+          "k": 8,
+          "n": 90,
+          "name": "IBM_90_CSS",
+          "w_stab": 6
+        },
+        {
+          "certified_in_track": true,
+          "d_Z_bias": 10,
+          "d_pauli": 10,
+          "k": 8,
+          "n": 108,
+          "name": "IBM_108_CSS",
+          "w_stab": 6
+        },
+        {
+          "certified_in_track": true,
+          "d_Z_bias": 12,
+          "d_pauli": 12,
+          "k": 12,
+          "n": 144,
+          "name": "IBM_144_Gross_CSS",
+          "w_stab": 6
+        }
+      ],
+      "id": "bravyi_nature_2024",
+      "published_date": "2023-08-15",
+      "title": "High-threshold and low-overhead fault-tolerant quantum memory",
+      "updated_date": "2024-02-21",
+      "venue": "Nature 627, 778-782 (2024)",
+      "verified_from": "arXiv API metadata & Nature Table 1 w=6 Bivariate Bicycle CSS codes"
+    },
+    {
+      "arxiv": "2506.00130v1",
+      "authors": [
+        "Catherine Leroux",
+        "Joseph K. Iverson"
+      ],
+      "baseline_codes": [
+        {
+          "certified_in_track": true,
+          "d_Z_bias": 12,
+          "d_pauli": 4,
+          "k": 4,
+          "n": 36,
+          "name": "Romanesco_W6_36",
+          "w_stab": 6
+        },
+        {
+          "certified_in_track": true,
+          "d_Z_bias": 36,
+          "d_pauli": 8,
+          "k": 4,
+          "n": 108,
+          "name": "Romanesco_W6_108",
+          "w_stab": 6
+        },
+        {
+          "certified_in_track": false,
+          "d_Z_bias": 24,
+          "d_pauli": 4,
+          "k": 16,
+          "n": 144,
+          "name": "Romanesco_W8_144_Ref",
+          "note": "Smallest admissible instance of the highest v_inf=8/3=2.667 Table I row (w=8, H % 12 = 0, H >= 12, L % 6 = 0, L >= 6, L % 12 != 0; at (H,L)=(12,6): N=2HL=144, D_{1,2/3}=4, d_c=N/6=24); our w=5 and w=6 S3-lifted codes exceed v_inf=2.667 at strictly lower stabilizer weight.",
+          "w_stab": 8
+        }
+      ],
+      "id": "leroux_iverson_romanesco_2025",
+      "published_date": "2025-05-30",
+      "title": "Romanesco codes: Bias-tailored qLDPC codes from fractal codes",
+      "updated_date": "2025-05-30",
+      "venue": "arXiv preprint (2025)",
+      "verified_from": "arXiv API metadata & primary LaTeX main.tex (Sec. III.A Eq. 1 & Table I rectangular torus families)"
+    },
+    {
+      "arxiv": "2507.02239v1",
+      "authors": [
+        "Shixin Wu",
+        "Todd A. Brun",
+        "Daniel A. Lidar"
+      ],
+      "baseline_codes": [],
+      "id": "wu_brun_lidar_2025",
+      "published_date": "2025-07-03",
+      "title": "Bias-tailored single-shot quantum LDPC codes",
+      "updated_date": "2025-07-03",
+      "venue": "arXiv preprint (2025)",
+      "verified_from": "arXiv API metadata (Hadamard-deformed 3D/4D single-shot qLDPC codes)"
+    },
+    {
+      "arxiv": "2608.17870v1",
+      "authors": [
+        "Won Joon Yun",
+        "Andrew Nemec",
+        "Jonathan M. Baker"
+      ],
+      "baseline_codes": [],
+      "id": "yun_nemec_baker_2026",
+      "published_date": "2026-08-18",
+      "title": "Computationally Efficient Optimization of Per-Qubit Clifford Deformation for Non-uniform Biased Noise",
+      "updated_date": "2026-08-18",
+      "venue": "arXiv preprint (2026)",
+      "verified_from": "arXiv API metadata & primary LaTeX tab-1..tab-6 (surrogate-CEM heuristic LER optimization on surface, color, and BB72 codes without exact biased-distance proofs)"
+    }
+  ],
+  "track": "qc-biased-noise-clifford-deformed-qldpc-frontier"
+}
