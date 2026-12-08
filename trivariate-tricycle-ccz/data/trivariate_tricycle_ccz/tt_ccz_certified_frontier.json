@@ -1,0 +1,8655 @@
+{
+  "schema": "qc-lab/trivariate-tricycle-ccz-certified-frontier/v1",
+  "statement": "Dual-prover exact-certified Trivariate Tricycle (TT) CSS qLDPC baselines (arXiv:2508.08191v3 and arXiv:2508.10714v2) and 8 mutually non-dominated new TT frontier codes with exact Z-metachecks and verified constant-depth transversal CCZ circuits.",
+  "source_sha256": {
+    "scripts/certify_tt_ccz_exact.c": "a42322e23f6ece0f475d8dbdb394d4d67e0c90fad5c24b1f3d6dde71c0c111a0",
+    "scripts/tt_ccz_lib.py": "9e763180e735d6f19efe0bf910cb0055f09592326f3f2fff83d53ec4a4b7279f",
+    "scripts/tt_ccz_certify.py": "d4c594998203274dd67d19a6de3225a3b8e0628a6fe7639eee473f4e97848079",
+    "data/trivariate_tricycle_ccz/prior_art_pin.json": "fe9b968d7a8c89cbb1e4c88875d99ad71189ca78b52e78e645781e601aba56fa"
+  },
+  "baseline_count": 11,
+  "record_count": 8,
+  "records_mutually_nondominated_nkdd": true,
+  "entries": [
+    {
+      "code_id": "jacob_t1_72_6_12_6",
+      "role": "baseline",
+      "family": "3-3-3",
+      "dims": [
+        4,
+        3,
+        2
+      ],
+      "group_order": 24,
+      "polynomials": {
+        "A": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            0
+          ]
+        ],
+        "B": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            2,
+            2,
+            0
+          ]
+        ],
+        "C": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            2,
+            1,
+            0
+          ]
+        ],
+        "A_str": "1 + y + xy^2",
+        "B_str": "1 + yz + x^2y^2",
+        "C_str": "1 + xy^2z + x^2y"
+      },
+      "ccz_spec": null,
+      "n": 72,
+      "k": 6,
+      "rank_x": 22,
+      "rank_z": 44,
+      "rank_m": 22,
+      "w_x": 9,
+      "w_z": 6,
+      "w_m": 9,
+      "z_check_weights": [
+        6
+      ],
+      "tanner_connected": true,
+      "exact_d_Z": 6,
+      "exact_d_X": 12,
+      "exact_d": 6,
+      "kd2_over_n": [
+        216,
+        72
+      ],
+      "k_dx_dz_over_n": [
+        432,
+        72
+      ],
+      "rate": [
+        6,
+        72
+      ],
+      "toric_3d_equiv_n": 1296,
+      "toric_3d_savings_ratio": [
+        1296,
+        72
+      ],
+      "input_relpath": "data/trivariate_tricycle_ccz/inputs/jacob_t1_72_6_12_6.txt",
+      "input_sha256": "2a705892ed3ea98f64d4dc4df5ce20d47d77dc49c2d0dc41ef633bdd658b3830",
+      "ccz_verification": null,
+      "engine1_runs": [
+        {
+          "sym_mode": 1,
+          "threads": 2,
+          "split_depth": 4,
+          "maxw": 14,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 6,
+            "proven_lb": 6,
+            "complete": true,
+            "total_nodes": 671,
+            "elapsed_ms": 1,
+            "witness": [
+              0,
+              2,
+              4,
+              20,
+              37,
+              51
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 3,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 59,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 337,
+                "tasks_done": 0,
+                "nodes": 606,
+                "found": true,
+                "elapsed_ms": 1
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 12,
+            "proven_lb": 12,
+            "complete": true,
+            "total_nodes": 6301,
+            "elapsed_ms": 3,
+            "witness": [
+              0,
+              1,
+              3,
+              4,
+              14,
+              16,
+              54,
+              55,
+              56,
+              59,
+              69,
+              71
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 3,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 3,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 3,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 8,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 14,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 27,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 7,
+                "tasks": 3,
+                "tasks_done": 3,
+                "nodes": 57,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 8,
+                "tasks": 17,
+                "tasks_done": 17,
+                "nodes": 161,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 9,
+                "tasks": 66,
+                "tasks_done": 66,
+                "nodes": 607,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 10,
+                "tasks": 83,
+                "tasks_done": 83,
+                "nodes": 1507,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 11,
+                "tasks": 84,
+                "tasks_done": 84,
+                "nodes": 3735,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 12,
+                "tasks": 85,
+                "tasks_done": 0,
+                "nodes": 176,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          }
+        },
+        {
+          "sym_mode": 0,
+          "threads": 1,
+          "split_depth": 4,
+          "maxw": 14,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 6,
+            "proven_lb": 6,
+            "complete": true,
+            "total_nodes": 1030,
+            "elapsed_ms": 1,
+            "witness": [
+              0,
+              2,
+              4,
+              20,
+              37,
+              51
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 54,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 965,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 8,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 12,
+            "proven_lb": 12,
+            "complete": true,
+            "total_nodes": 37072,
+            "elapsed_ms": 17,
+            "witness": [
+              0,
+              1,
+              3,
+              4,
+              14,
+              16,
+              54,
+              55,
+              56,
+              59,
+              69,
+              71
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 28,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 30,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 37,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 63,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 112,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 223,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 7,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 597,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 8,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1485,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 9,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 3793,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 10,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 8555,
+                "found": false,
+                "elapsed_ms": 4
+              },
+              {
+                "w": 11,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 22090,
+                "found": false,
+                "elapsed_ms": 11
+              },
+              {
+                "w": 12,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 59,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          }
+        }
+      ],
+      "published_ref": "arXiv:2508.08191v3 Table I [[72,6,(12,6)]]",
+      "published_note": "Weight-(3,3,3) single-shot TT benchmark (no cup-product CCZ claimed)."
+    },
+    {
+      "code_id": "jacob_t2_21_3_6_3",
+      "role": "baseline",
+      "family": "2-2-2",
+      "dims": [
+        7,
+        1,
+        1
+      ],
+      "group_order": 7,
+      "polynomials": {
+        "A": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "B": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0
+          ]
+        ],
+        "C": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0
+          ]
+        ],
+        "A_str": "1 + x",
+        "B_str": "1 + x^5",
+        "C_str": "1 + x^4"
+      },
+      "ccz_spec": {
+        "method": "jacob_cup",
+        "A_in": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "A_out": [
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "B_in": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "B_out": [
+          [
+            5,
+            0,
+            0
+          ]
+        ],
+        "C_in": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "C_out": [
+          [
+            4,
+            0,
+            0
+          ]
+        ]
+      },
+      "n": 21,
+      "k": 3,
+      "rank_x": 6,
+      "rank_z": 12,
+      "rank_m": 6,
+      "w_x": 6,
+      "w_z": 4,
+      "w_m": 6,
+      "z_check_weights": [
+        4
+      ],
+      "tanner_connected": true,
+      "exact_d_Z": 3,
+      "exact_d_X": 6,
+      "exact_d": 3,
+      "kd2_over_n": [
+        27,
+        21
+      ],
+      "k_dx_dz_over_n": [
+        54,
+        21
+      ],
+      "rate": [
+        3,
+        21
+      ],
+      "toric_3d_equiv_n": 81,
+      "toric_3d_savings_ratio": [
+        81,
+        21
+      ],
+      "input_relpath": "data/trivariate_tricycle_ccz/inputs/jacob_t2_21_3_6_3.txt",
+      "input_sha256": "c860dfbb705ab327d3331d54e6e491a8738c9d8d66b6c1e8d4c644f5ce3d4f43",
+      "ccz_verification": {
+        "gate_count": 42,
+        "circuit_depth": 2,
+        "max_qubit_degree": 2,
+        "code_space_preserved": true,
+        "x_generators_verified": 21,
+        "stabilizer_shift_invariant": true,
+        "logical_tensor_nonzero_triples": 6,
+        "active_logical_qubits_per_copy": [
+          3,
+          3,
+          3
+        ],
+        "decoupled_logical_ccz_count": 2,
+        "decoupled_logical_ccz_triples": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            0
+          ]
+        ],
+        "method": "jacob_cup",
+        "shift_triple_count": 6
+      },
+      "engine1_runs": [
+        {
+          "sym_mode": 1,
+          "threads": 2,
+          "split_depth": 4,
+          "maxw": 8,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 3,
+            "proven_lb": 3,
+            "complete": true,
+            "total_nodes": 6,
+            "elapsed_ms": 0,
+            "witness": [
+              0,
+              1,
+              13
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 6,
+            "proven_lb": 6,
+            "complete": true,
+            "total_nodes": 38,
+            "elapsed_ms": 0,
+            "witness": [
+              0,
+              2,
+              4,
+              11,
+              15,
+              20
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 10,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 24,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          }
+        },
+        {
+          "sym_mode": 0,
+          "threads": 1,
+          "split_depth": 4,
+          "maxw": 8,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 3,
+            "proven_lb": 3,
+            "complete": true,
+            "total_nodes": 30,
+            "elapsed_ms": 0,
+            "witness": [
+              0,
+              1,
+              13
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 14,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 14,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 6,
+            "proven_lb": 6,
+            "complete": true,
+            "total_nodes": 81,
+            "elapsed_ms": 0,
+            "witness": [
+              0,
+              3,
+              5,
+              7,
+              16,
+              18
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 7,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 7,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 7,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 7,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 46,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 7,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          }
+        }
+      ],
+      "published_ref": "arXiv:2508.08191v3 Table III [[21,3,(6,3)]]"
+    },
+    {
+      "code_id": "jacob_t2_36_3_8_4",
+      "role": "baseline",
+      "family": "2-2-2",
+      "dims": [
+        12,
+        1,
+        1
+      ],
+      "group_order": 12,
+      "polynomials": {
+        "A": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0
+          ]
+        ],
+        "B": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            11,
+            0,
+            0
+          ]
+        ],
+        "C": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            0,
+            0
+          ]
+        ],
+        "A_str": "1 + x^3",
+        "B_str": "1 + x^11",
+        "C_str": "1 + x^7"
+      },
+      "ccz_spec": {
+        "method": "jacob_cup",
+        "A_in": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "A_out": [
+          [
+            3,
+            0,
+            0
+          ]
+        ],
+        "B_in": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "B_out": [
+          [
+            11,
+            0,
+            0
+          ]
+        ],
+        "C_in": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "C_out": [
+          [
+            7,
+            0,
+            0
+          ]
+        ]
+      },
+      "n": 36,
+      "k": 3,
+      "rank_x": 11,
+      "rank_z": 22,
+      "rank_m": 11,
+      "w_x": 6,
+      "w_z": 4,
+      "w_m": 6,
+      "z_check_weights": [
+        4
+      ],
+      "tanner_connected": true,
+      "exact_d_Z": 4,
+      "exact_d_X": 8,
+      "exact_d": 4,
+      "kd2_over_n": [
+        48,
+        36
+      ],
+      "k_dx_dz_over_n": [
+        96,
+        36
+      ],
+      "rate": [
+        3,
+        36
+      ],
+      "toric_3d_equiv_n": 192,
+      "toric_3d_savings_ratio": [
+        192,
+        36
+      ],
+      "input_relpath": "data/trivariate_tricycle_ccz/inputs/jacob_t2_36_3_8_4.txt",
+      "input_sha256": "61da3515f5dce9638100ac190e541a3643c6e9692af450e4b0ce2c3cf7446ce0",
+      "ccz_verification": {
+        "gate_count": 72,
+        "circuit_depth": 2,
+        "max_qubit_degree": 2,
+        "code_space_preserved": true,
+        "x_generators_verified": 36,
+        "stabilizer_shift_invariant": true,
+        "logical_tensor_nonzero_triples": 6,
+        "active_logical_qubits_per_copy": [
+          3,
+          3,
+          3
+        ],
+        "decoupled_logical_ccz_count": 2,
+        "decoupled_logical_ccz_triples": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            0
+          ]
+        ],
+        "method": "jacob_cup",
+        "shift_triple_count": 6
+      },
+      "engine1_runs": [
+        {
+          "sym_mode": 1,
+          "threads": 2,
+          "split_depth": 4,
+          "maxw": 10,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 4,
+            "proven_lb": 4,
+            "complete": true,
+            "total_nodes": 7,
+            "elapsed_ms": 0,
+            "witness": [
+              0,
+              3,
+              6,
+              9
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 3,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 8,
+            "proven_lb": 8,
+            "complete": true,
+            "total_nodes": 76,
+            "elapsed_ms": 1,
+            "witness": [
+              12,
+              15,
+              18,
+              21,
+              25,
+              28,
+              31,
+              34
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 5,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 11,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 7,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 11,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 8,
+                "tasks": 7,
+                "tasks_done": 3,
+                "nodes": 44,
+                "found": true,
+                "elapsed_ms": 1
+              }
+            ]
+          }
+        },
+        {
+          "sym_mode": 0,
+          "threads": 1,
+          "split_depth": 4,
+          "maxw": 10,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 4,
+            "proven_lb": 4,
+            "complete": true,
+            "total_nodes": 29,
+            "elapsed_ms": 0,
+            "witness": [
+              0,
+              3,
+              6,
+              9
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 24,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 3,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 8,
+            "proven_lb": 8,
+            "complete": true,
+            "total_nodes": 445,
+            "elapsed_ms": 1,
+            "witness": [
+              12,
+              15,
+              18,
+              21,
+              25,
+              28,
+              31,
+              34
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 12,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 12,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 12,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 15,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 38,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 75,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 7,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 84,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 8,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 197,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          }
+        }
+      ],
+      "published_ref": "arXiv:2508.08191v3 Table III [[36,3,(8,4)]]"
+    },
+    {
+      "code_id": "jacob_t2_81_3_15_5",
+      "role": "baseline",
+      "family": "2-2-2",
+      "dims": [
+        9,
+        3,
+        1
+      ],
+      "group_order": 27,
+      "polynomials": {
+        "A": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "B": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            1,
+            0
+          ]
+        ],
+        "C": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            2,
+            0
+          ]
+        ],
+        "A_str": "1 + x",
+        "B_str": "1 + x^8y",
+        "C_str": "1 + x^5y^2"
+      },
+      "ccz_spec": {
+        "method": "jacob_cup",
+        "A_in": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "A_out": [
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "B_in": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "B_out": [
+          [
+            8,
+            1,
+            0
+          ]
+        ],
+        "C_in": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "C_out": [
+          [
+            5,
+            2,
+            0
+          ]
+        ]
+      },
+      "n": 81,
+      "k": 3,
+      "rank_x": 26,
+      "rank_z": 52,
+      "rank_m": 26,
+      "w_x": 6,
+      "w_z": 4,
+      "w_m": 6,
+      "z_check_weights": [
+        4
+      ],
+      "tanner_connected": true,
+      "exact_d_Z": 5,
+      "exact_d_X": 15,
+      "exact_d": 5,
+      "kd2_over_n": [
+        75,
+        81
+      ],
+      "k_dx_dz_over_n": [
+        225,
+        81
+      ],
+      "rate": [
+        3,
+        81
+      ],
+      "toric_3d_equiv_n": 375,
+      "toric_3d_savings_ratio": [
+        375,
+        81
+      ],
+      "input_relpath": "data/trivariate_tricycle_ccz/inputs/jacob_t2_81_3_15_5.txt",
+      "input_sha256": "3c0a39116b60348274e847235207fb730635165697419152b0d361a41c7d11a0",
+      "ccz_verification": {
+        "gate_count": 162,
+        "circuit_depth": 2,
+        "max_qubit_degree": 2,
+        "code_space_preserved": true,
+        "x_generators_verified": 81,
+        "stabilizer_shift_invariant": true,
+        "logical_tensor_nonzero_triples": 6,
+        "active_logical_qubits_per_copy": [
+          3,
+          3,
+          3
+        ],
+        "decoupled_logical_ccz_count": 2,
+        "decoupled_logical_ccz_triples": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            0
+          ]
+        ],
+        "method": "jacob_cup",
+        "shift_triple_count": 6
+      },
+      "engine1_runs": [
+        {
+          "sym_mode": 1,
+          "threads": 2,
+          "split_depth": 4,
+          "maxw": 18,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 5,
+            "proven_lb": 5,
+            "complete": true,
+            "total_nodes": 63,
+            "elapsed_ms": 0,
+            "witness": [
+              0,
+              3,
+              30,
+              49,
+              76
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 10,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 38,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 11,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 15,
+            "proven_lb": 15,
+            "complete": true,
+            "total_nodes": 1489,
+            "elapsed_ms": 2,
+            "witness": [
+              0,
+              8,
+              13,
+              18,
+              23,
+              25,
+              27,
+              35,
+              40,
+              64,
+              66,
+              69,
+              71,
+              74,
+              76
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 4,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 10,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 7,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 10,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 8,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 13,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 9,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 34,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 10,
+                "tasks": 12,
+                "tasks_done": 12,
+                "nodes": 74,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 11,
+                "tasks": 21,
+                "tasks_done": 21,
+                "nodes": 113,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 12,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 176,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 13,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 356,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 14,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 643,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 15,
+                "tasks": 23,
+                "tasks_done": 0,
+                "nodes": 52,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          }
+        }
+      ],
+      "published_ref": "arXiv:2508.08191v3 Table III [[81,3,(15,5)]]"
+    },
+    {
+      "code_id": "jacob_t2_114_3_19_6",
+      "role": "baseline",
+      "family": "2-2-2",
+      "dims": [
+        38,
+        1,
+        1
+      ],
+      "group_order": 38,
+      "polynomials": {
+        "A": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "B": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            31,
+            0,
+            0
+          ]
+        ],
+        "C": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            27,
+            0,
+            0
+          ]
+        ],
+        "A_str": "1 + x",
+        "B_str": "1 + x^31",
+        "C_str": "1 + x^27"
+      },
+      "ccz_spec": {
+        "method": "jacob_cup",
+        "A_in": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "A_out": [
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "B_in": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "B_out": [
+          [
+            31,
+            0,
+            0
+          ]
+        ],
+        "C_in": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "C_out": [
+          [
+            27,
+            0,
+            0
+          ]
+        ]
+      },
+      "n": 114,
+      "k": 3,
+      "rank_x": 37,
+      "rank_z": 74,
+      "rank_m": 37,
+      "w_x": 6,
+      "w_z": 4,
+      "w_m": 6,
+      "z_check_weights": [
+        4
+      ],
+      "tanner_connected": true,
+      "exact_d_Z": 6,
+      "exact_d_X": 19,
+      "exact_d": 6,
+      "kd2_over_n": [
+        108,
+        114
+      ],
+      "k_dx_dz_over_n": [
+        342,
+        114
+      ],
+      "rate": [
+        3,
+        114
+      ],
+      "toric_3d_equiv_n": 648,
+      "toric_3d_savings_ratio": [
+        648,
+        114
+      ],
+      "input_relpath": "data/trivariate_tricycle_ccz/inputs/jacob_t2_114_3_19_6.txt",
+      "input_sha256": "b5b62d8bd1976a1fcb8c7465ee72c25ece4a867f033899a109a77dd5405fdc1d",
+      "ccz_verification": {
+        "gate_count": 228,
+        "circuit_depth": 2,
+        "max_qubit_degree": 2,
+        "code_space_preserved": true,
+        "x_generators_verified": 114,
+        "stabilizer_shift_invariant": true,
+        "logical_tensor_nonzero_triples": 6,
+        "active_logical_qubits_per_copy": [
+          3,
+          3,
+          3
+        ],
+        "decoupled_logical_ccz_count": 2,
+        "decoupled_logical_ccz_triples": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            0
+          ]
+        ],
+        "method": "jacob_cup",
+        "shift_triple_count": 6
+      },
+      "engine1_runs": [
+        {
+          "sym_mode": 1,
+          "threads": 2,
+          "split_depth": 4,
+          "maxw": 22,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 6,
+            "proven_lb": 6,
+            "complete": true,
+            "total_nodes": 176,
+            "elapsed_ms": 0,
+            "witness": [
+              0,
+              1,
+              36,
+              37,
+              66,
+              104
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 38,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 92,
+                "tasks_done": 0,
+                "nodes": 133,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 19,
+            "proven_lb": 19,
+            "complete": true,
+            "total_nodes": 6939,
+            "elapsed_ms": 4,
+            "witness": [
+              0,
+              4,
+              7,
+              11,
+              14,
+              17,
+              21,
+              24,
+              28,
+              31,
+              35,
+              48,
+              79,
+              82,
+              86,
+              89,
+              96,
+              103,
+              110
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 4,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 10,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 7,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 10,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 8,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 13,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 9,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 33,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 10,
+                "tasks": 10,
+                "tasks_done": 10,
+                "nodes": 68,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 11,
+                "tasks": 20,
+                "tasks_done": 20,
+                "nodes": 102,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 12,
+                "tasks": 22,
+                "tasks_done": 22,
+                "nodes": 160,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 13,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 242,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 14,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 352,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 15,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 581,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 16,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 974,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 17,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 1538,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 18,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 2720,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 19,
+                "tasks": 23,
+                "tasks_done": 0,
+                "nodes": 128,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          }
+        }
+      ],
+      "published_ref": "arXiv:2508.08191v3 Table III [[114,3,(19,6)]]"
+    },
+    {
+      "code_id": "jacob_t2_210_3_28_7",
+      "role": "baseline",
+      "family": "2-2-2",
+      "dims": [
+        70,
+        1,
+        1
+      ],
+      "group_order": 70,
+      "polynomials": {
+        "A": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "B": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            16,
+            0,
+            0
+          ]
+        ],
+        "C": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            25,
+            0,
+            0
+          ]
+        ],
+        "A_str": "1 + x",
+        "B_str": "1 + x^16",
+        "C_str": "1 + x^25"
+      },
+      "ccz_spec": {
+        "method": "jacob_cup",
+        "A_in": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "A_out": [
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "B_in": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "B_out": [
+          [
+            16,
+            0,
+            0
+          ]
+        ],
+        "C_in": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "C_out": [
+          [
+            25,
+            0,
+            0
+          ]
+        ]
+      },
+      "n": 210,
+      "k": 3,
+      "rank_x": 69,
+      "rank_z": 138,
+      "rank_m": 69,
+      "w_x": 6,
+      "w_z": 4,
+      "w_m": 6,
+      "z_check_weights": [
+        4
+      ],
+      "tanner_connected": true,
+      "exact_d_Z": 7,
+      "exact_d_X": 28,
+      "exact_d": 7,
+      "kd2_over_n": [
+        147,
+        210
+      ],
+      "k_dx_dz_over_n": [
+        588,
+        210
+      ],
+      "rate": [
+        3,
+        210
+      ],
+      "toric_3d_equiv_n": 1029,
+      "toric_3d_savings_ratio": [
+        1029,
+        210
+      ],
+      "input_relpath": "data/trivariate_tricycle_ccz/inputs/jacob_t2_210_3_28_7.txt",
+      "input_sha256": "060fc5070f1ba6ba5adf9b92e6ba85a930b64671dde3c7f8e5b3de2668122ac4",
+      "ccz_verification": {
+        "gate_count": 420,
+        "circuit_depth": 2,
+        "max_qubit_degree": 2,
+        "code_space_preserved": true,
+        "x_generators_verified": 210,
+        "stabilizer_shift_invariant": true,
+        "logical_tensor_nonzero_triples": 6,
+        "active_logical_qubits_per_copy": [
+          3,
+          3,
+          3
+        ],
+        "decoupled_logical_ccz_count": 2,
+        "decoupled_logical_ccz_triples": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            0
+          ]
+        ],
+        "method": "jacob_cup",
+        "shift_triple_count": 6
+      },
+      "engine1_runs": [
+        {
+          "sym_mode": 1,
+          "threads": 2,
+          "split_depth": 4,
+          "maxw": 30,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 7,
+            "proven_lb": 7,
+            "complete": true,
+            "total_nodes": 867,
+            "elapsed_ms": 0,
+            "witness": [
+              0,
+              1,
+              68,
+              69,
+              137,
+              166,
+              191
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 10,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 38,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 130,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 92,
+                "tasks_done": 92,
+                "nodes": 530,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 7,
+                "tasks": 92,
+                "tasks_done": 0,
+                "nodes": 155,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 28,
+            "proven_lb": 28,
+            "complete": true,
+            "total_nodes": 132535,
+            "elapsed_ms": 39,
+            "witness": [
+              0,
+              6,
+              15,
+              22,
+              30,
+              38,
+              46,
+              54,
+              60,
+              85,
+              100,
+              130,
+              131,
+              140,
+              146,
+              147,
+              148,
+              162,
+              163,
+              164,
+              170,
+              178,
+              179,
+              186,
+              194,
+              200,
+              201,
+              202
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 10,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 7,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 8,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 13,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 9,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 10,
+                "tasks": 7,
+                "tasks_done": 7,
+                "nodes": 62,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 11,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 12,
+                "tasks": 22,
+                "tasks_done": 22,
+                "nodes": 148,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 13,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 14,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 286,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 15,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 16,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 666,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 17,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 18,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 1512,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 19,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 20,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 3447,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 21,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 22,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 8627,
+                "found": false,
+                "elapsed_ms": 2
+              },
+              {
+                "w": 23,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 24,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 21718,
+                "found": false,
+                "elapsed_ms": 6
+              },
+              {
+                "w": 25,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 26,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 53832,
+                "found": false,
+                "elapsed_ms": 16
+              },
+              {
+                "w": 27,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 28,
+                "tasks": 23,
+                "tasks_done": 4,
+                "nodes": 42198,
+                "found": true,
+                "elapsed_ms": 13
+              }
+            ]
+          }
+        }
+      ],
+      "published_ref": "arXiv:2508.08191v3 Table III [[210,3,(<=28,7)]]",
+      "published_note": "Paper reported upper bound d_X <= 28 only; exact dual-prover certifies d_X = 28, d_Z = 7."
+    },
+    {
+      "code_id": "jacob_t3_96_12_8_4",
+      "role": "baseline",
+      "family": "8-2-2",
+      "dims": [
+        4,
+        4,
+        2
+      ],
+      "group_order": 32,
+      "polynomials": {
+        "A": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            3,
+            0
+          ]
+        ],
+        "B": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "C": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            1
+          ]
+        ],
+        "A_str": "1 + z + y + yz + x + xy + xy^2 + xy^3",
+        "B_str": "1 + x",
+        "C_str": "1 + xy^2z"
+      },
+      "ccz_spec": {
+        "method": "jacob_cup",
+        "A_in": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "A_out": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            3,
+            0
+          ]
+        ],
+        "B_in": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "B_out": [
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "C_in": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "C_out": [
+          [
+            1,
+            2,
+            1
+          ]
+        ]
+      },
+      "n": 96,
+      "k": 12,
+      "rank_x": 28,
+      "rank_z": 56,
+      "rank_m": 28,
+      "w_x": 12,
+      "w_z": 10,
+      "w_m": 12,
+      "z_check_weights": [
+        4,
+        10
+      ],
+      "tanner_connected": true,
+      "exact_d_Z": 4,
+      "exact_d_X": 8,
+      "exact_d": 4,
+      "kd2_over_n": [
+        192,
+        96
+      ],
+      "k_dx_dz_over_n": [
+        384,
+        96
+      ],
+      "rate": [
+        12,
+        96
+      ],
+      "toric_3d_equiv_n": 768,
+      "toric_3d_savings_ratio": [
+        768,
+        96
+      ],
+      "input_relpath": "data/trivariate_tricycle_ccz/inputs/jacob_t3_96_12_8_4.txt",
+      "input_sha256": "b5532d02511b732d1a50f3b4c19be64c1558ec863029c52d0745dd693c96439f",
+      "ccz_verification": {
+        "gate_count": 2304,
+        "circuit_depth": 32,
+        "max_qubit_degree": 32,
+        "code_space_preserved": true,
+        "x_generators_verified": 96,
+        "stabilizer_shift_invariant": true,
+        "logical_tensor_nonzero_triples": 270,
+        "active_logical_qubits_per_copy": [
+          11,
+          11,
+          9
+        ],
+        "decoupled_logical_ccz_count": 3,
+        "decoupled_logical_ccz_triples": [
+          [
+            5,
+            10,
+            4
+          ],
+          [
+            0,
+            3,
+            7
+          ],
+          [
+            11,
+            0,
+            3
+          ]
+        ],
+        "method": "jacob_cup",
+        "shift_triple_count": 72
+      },
+      "engine1_runs": [
+        {
+          "sym_mode": 1,
+          "threads": 2,
+          "split_depth": 4,
+          "maxw": 10,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 4,
+            "proven_lb": 4,
+            "complete": true,
+            "total_nodes": 23,
+            "elapsed_ms": 0,
+            "witness": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 16,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 3,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 8,
+            "proven_lb": 8,
+            "complete": true,
+            "total_nodes": 69,
+            "elapsed_ms": 0,
+            "witness": [
+              0,
+              5,
+              8,
+              13,
+              16,
+              21,
+              24,
+              29
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 5,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 17,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 7,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 8,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 42,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          }
+        },
+        {
+          "sym_mode": 0,
+          "threads": 1,
+          "split_depth": 4,
+          "maxw": 10,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 4,
+            "proven_lb": 4,
+            "complete": true,
+            "total_nodes": 379,
+            "elapsed_ms": 0,
+            "witness": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 64,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 64,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 248,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 3,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 8,
+            "proven_lb": 8,
+            "complete": true,
+            "total_nodes": 304,
+            "elapsed_ms": 1,
+            "witness": [
+              32,
+              37,
+              40,
+              45,
+              48,
+              53,
+              56,
+              61
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 32,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 52,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 202,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 7,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 8,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 14,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          }
+        }
+      ],
+      "published_ref": "arXiv:2508.08191v3 Table IV [[96,12,(8,4)]]"
+    },
+    {
+      "code_id": "jacob_t3_96_24_4_4",
+      "role": "baseline",
+      "family": "8-8-2",
+      "dims": [
+        4,
+        4,
+        2
+      ],
+      "group_order": 32,
+      "polynomials": {
+        "A": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            3,
+            0
+          ]
+        ],
+        "B": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            2,
+            2,
+            0
+          ],
+          [
+            3,
+            1,
+            0
+          ],
+          [
+            3,
+            2,
+            0
+          ]
+        ],
+        "C": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "A_str": "1 + z + y + yz + x + xy + xy^2 + xy^3",
+        "B_str": "1 + y + x + xy + x^2y + x^2y^2 + x^3y + x^3y^2",
+        "C_str": "1 + y"
+      },
+      "ccz_spec": {
+        "method": "jacob_cup",
+        "A_in": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "A_out": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            3,
+            0
+          ]
+        ],
+        "B_in": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            2,
+            0
+          ],
+          [
+            3,
+            2,
+            0
+          ]
+        ],
+        "B_out": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            0
+          ]
+        ],
+        "C_in": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "C_out": [
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      "n": 96,
+      "k": 24,
+      "rank_x": 24,
+      "rank_z": 48,
+      "rank_m": 24,
+      "w_x": 18,
+      "w_z": 16,
+      "w_m": 18,
+      "z_check_weights": [
+        10,
+        16
+      ],
+      "tanner_connected": true,
+      "exact_d_Z": 4,
+      "exact_d_X": 4,
+      "exact_d": 4,
+      "kd2_over_n": [
+        384,
+        96
+      ],
+      "k_dx_dz_over_n": [
+        384,
+        96
+      ],
+      "rate": [
+        24,
+        96
+      ],
+      "toric_3d_equiv_n": 1536,
+      "toric_3d_savings_ratio": [
+        1536,
+        96
+      ],
+      "input_relpath": "data/trivariate_tricycle_ccz/inputs/jacob_t3_96_24_4_4.txt",
+      "input_sha256": "a20ec127d7a50187c037debc65f2fb0c6b5b70998a65cde40a0893d96179f87f",
+      "ccz_verification": {
+        "gate_count": 24576,
+        "circuit_depth": 512,
+        "max_qubit_degree": 512,
+        "code_space_preserved": true,
+        "x_generators_verified": 96,
+        "stabilizer_shift_invariant": true,
+        "logical_tensor_nonzero_triples": 2616,
+        "active_logical_qubits_per_copy": [
+          21,
+          21,
+          12
+        ],
+        "decoupled_logical_ccz_count": 1,
+        "decoupled_logical_ccz_triples": [
+          [
+            11,
+            23,
+            1
+          ]
+        ],
+        "method": "jacob_cup",
+        "shift_triple_count": 768
+      },
+      "engine1_runs": [
+        {
+          "sym_mode": 1,
+          "threads": 2,
+          "split_depth": 4,
+          "maxw": 6,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 4,
+            "proven_lb": 4,
+            "complete": true,
+            "total_nodes": 35,
+            "elapsed_ms": 0,
+            "witness": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 28,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 3,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 4,
+            "proven_lb": 4,
+            "complete": true,
+            "total_nodes": 27,
+            "elapsed_ms": 0,
+            "witness": [
+              64,
+              66,
+              68,
+              70
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 10,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 15,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          }
+        },
+        {
+          "sym_mode": 0,
+          "threads": 1,
+          "split_depth": 4,
+          "maxw": 6,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 4,
+            "proven_lb": 4,
+            "complete": true,
+            "total_nodes": 681,
+            "elapsed_ms": 0,
+            "witness": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 64,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 64,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 550,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 3,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 4,
+            "proven_lb": 4,
+            "complete": true,
+            "total_nodes": 155,
+            "elapsed_ms": 0,
+            "witness": [
+              64,
+              66,
+              68,
+              70
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 32,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 32,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 76,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 15,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          }
+        }
+      ],
+      "published_ref": "arXiv:2508.08191v3 Table IV [[96,24,(4,4)]]"
+    },
+    {
+      "code_id": "menon_t1_48_6_8_4",
+      "role": "baseline",
+      "family": "4-2-2",
+      "dims": [
+        2,
+        2,
+        4
+      ],
+      "group_order": 16,
+      "polynomials": {
+        "A": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "B": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            3
+          ]
+        ],
+        "C": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "A_str": "z + y + xz + xyz^2",
+        "B_str": "yz^2 + yz^3",
+        "C_str": "y + xyz"
+      },
+      "ccz_spec": {
+        "method": "stcp",
+        "A_in": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "A_out": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "B_in": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "B_out": [
+          [
+            0,
+            1,
+            3
+          ]
+        ],
+        "C_in": [
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "C_out": [
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "n": 48,
+      "k": 6,
+      "rank_x": 14,
+      "rank_z": 28,
+      "rank_m": 14,
+      "w_x": 8,
+      "w_z": 6,
+      "w_m": 8,
+      "z_check_weights": [
+        4,
+        6
+      ],
+      "tanner_connected": true,
+      "exact_d_Z": 4,
+      "exact_d_X": 8,
+      "exact_d": 4,
+      "kd2_over_n": [
+        96,
+        48
+      ],
+      "k_dx_dz_over_n": [
+        192,
+        48
+      ],
+      "rate": [
+        6,
+        48
+      ],
+      "toric_3d_equiv_n": 384,
+      "toric_3d_savings_ratio": [
+        384,
+        48
+      ],
+      "input_relpath": "data/trivariate_tricycle_ccz/inputs/menon_t1_48_6_8_4.txt",
+      "input_sha256": "7134ac7b85e999bbd5c7153ec81cc1ee37717efa87090503c08d015fdc8ed18b",
+      "ccz_verification": {
+        "gate_count": 384,
+        "circuit_depth": 8,
+        "max_qubit_degree": 8,
+        "code_space_preserved": true,
+        "x_generators_verified": 48,
+        "stabilizer_shift_invariant": true,
+        "logical_tensor_nonzero_triples": 30,
+        "active_logical_qubits_per_copy": [
+          5,
+          5,
+          5
+        ],
+        "decoupled_logical_ccz_count": 2,
+        "decoupled_logical_ccz_triples": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            3,
+            1
+          ]
+        ],
+        "method": "stcp",
+        "shift_triple_count": 24
+      },
+      "engine1_runs": [
+        {
+          "sym_mode": 1,
+          "threads": 2,
+          "split_depth": 4,
+          "maxw": 10,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 4,
+            "proven_lb": 4,
+            "complete": true,
+            "total_nodes": 19,
+            "elapsed_ms": 0,
+            "witness": [
+              0,
+              2,
+              5,
+              7
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 12,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 3,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 8,
+            "proven_lb": 8,
+            "complete": true,
+            "total_nodes": 84,
+            "elapsed_ms": 1,
+            "witness": [
+              0,
+              1,
+              2,
+              3,
+              8,
+              9,
+              10,
+              11
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 5,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 2,
+                "tasks_done": 2,
+                "nodes": 32,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 7,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 8,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 42,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          }
+        },
+        {
+          "sym_mode": 0,
+          "threads": 1,
+          "split_depth": 4,
+          "maxw": 10,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 4,
+            "proven_lb": 4,
+            "complete": true,
+            "total_nodes": 191,
+            "elapsed_ms": 1,
+            "witness": [
+              0,
+              2,
+              5,
+              7
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 32,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 32,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 124,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 3,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 8,
+            "proven_lb": 8,
+            "complete": true,
+            "total_nodes": 264,
+            "elapsed_ms": 0,
+            "witness": [
+              16,
+              18,
+              21,
+              23,
+              25,
+              27,
+              28,
+              30
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 16,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 32,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 203,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 7,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 8,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 9,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          }
+        }
+      ],
+      "published_ref": "arXiv:2508.10714v2 Table I/II [[48,6,(8,4)]]"
+    },
+    {
+      "code_id": "menon_t1_108_12_6_4",
+      "role": "baseline",
+      "family": "4-4-2",
+      "dims": [
+        3,
+        3,
+        4
+      ],
+      "group_order": 36,
+      "polynomials": {
+        "A": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            3
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            2,
+            1,
+            0
+          ]
+        ],
+        "B": [
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            1,
+            2,
+            2
+          ]
+        ],
+        "C": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            3
+          ]
+        ],
+        "A_str": "z + xz^3 + xyz^2 + x^2y",
+        "B_str": "y^2 + y^2z^3 + xy^2z + xy^2z^2",
+        "C_str": "z + xyz^3"
+      },
+      "ccz_spec": {
+        "method": "stcp",
+        "A_in": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            3
+          ]
+        ],
+        "A_out": [
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            2,
+            1,
+            0
+          ]
+        ],
+        "B_in": [
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            2,
+            2
+          ]
+        ],
+        "B_out": [
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            1
+          ]
+        ],
+        "C_in": [
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "C_out": [
+          [
+            1,
+            1,
+            3
+          ]
+        ]
+      },
+      "n": 108,
+      "k": 12,
+      "rank_x": 32,
+      "rank_z": 64,
+      "rank_m": 32,
+      "w_x": 10,
+      "w_z": 8,
+      "w_m": 10,
+      "z_check_weights": [
+        6,
+        8
+      ],
+      "tanner_connected": true,
+      "exact_d_Z": 4,
+      "exact_d_X": 6,
+      "exact_d": 4,
+      "kd2_over_n": [
+        192,
+        108
+      ],
+      "k_dx_dz_over_n": [
+        288,
+        108
+      ],
+      "rate": [
+        12,
+        108
+      ],
+      "toric_3d_equiv_n": 768,
+      "toric_3d_savings_ratio": [
+        768,
+        108
+      ],
+      "input_relpath": "data/trivariate_tricycle_ccz/inputs/menon_t1_108_12_6_4.txt",
+      "input_sha256": "6d683353b8110579efc615948d707b5637e6864c558040714f589cc575e6d2c4",
+      "ccz_verification": {
+        "gate_count": 1728,
+        "circuit_depth": 16,
+        "max_qubit_degree": 16,
+        "code_space_preserved": true,
+        "x_generators_verified": 108,
+        "stabilizer_shift_invariant": true,
+        "logical_tensor_nonzero_triples": 390,
+        "active_logical_qubits_per_copy": [
+          12,
+          12,
+          12
+        ],
+        "decoupled_logical_ccz_count": 3,
+        "decoupled_logical_ccz_triples": [
+          [
+            3,
+            0,
+            1
+          ],
+          [
+            1,
+            4,
+            10
+          ],
+          [
+            0,
+            8,
+            4
+          ]
+        ],
+        "method": "stcp",
+        "shift_triple_count": 48
+      },
+      "engine1_runs": [
+        {
+          "sym_mode": 1,
+          "threads": 2,
+          "split_depth": 4,
+          "maxw": 8,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 4,
+            "proven_lb": 4,
+            "complete": true,
+            "total_nodes": 34,
+            "elapsed_ms": 0,
+            "witness": [
+              0,
+              17,
+              35,
+              48
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 16,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 14,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 6,
+            "proven_lb": 6,
+            "complete": true,
+            "total_nodes": 76,
+            "elapsed_ms": 0,
+            "witness": [
+              72,
+              74,
+              84,
+              86,
+              96,
+              98
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 6,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 10,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 14,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 2,
+                "tasks_done": 1,
+                "nodes": 44,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          }
+        },
+        {
+          "sym_mode": 0,
+          "threads": 1,
+          "split_depth": 4,
+          "maxw": 8,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 4,
+            "proven_lb": 4,
+            "complete": true,
+            "total_nodes": 553,
+            "elapsed_ms": 0,
+            "witness": [
+              0,
+              17,
+              35,
+              48
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 72,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 72,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 395,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 14,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 6,
+            "proven_lb": 6,
+            "complete": true,
+            "total_nodes": 582,
+            "elapsed_ms": 1,
+            "witness": [
+              72,
+              74,
+              84,
+              86,
+              96,
+              98
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 36,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 36,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 85,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 133,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 246,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 46,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          }
+        }
+      ],
+      "published_ref": "arXiv:2508.10714v2 Table I/II [[108,12,(6 or 11,4)]]",
+      "published_note": "Table I printed D_X=11 while Table II printed D_X=6; exact dual-prover certifies d_X = 6, d_Z = 4."
+    },
+    {
+      "code_id": "menon_t1_180_12_15_6",
+      "role": "baseline",
+      "family": "4-4-2",
+      "dims": [
+        3,
+        4,
+        5
+      ],
+      "group_order": 60,
+      "polynomials": {
+        "A": [
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            3,
+            0
+          ],
+          [
+            2,
+            1,
+            3
+          ],
+          [
+            2,
+            3,
+            1
+          ]
+        ],
+        "B": [
+          [
+            1,
+            1,
+            4
+          ],
+          [
+            1,
+            2,
+            2
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            2,
+            4
+          ]
+        ],
+        "C": [
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            2,
+            0,
+            1
+          ]
+        ],
+        "A_str": "yz^3 + y^3 + x^2yz^3 + x^2y^3z",
+        "B_str": "xyz^4 + xy^2z^2 + x^2yz + x^2y^2z^4",
+        "C_str": "z^4 + x^2z"
+      },
+      "ccz_spec": {
+        "method": "stcp",
+        "A_in": [
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            3,
+            1
+          ]
+        ],
+        "A_out": [
+          [
+            0,
+            3,
+            0
+          ],
+          [
+            2,
+            1,
+            3
+          ]
+        ],
+        "B_in": [
+          [
+            1,
+            1,
+            4
+          ],
+          [
+            1,
+            2,
+            2
+          ]
+        ],
+        "B_out": [
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            2,
+            4
+          ]
+        ],
+        "C_in": [
+          [
+            0,
+            0,
+            4
+          ]
+        ],
+        "C_out": [
+          [
+            2,
+            0,
+            1
+          ]
+        ]
+      },
+      "n": 180,
+      "k": 12,
+      "rank_x": 56,
+      "rank_z": 112,
+      "rank_m": 56,
+      "w_x": 10,
+      "w_z": 8,
+      "w_m": 10,
+      "z_check_weights": [
+        6,
+        8
+      ],
+      "tanner_connected": true,
+      "exact_d_Z": 6,
+      "exact_d_X": 15,
+      "exact_d": 6,
+      "kd2_over_n": [
+        432,
+        180
+      ],
+      "k_dx_dz_over_n": [
+        1080,
+        180
+      ],
+      "rate": [
+        12,
+        180
+      ],
+      "toric_3d_equiv_n": 2592,
+      "toric_3d_savings_ratio": [
+        2592,
+        180
+      ],
+      "input_relpath": "data/trivariate_tricycle_ccz/inputs/menon_t1_180_12_15_6.txt",
+      "input_sha256": "d4f28a1d2d849811a57e2a91fa32a0544aadbaba7e6764b34297bc96826c2298",
+      "ccz_verification": {
+        "gate_count": 5760,
+        "circuit_depth": 32,
+        "max_qubit_degree": 32,
+        "code_space_preserved": true,
+        "x_generators_verified": 180,
+        "stabilizer_shift_invariant": true,
+        "logical_tensor_nonzero_triples": 312,
+        "active_logical_qubits_per_copy": [
+          12,
+          12,
+          12
+        ],
+        "decoupled_logical_ccz_count": 2,
+        "decoupled_logical_ccz_triples": [
+          [
+            0,
+            2,
+            10
+          ],
+          [
+            2,
+            10,
+            0
+          ]
+        ],
+        "method": "stcp",
+        "shift_triple_count": 96
+      },
+      "engine1_runs": [
+        {
+          "sym_mode": 1,
+          "threads": 2,
+          "split_depth": 4,
+          "maxw": 18,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 6,
+            "proven_lb": 6,
+            "complete": true,
+            "total_nodes": 753,
+            "elapsed_ms": 1,
+            "witness": [
+              0,
+              12,
+              108,
+              111,
+              128,
+              138
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 16,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 46,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 165,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 75,
+                "tasks_done": 2,
+                "nodes": 522,
+                "found": true,
+                "elapsed_ms": 1
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 15,
+            "proven_lb": 15,
+            "complete": true,
+            "total_nodes": 4605,
+            "elapsed_ms": 3,
+            "witness": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              20,
+              21,
+              22,
+              23,
+              24,
+              40,
+              41,
+              42,
+              43,
+              44
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 6,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 6,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 7,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 6,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 8,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 20,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 9,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 57,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 10,
+                "tasks": 3,
+                "tasks_done": 3,
+                "nodes": 114,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 11,
+                "tasks": 25,
+                "tasks_done": 25,
+                "nodes": 213,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 12,
+                "tasks": 48,
+                "tasks_done": 48,
+                "nodes": 468,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 13,
+                "tasks": 80,
+                "tasks_done": 80,
+                "nodes": 1079,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 14,
+                "tasks": 93,
+                "tasks_done": 93,
+                "nodes": 2502,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 15,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 130,
+                "found": true,
+                "elapsed_ms": 1
+              }
+            ]
+          }
+        }
+      ],
+      "published_ref": "arXiv:2508.10714v2 Table I/II [[180,12,(15,6)]]"
+    },
+    {
+      "code_id": "tt_72_12_7_4",
+      "role": "record",
+      "family": "4-4-2",
+      "dims": [
+        24,
+        1,
+        1
+      ],
+      "group_order": 24,
+      "polynomials": {
+        "A": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            17,
+            0,
+            0
+          ]
+        ],
+        "B": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0
+          ],
+          [
+            17,
+            0,
+            0
+          ],
+          [
+            20,
+            0,
+            0
+          ]
+        ],
+        "C": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            18,
+            0,
+            0
+          ]
+        ],
+        "A_str": "1 + x^2 + x^9 + x^17",
+        "B_str": "1 + x^3 + x^17 + x^20",
+        "C_str": "1 + x^18"
+      },
+      "ccz_spec": {
+        "method": "stcp",
+        "A_in": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            17,
+            0,
+            0
+          ]
+        ],
+        "A_out": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0
+          ]
+        ],
+        "B_in": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            17,
+            0,
+            0
+          ]
+        ],
+        "B_out": [
+          [
+            3,
+            0,
+            0
+          ],
+          [
+            20,
+            0,
+            0
+          ]
+        ],
+        "C_in": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "C_out": [
+          [
+            18,
+            0,
+            0
+          ]
+        ]
+      },
+      "n": 72,
+      "k": 12,
+      "rank_x": 20,
+      "rank_z": 40,
+      "rank_m": 20,
+      "w_x": 10,
+      "w_z": 8,
+      "w_m": 10,
+      "z_check_weights": [
+        6,
+        8
+      ],
+      "tanner_connected": true,
+      "exact_d_Z": 4,
+      "exact_d_X": 7,
+      "exact_d": 4,
+      "kd2_over_n": [
+        192,
+        72
+      ],
+      "k_dx_dz_over_n": [
+        336,
+        72
+      ],
+      "rate": [
+        12,
+        72
+      ],
+      "toric_3d_equiv_n": 768,
+      "toric_3d_savings_ratio": [
+        768,
+        72
+      ],
+      "input_relpath": "data/trivariate_tricycle_ccz/inputs/tt_72_12_7_4.txt",
+      "input_sha256": "617599ad075fc8724b4409eaec614a9718817351dbc76c07bd02fd188a6c0fdc",
+      "ccz_verification": {
+        "gate_count": 1152,
+        "circuit_depth": 16,
+        "max_qubit_degree": 16,
+        "code_space_preserved": true,
+        "x_generators_verified": 72,
+        "stabilizer_shift_invariant": true,
+        "logical_tensor_nonzero_triples": 558,
+        "active_logical_qubits_per_copy": [
+          12,
+          12,
+          12
+        ],
+        "decoupled_logical_ccz_count": 3,
+        "decoupled_logical_ccz_triples": [
+          [
+            1,
+            5,
+            11
+          ],
+          [
+            5,
+            10,
+            1
+          ],
+          [
+            4,
+            6,
+            9
+          ]
+        ],
+        "method": "stcp",
+        "shift_triple_count": 48
+      },
+      "engine1_runs": [
+        {
+          "sym_mode": 1,
+          "threads": 2,
+          "split_depth": 4,
+          "maxw": 10,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 4,
+            "proven_lb": 4,
+            "complete": true,
+            "total_nodes": 9,
+            "elapsed_ms": 0,
+            "witness": [
+              0,
+              9,
+              18,
+              42
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 5,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 7,
+            "proven_lb": 7,
+            "complete": true,
+            "total_nodes": 193,
+            "elapsed_ms": 1,
+            "witness": [
+              6,
+              9,
+              12,
+              30,
+              48,
+              58,
+              65
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 6,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 12,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 31,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 1,
+                "tasks_done": 1,
+                "nodes": 39,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 7,
+                "tasks": 7,
+                "tasks_done": 4,
+                "nodes": 103,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          }
+        },
+        {
+          "sym_mode": 0,
+          "threads": 1,
+          "split_depth": 4,
+          "maxw": 10,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 4,
+            "proven_lb": 4,
+            "complete": true,
+            "total_nodes": 55,
+            "elapsed_ms": 0,
+            "witness": [
+              0,
+              9,
+              18,
+              42
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 48,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 5,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 7,
+            "proven_lb": 7,
+            "complete": true,
+            "total_nodes": 801,
+            "elapsed_ms": 1,
+            "witness": [
+              6,
+              9,
+              12,
+              30,
+              48,
+              58,
+              65
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 24,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 24,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 54,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 96,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 166,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 391,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 7,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 46,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "code_id": "tt_84_9_7_5",
+      "role": "record",
+      "family": "4-4-2",
+      "dims": [
+        28,
+        1,
+        1
+      ],
+      "group_order": 28,
+      "polynomials": {
+        "A": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0
+          ],
+          [
+            12,
+            0,
+            0
+          ],
+          [
+            15,
+            0,
+            0
+          ]
+        ],
+        "B": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            6,
+            0,
+            0
+          ],
+          [
+            27,
+            0,
+            0
+          ]
+        ],
+        "C": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            20,
+            0,
+            0
+          ]
+        ],
+        "A_str": "1 + x^3 + x^12 + x^15",
+        "B_str": "1 + x^5 + x^6 + x^27",
+        "C_str": "1 + x^20"
+      },
+      "ccz_spec": {
+        "method": "stcp",
+        "A_in": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0
+          ]
+        ],
+        "A_out": [
+          [
+            12,
+            0,
+            0
+          ],
+          [
+            15,
+            0,
+            0
+          ]
+        ],
+        "B_in": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            27,
+            0,
+            0
+          ]
+        ],
+        "B_out": [
+          [
+            6,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0
+          ]
+        ],
+        "C_in": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "C_out": [
+          [
+            20,
+            0,
+            0
+          ]
+        ]
+      },
+      "n": 84,
+      "k": 9,
+      "rank_x": 25,
+      "rank_z": 50,
+      "rank_m": 25,
+      "w_x": 10,
+      "w_z": 8,
+      "w_m": 10,
+      "z_check_weights": [
+        6,
+        8
+      ],
+      "tanner_connected": true,
+      "exact_d_Z": 5,
+      "exact_d_X": 7,
+      "exact_d": 5,
+      "kd2_over_n": [
+        225,
+        84
+      ],
+      "k_dx_dz_over_n": [
+        315,
+        84
+      ],
+      "rate": [
+        9,
+        84
+      ],
+      "toric_3d_equiv_n": 1125,
+      "toric_3d_savings_ratio": [
+        1125,
+        84
+      ],
+      "input_relpath": "data/trivariate_tricycle_ccz/inputs/tt_84_9_7_5.txt",
+      "input_sha256": "027737a466e87390bda3e6eee3b14250b238be3dbcc28edd9b0364e52b5d8091",
+      "ccz_verification": {
+        "gate_count": 2688,
+        "circuit_depth": 32,
+        "max_qubit_degree": 32,
+        "code_space_preserved": true,
+        "x_generators_verified": 84,
+        "stabilizer_shift_invariant": true,
+        "logical_tensor_nonzero_triples": 84,
+        "active_logical_qubits_per_copy": [
+          7,
+          7,
+          7
+        ],
+        "decoupled_logical_ccz_count": 2,
+        "decoupled_logical_ccz_triples": [
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            2,
+            5,
+            0
+          ]
+        ],
+        "method": "stcp",
+        "shift_triple_count": 96
+      },
+      "engine1_runs": [
+        {
+          "sym_mode": 1,
+          "threads": 2,
+          "split_depth": 4,
+          "maxw": 10,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 5,
+            "proven_lb": 5,
+            "complete": true,
+            "total_nodes": 177,
+            "elapsed_ms": 1,
+            "witness": [
+              0,
+              12,
+              16,
+              57,
+              60
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 16,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 82,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 75,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 7,
+            "proven_lb": 7,
+            "complete": true,
+            "total_nodes": 81,
+            "elapsed_ms": 0,
+            "witness": [
+              28,
+              32,
+              36,
+              40,
+              44,
+              48,
+              52
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 6,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 15,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 7,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 56,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          }
+        },
+        {
+          "sym_mode": 0,
+          "threads": 1,
+          "split_depth": 4,
+          "maxw": 10,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 5,
+            "proven_lb": 5,
+            "complete": true,
+            "total_nodes": 1466,
+            "elapsed_ms": 1,
+            "witness": [
+              0,
+              12,
+              16,
+              57,
+              60
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 56,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 56,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 180,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1099,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 75,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 7,
+            "proven_lb": 7,
+            "complete": true,
+            "total_nodes": 566,
+            "elapsed_ms": 1,
+            "witness": [
+              28,
+              32,
+              36,
+              40,
+              44,
+              48,
+              52
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 28,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 28,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 28,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 28,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 53,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 101,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 7,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 300,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "code_id": "tt_144_12_12_6",
+      "role": "record",
+      "family": "4-4-2",
+      "dims": [
+        4,
+        4,
+        3
+      ],
+      "group_order": 48,
+      "polynomials": {
+        "A": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ],
+        "B": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            2
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "C": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            1
+          ]
+        ],
+        "A_str": "1 + xy^2 + x^2yz + x^3yz^2",
+        "B_str": "1 + y^3z^2 + x + xyz",
+        "C_str": "1 + x^2z"
+      },
+      "ccz_spec": {
+        "method": "stcp",
+        "A_in": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            1,
+            1
+          ]
+        ],
+        "A_out": [
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            0
+          ]
+        ],
+        "B_in": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            2
+          ]
+        ],
+        "B_out": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "C_in": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "C_out": [
+          [
+            2,
+            0,
+            1
+          ]
+        ]
+      },
+      "n": 144,
+      "k": 12,
+      "rank_x": 44,
+      "rank_z": 88,
+      "rank_m": 44,
+      "w_x": 10,
+      "w_z": 8,
+      "w_m": 10,
+      "z_check_weights": [
+        6,
+        8
+      ],
+      "tanner_connected": true,
+      "exact_d_Z": 6,
+      "exact_d_X": 12,
+      "exact_d": 6,
+      "kd2_over_n": [
+        432,
+        144
+      ],
+      "k_dx_dz_over_n": [
+        864,
+        144
+      ],
+      "rate": [
+        12,
+        144
+      ],
+      "toric_3d_equiv_n": 2592,
+      "toric_3d_savings_ratio": [
+        2592,
+        144
+      ],
+      "input_relpath": "data/trivariate_tricycle_ccz/inputs/tt_144_12_12_6.txt",
+      "input_sha256": "e4e4d48d7d25ac9870d18679528dd2ed70a3e3c74c4eca16b2f008f03f289098",
+      "ccz_verification": {
+        "gate_count": 4608,
+        "circuit_depth": 32,
+        "max_qubit_degree": 32,
+        "code_space_preserved": true,
+        "x_generators_verified": 144,
+        "stabilizer_shift_invariant": true,
+        "logical_tensor_nonzero_triples": 504,
+        "active_logical_qubits_per_copy": [
+          12,
+          12,
+          12
+        ],
+        "decoupled_logical_ccz_count": 2,
+        "decoupled_logical_ccz_triples": [
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            3,
+            4,
+            0
+          ]
+        ],
+        "method": "stcp",
+        "shift_triple_count": 96
+      },
+      "engine1_runs": [
+        {
+          "sym_mode": 1,
+          "threads": 2,
+          "split_depth": 4,
+          "maxw": 14,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 6,
+            "proven_lb": 6,
+            "complete": true,
+            "total_nodes": 716,
+            "elapsed_ms": 0,
+            "witness": [
+              96,
+              97,
+              98,
+              120,
+              121,
+              122
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 82,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 629,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 12,
+            "proven_lb": 12,
+            "complete": true,
+            "total_nodes": 1020,
+            "elapsed_ms": 1,
+            "witness": [
+              6,
+              22,
+              34,
+              38,
+              60,
+              64,
+              74,
+              82,
+              96,
+              102,
+              118,
+              137
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 8,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 7,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 8,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 44,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 9,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 10,
+                "tasks": 20,
+                "tasks_done": 20,
+                "nodes": 238,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 11,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 12,
+                "tasks": 80,
+                "tasks_done": 41,
+                "nodes": 722,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "code_id": "tt_162_24_12_6",
+      "role": "record",
+      "family": "4-4-4",
+      "dims": [
+        6,
+        3,
+        3
+      ],
+      "group_order": 54,
+      "polynomials": {
+        "A": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            5,
+            2,
+            0
+          ]
+        ],
+        "B": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            5,
+            2,
+            2
+          ]
+        ],
+        "C": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            3,
+            0,
+            1
+          ],
+          [
+            3,
+            2,
+            2
+          ]
+        ],
+        "A_str": "1 + y^2 + x + x^5y^2",
+        "B_str": "1 + y + xy^2z + x^5y^2z^2",
+        "C_str": "1 + y^2 + x^3z + x^3y^2z^2"
+      },
+      "ccz_spec": {
+        "method": "stcp",
+        "A_in": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "A_out": [
+          [
+            5,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ]
+        ],
+        "B_in": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            2,
+            2
+          ]
+        ],
+        "B_out": [
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "C_in": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            1
+          ]
+        ],
+        "C_out": [
+          [
+            3,
+            2,
+            2
+          ],
+          [
+            0,
+            2,
+            0
+          ]
+        ]
+      },
+      "n": 162,
+      "k": 24,
+      "rank_x": 46,
+      "rank_z": 92,
+      "rank_m": 46,
+      "w_x": 12,
+      "w_z": 8,
+      "w_m": 12,
+      "z_check_weights": [
+        8
+      ],
+      "tanner_connected": true,
+      "exact_d_Z": 6,
+      "exact_d_X": 12,
+      "exact_d": 6,
+      "kd2_over_n": [
+        864,
+        162
+      ],
+      "k_dx_dz_over_n": [
+        1728,
+        162
+      ],
+      "rate": [
+        24,
+        162
+      ],
+      "toric_3d_equiv_n": 5184,
+      "toric_3d_savings_ratio": [
+        5184,
+        162
+      ],
+      "input_relpath": "data/trivariate_tricycle_ccz/inputs/tt_162_24_12_6.txt",
+      "input_sha256": "61d53b264d3bb4d935177411e1870cdd02ebd0804c7f60b8dd62aa7f35deddab",
+      "ccz_verification": {
+        "gate_count": 20736,
+        "circuit_depth": 128,
+        "max_qubit_degree": 128,
+        "code_space_preserved": true,
+        "x_generators_verified": 162,
+        "stabilizer_shift_invariant": true,
+        "logical_tensor_nonzero_triples": 3168,
+        "active_logical_qubits_per_copy": [
+          23,
+          23,
+          23
+        ],
+        "decoupled_logical_ccz_count": 3,
+        "decoupled_logical_ccz_triples": [
+          [
+            9,
+            12,
+            4
+          ],
+          [
+            3,
+            9,
+            13
+          ],
+          [
+            14,
+            5,
+            9
+          ]
+        ],
+        "method": "stcp",
+        "shift_triple_count": 384
+      },
+      "engine1_runs": [
+        {
+          "sym_mode": 1,
+          "threads": 2,
+          "split_depth": 4,
+          "maxw": 14,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 6,
+            "proven_lb": 6,
+            "complete": true,
+            "total_nodes": 1395,
+            "elapsed_ms": 1,
+            "witness": [
+              54,
+              76,
+              98,
+              114,
+              127,
+              149
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 3,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 3,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 24,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 60,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 289,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 111,
+                "tasks_done": 11,
+                "nodes": 1016,
+                "found": true,
+                "elapsed_ms": 1
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 12,
+            "proven_lb": 12,
+            "complete": true,
+            "total_nodes": 4314,
+            "elapsed_ms": 3,
+            "witness": [
+              0,
+              13,
+              26,
+              27,
+              40,
+              53,
+              108,
+              121,
+              134,
+              135,
+              148,
+              161
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 3,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 3,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 13,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 13,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 16,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 24,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 7,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 49,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 8,
+                "tasks": 3,
+                "tasks_done": 3,
+                "nodes": 102,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 9,
+                "tasks": 13,
+                "tasks_done": 13,
+                "nodes": 245,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 10,
+                "tasks": 86,
+                "tasks_done": 86,
+                "nodes": 648,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 11,
+                "tasks": 188,
+                "tasks_done": 188,
+                "nodes": 2330,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 12,
+                "tasks": 245,
+                "tasks_done": 17,
+                "nodes": 868,
+                "found": true,
+                "elapsed_ms": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "code_id": "tt_180_12_16_7",
+      "role": "record",
+      "family": "4-4-2",
+      "dims": [
+        3,
+        4,
+        5
+      ],
+      "group_order": 60,
+      "polynomials": {
+        "A": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            3,
+            2
+          ]
+        ],
+        "B": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            1,
+            3
+          ]
+        ],
+        "C": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        "A_str": "1 + yz^4 + xz + xy^3z^2",
+        "B_str": "1 + yz + xz^2 + xyz^3",
+        "C_str": "1 + y^2z^4"
+      },
+      "ccz_spec": {
+        "method": "stcp",
+        "A_in": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            3,
+            2
+          ]
+        ],
+        "A_out": [
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "B_in": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ]
+        ],
+        "B_out": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            3
+          ]
+        ],
+        "C_in": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "C_out": [
+          [
+            0,
+            2,
+            4
+          ]
+        ]
+      },
+      "n": 180,
+      "k": 12,
+      "rank_x": 56,
+      "rank_z": 112,
+      "rank_m": 56,
+      "w_x": 10,
+      "w_z": 8,
+      "w_m": 10,
+      "z_check_weights": [
+        6,
+        8
+      ],
+      "tanner_connected": true,
+      "exact_d_Z": 7,
+      "exact_d_X": 16,
+      "exact_d": 7,
+      "kd2_over_n": [
+        588,
+        180
+      ],
+      "k_dx_dz_over_n": [
+        1344,
+        180
+      ],
+      "rate": [
+        12,
+        180
+      ],
+      "toric_3d_equiv_n": 4116,
+      "toric_3d_savings_ratio": [
+        4116,
+        180
+      ],
+      "input_relpath": "data/trivariate_tricycle_ccz/inputs/tt_180_12_16_7.txt",
+      "input_sha256": "05943118de1596883e8075cc84d65a05746cc90c393ae07947ec259c7a552cc9",
+      "ccz_verification": {
+        "gate_count": 5760,
+        "circuit_depth": 32,
+        "max_qubit_degree": 32,
+        "code_space_preserved": true,
+        "x_generators_verified": 180,
+        "stabilizer_shift_invariant": true,
+        "logical_tensor_nonzero_triples": 624,
+        "active_logical_qubits_per_copy": [
+          12,
+          12,
+          12
+        ],
+        "decoupled_logical_ccz_count": 2,
+        "decoupled_logical_ccz_triples": [
+          [
+            5,
+            7,
+            10
+          ],
+          [
+            7,
+            10,
+            5
+          ]
+        ],
+        "method": "stcp",
+        "shift_triple_count": 96
+      },
+      "engine1_runs": [
+        {
+          "sym_mode": 1,
+          "threads": 2,
+          "split_depth": 4,
+          "maxw": 18,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 7,
+            "proven_lb": 7,
+            "complete": true,
+            "total_nodes": 2269,
+            "elapsed_ms": 2,
+            "witness": [
+              0,
+              48,
+              93,
+              120,
+              125,
+              142,
+              151
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 16,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 50,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 169,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 62,
+                "tasks_done": 62,
+                "nodes": 958,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 7,
+                "tasks": 351,
+                "tasks_done": 23,
+                "nodes": 1072,
+                "found": true,
+                "elapsed_ms": 1
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 16,
+            "proven_lb": 16,
+            "complete": true,
+            "total_nodes": 9200,
+            "elapsed_ms": 4,
+            "witness": [
+              13,
+              19,
+              25,
+              31,
+              60,
+              69,
+              82,
+              86,
+              120,
+              122,
+              126,
+              128,
+              129,
+              130,
+              132,
+              136
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 6,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 7,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 8,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 25,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 9,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 10,
+                "tasks": 10,
+                "tasks_done": 10,
+                "nodes": 139,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 11,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 12,
+                "tasks": 55,
+                "tasks_done": 55,
+                "nodes": 700,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 13,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 14,
+                "tasks": 98,
+                "tasks_done": 98,
+                "nodes": 3789,
+                "found": false,
+                "elapsed_ms": 2
+              },
+              {
+                "w": 15,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 16,
+                "tasks": 100,
+                "tasks_done": 19,
+                "nodes": 4531,
+                "found": true,
+                "elapsed_ms": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "code_id": "tt_240_18_16_8",
+      "role": "record",
+      "family": "4-4-4",
+      "dims": [
+        4,
+        4,
+        5
+      ],
+      "group_order": 80,
+      "polynomials": {
+        "A": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            2
+          ],
+          [
+            2,
+            3,
+            3
+          ],
+          [
+            3,
+            1,
+            0
+          ]
+        ],
+        "B": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "C": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            2,
+            1,
+            4
+          ],
+          [
+            3,
+            2,
+            2
+          ]
+        ],
+        "A_str": "1 + xy^2z^2 + x^2y^3z^3 + x^3y",
+        "B_str": "1 + yz^3 + xz^2 + xy",
+        "C_str": "1 + xy^3z + x^2yz^4 + x^3y^2z^2"
+      },
+      "ccz_spec": {
+        "method": "stcp",
+        "A_in": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            2
+          ]
+        ],
+        "A_out": [
+          [
+            2,
+            3,
+            3
+          ],
+          [
+            3,
+            1,
+            0
+          ]
+        ],
+        "B_in": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ]
+        ],
+        "B_out": [
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "C_in": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            2,
+            2
+          ]
+        ],
+        "C_out": [
+          [
+            2,
+            1,
+            4
+          ],
+          [
+            1,
+            3,
+            1
+          ]
+        ]
+      },
+      "n": 240,
+      "k": 18,
+      "rank_x": 74,
+      "rank_z": 148,
+      "rank_m": 74,
+      "w_x": 12,
+      "w_z": 8,
+      "w_m": 12,
+      "z_check_weights": [
+        8
+      ],
+      "tanner_connected": true,
+      "exact_d_Z": 8,
+      "exact_d_X": 16,
+      "exact_d": 8,
+      "kd2_over_n": [
+        1152,
+        240
+      ],
+      "k_dx_dz_over_n": [
+        2304,
+        240
+      ],
+      "rate": [
+        18,
+        240
+      ],
+      "toric_3d_equiv_n": 9216,
+      "toric_3d_savings_ratio": [
+        9216,
+        240
+      ],
+      "input_relpath": "data/trivariate_tricycle_ccz/inputs/tt_240_18_16_8.txt",
+      "input_sha256": "47ba22690fb0674b43f23560eaf16c6b31ec978026adc6b2ed8e44e1df961dbd",
+      "ccz_verification": {
+        "gate_count": 30720,
+        "circuit_depth": 128,
+        "max_qubit_degree": 128,
+        "code_space_preserved": true,
+        "x_generators_verified": 240,
+        "stabilizer_shift_invariant": true,
+        "logical_tensor_nonzero_triples": 1710,
+        "active_logical_qubits_per_copy": [
+          18,
+          18,
+          18
+        ],
+        "decoupled_logical_ccz_count": 2,
+        "decoupled_logical_ccz_triples": [
+          [
+            0,
+            1,
+            5
+          ],
+          [
+            1,
+            5,
+            0
+          ]
+        ],
+        "method": "stcp",
+        "shift_triple_count": 384
+      },
+      "engine1_runs": [
+        {
+          "sym_mode": 1,
+          "threads": 2,
+          "split_depth": 4,
+          "maxw": 18,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 8,
+            "proven_lb": 8,
+            "complete": true,
+            "total_nodes": 4669,
+            "elapsed_ms": 3,
+            "witness": [
+              80,
+              102,
+              113,
+              127,
+              138,
+              155,
+              168,
+              223
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 3,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 95,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 160,
+                "tasks_done": 160,
+                "nodes": 2141,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 7,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 8,
+                "tasks": 1223,
+                "tasks_done": 20,
+                "nodes": 2426,
+                "found": true,
+                "elapsed_ms": 2
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 16,
+            "proven_lb": 16,
+            "complete": true,
+            "total_nodes": 56253,
+            "elapsed_ms": 22,
+            "witness": [
+              0,
+              32,
+              33,
+              40,
+              80,
+              102,
+              105,
+              130,
+              143,
+              155,
+              184,
+              185,
+              193,
+              223,
+              226,
+              232
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 3,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 3,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 23,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 7,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 8,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 82,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 9,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 10,
+                "tasks": 30,
+                "tasks_done": 30,
+                "nodes": 375,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 11,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 12,
+                "tasks": 154,
+                "tasks_done": 154,
+                "nodes": 2380,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 13,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 14,
+                "tasks": 263,
+                "tasks_done": 263,
+                "nodes": 19688,
+                "found": false,
+                "elapsed_ms": 7
+              },
+              {
+                "w": 15,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 16,
+                "tasks": 281,
+                "tasks_done": 65,
+                "nodes": 33691,
+                "found": true,
+                "elapsed_ms": 13
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "code_id": "tt_270_12_18_8",
+      "role": "record",
+      "family": "4-4-2",
+      "dims": [
+        3,
+        5,
+        6
+      ],
+      "group_order": 90,
+      "polynomials": {
+        "A": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            4
+          ],
+          [
+            1,
+            4,
+            5
+          ],
+          [
+            2,
+            0,
+            3
+          ]
+        ],
+        "B": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            4,
+            2
+          ]
+        ],
+        "C": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            3,
+            2
+          ]
+        ],
+        "A_str": "1 + xyz^4 + xy^4z^5 + x^2z^3",
+        "B_str": "1 + yz^3 + y^3z^5 + y^4z^2",
+        "C_str": "1 + xy^3z^2"
+      },
+      "ccz_spec": {
+        "method": "stcp",
+        "A_in": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            4
+          ]
+        ],
+        "A_out": [
+          [
+            1,
+            4,
+            5
+          ],
+          [
+            2,
+            0,
+            3
+          ]
+        ],
+        "B_in": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            5
+          ]
+        ],
+        "B_out": [
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            4,
+            2
+          ]
+        ],
+        "C_in": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "C_out": [
+          [
+            1,
+            3,
+            2
+          ]
+        ]
+      },
+      "n": 270,
+      "k": 12,
+      "rank_x": 86,
+      "rank_z": 172,
+      "rank_m": 86,
+      "w_x": 10,
+      "w_z": 8,
+      "w_m": 10,
+      "z_check_weights": [
+        6,
+        8
+      ],
+      "tanner_connected": true,
+      "exact_d_Z": 8,
+      "exact_d_X": 18,
+      "exact_d": 8,
+      "kd2_over_n": [
+        768,
+        270
+      ],
+      "k_dx_dz_over_n": [
+        1728,
+        270
+      ],
+      "rate": [
+        12,
+        270
+      ],
+      "toric_3d_equiv_n": 6144,
+      "toric_3d_savings_ratio": [
+        6144,
+        270
+      ],
+      "input_relpath": "data/trivariate_tricycle_ccz/inputs/tt_270_12_18_8.txt",
+      "input_sha256": "a4f28acb4d7da5544bb4a9f78b1dc24553be0ec791910b4de2d7ff8fd3e1e269",
+      "ccz_verification": {
+        "gate_count": 8640,
+        "circuit_depth": 32,
+        "max_qubit_degree": 32,
+        "code_space_preserved": true,
+        "x_generators_verified": 270,
+        "stabilizer_shift_invariant": true,
+        "logical_tensor_nonzero_triples": 588,
+        "active_logical_qubits_per_copy": [
+          12,
+          12,
+          12
+        ],
+        "decoupled_logical_ccz_count": 2,
+        "decoupled_logical_ccz_triples": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            2,
+            4,
+            0
+          ]
+        ],
+        "method": "stcp",
+        "shift_triple_count": 96
+      },
+      "engine1_runs": [
+        {
+          "sym_mode": 1,
+          "threads": 2,
+          "split_depth": 4,
+          "maxw": 20,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 8,
+            "proven_lb": 8,
+            "complete": true,
+            "total_nodes": 6246,
+            "elapsed_ms": 5,
+            "witness": [
+              0,
+              13,
+              166,
+              176,
+              180,
+              193,
+              240,
+              263
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 16,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 90,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 227,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 66,
+                "tasks_done": 66,
+                "nodes": 1008,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 7,
+                "tasks": 294,
+                "tasks_done": 294,
+                "nodes": 3732,
+                "found": false,
+                "elapsed_ms": 2
+              },
+              {
+                "w": 8,
+                "tasks": 575,
+                "tasks_done": 15,
+                "nodes": 1169,
+                "found": true,
+                "elapsed_ms": 2
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 18,
+            "proven_lb": 18,
+            "complete": true,
+            "total_nodes": 48759,
+            "elapsed_ms": 18,
+            "witness": [
+              9,
+              12,
+              17,
+              43,
+              52,
+              67,
+              98,
+              111,
+              121,
+              134,
+              153,
+              166,
+              180,
+              189,
+              192,
+              221,
+              244,
+              247
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 6,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 6,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 7,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 25,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 8,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 42,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 9,
+                "tasks": 2,
+                "tasks_done": 2,
+                "nodes": 67,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 10,
+                "tasks": 10,
+                "tasks_done": 10,
+                "nodes": 130,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 11,
+                "tasks": 36,
+                "tasks_done": 36,
+                "nodes": 308,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 12,
+                "tasks": 58,
+                "tasks_done": 58,
+                "nodes": 618,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 13,
+                "tasks": 76,
+                "tasks_done": 76,
+                "nodes": 1216,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 14,
+                "tasks": 91,
+                "tasks_done": 91,
+                "nodes": 2387,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 15,
+                "tasks": 97,
+                "tasks_done": 97,
+                "nodes": 5123,
+                "found": false,
+                "elapsed_ms": 2
+              },
+              {
+                "w": 16,
+                "tasks": 98,
+                "tasks_done": 98,
+                "nodes": 10634,
+                "found": false,
+                "elapsed_ms": 4
+              },
+              {
+                "w": 17,
+                "tasks": 99,
+                "tasks_done": 99,
+                "nodes": 22412,
+                "found": false,
+                "elapsed_ms": 7
+              },
+              {
+                "w": 18,
+                "tasks": 99,
+                "tasks_done": 9,
+                "nodes": 5781,
+                "found": true,
+                "elapsed_ms": 2
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "code_id": "tt_276_3_34_8",
+      "role": "record",
+      "family": "2-2-2",
+      "dims": [
+        92,
+        1,
+        1
+      ],
+      "group_order": 92,
+      "polynomials": {
+        "A": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "B": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            35,
+            0,
+            0
+          ]
+        ],
+        "C": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            41,
+            0,
+            0
+          ]
+        ],
+        "A_str": "1 + x",
+        "B_str": "1 + x^35",
+        "C_str": "1 + x^41"
+      },
+      "ccz_spec": {
+        "method": "jacob_cup",
+        "A_in": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "A_out": [
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "B_in": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "B_out": [
+          [
+            35,
+            0,
+            0
+          ]
+        ],
+        "C_in": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "C_out": [
+          [
+            41,
+            0,
+            0
+          ]
+        ]
+      },
+      "n": 276,
+      "k": 3,
+      "rank_x": 91,
+      "rank_z": 182,
+      "rank_m": 91,
+      "w_x": 6,
+      "w_z": 4,
+      "w_m": 6,
+      "z_check_weights": [
+        4
+      ],
+      "tanner_connected": true,
+      "exact_d_Z": 8,
+      "exact_d_X": 34,
+      "exact_d": 8,
+      "kd2_over_n": [
+        192,
+        276
+      ],
+      "k_dx_dz_over_n": [
+        816,
+        276
+      ],
+      "rate": [
+        3,
+        276
+      ],
+      "toric_3d_equiv_n": 1536,
+      "toric_3d_savings_ratio": [
+        1536,
+        276
+      ],
+      "input_relpath": "data/trivariate_tricycle_ccz/inputs/tt_276_3_34_8.txt",
+      "input_sha256": "11c9e3f2ebad0fb14a7357f2a8d53cdb33d77b0e9060942c59c8ec9e800e88c7",
+      "ccz_verification": {
+        "gate_count": 552,
+        "circuit_depth": 2,
+        "max_qubit_degree": 2,
+        "code_space_preserved": true,
+        "x_generators_verified": 276,
+        "stabilizer_shift_invariant": true,
+        "logical_tensor_nonzero_triples": 6,
+        "active_logical_qubits_per_copy": [
+          3,
+          3,
+          3
+        ],
+        "decoupled_logical_ccz_count": 2,
+        "decoupled_logical_ccz_triples": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            0
+          ]
+        ],
+        "method": "jacob_cup",
+        "shift_triple_count": 6
+      },
+      "engine1_runs": [
+        {
+          "sym_mode": 1,
+          "threads": 2,
+          "split_depth": 4,
+          "maxw": 36,
+          "sector_Z": {
+            "side": "Z",
+            "exact_d": 8,
+            "proven_lb": 8,
+            "complete": true,
+            "total_nodes": 710,
+            "elapsed_ms": 1,
+            "witness": [
+              0,
+              1,
+              88,
+              89,
+              90,
+              91,
+              179,
+              185
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 2,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 38,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 92,
+                "tasks_done": 92,
+                "nodes": 530,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 7,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 8,
+                "tasks": 92,
+                "tasks_done": 0,
+                "nodes": 136,
+                "found": true,
+                "elapsed_ms": 0
+              }
+            ]
+          },
+          "sector_X": {
+            "side": "X",
+            "exact_d": 34,
+            "proven_lb": 34,
+            "complete": true,
+            "total_nodes": 2503564,
+            "elapsed_ms": 653,
+            "witness": [
+              0,
+              5,
+              10,
+              15,
+              21,
+              25,
+              31,
+              35,
+              41,
+              46,
+              51,
+              56,
+              61,
+              66,
+              72,
+              76,
+              82,
+              86,
+              96,
+              101,
+              111,
+              112,
+              121,
+              122,
+              132,
+              137,
+              142,
+              152,
+              162,
+              163,
+              173,
+              183,
+              245,
+              270
+            ],
+            "levels": [
+              {
+                "w": 1,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 2,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 3,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 4,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 1,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 5,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 4,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 6,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 10,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 7,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 10,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 8,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 13,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 9,
+                "tasks": 0,
+                "tasks_done": 0,
+                "nodes": 33,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 10,
+                "tasks": 7,
+                "tasks_done": 7,
+                "nodes": 62,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 11,
+                "tasks": 17,
+                "tasks_done": 17,
+                "nodes": 96,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 12,
+                "tasks": 22,
+                "tasks_done": 22,
+                "nodes": 151,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 13,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 200,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 14,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 293,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 15,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 419,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 16,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 645,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 17,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 969,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 18,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 1492,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 19,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 2186,
+                "found": false,
+                "elapsed_ms": 0
+              },
+              {
+                "w": 20,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 3394,
+                "found": false,
+                "elapsed_ms": 1
+              },
+              {
+                "w": 21,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 5177,
+                "found": false,
+                "elapsed_ms": 2
+              },
+              {
+                "w": 22,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 7849,
+                "found": false,
+                "elapsed_ms": 2
+              },
+              {
+                "w": 23,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 11738,
+                "found": false,
+                "elapsed_ms": 3
+              },
+              {
+                "w": 24,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 16992,
+                "found": false,
+                "elapsed_ms": 5
+              },
+              {
+                "w": 25,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 27718,
+                "found": false,
+                "elapsed_ms": 7
+              },
+              {
+                "w": 26,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 42987,
+                "found": false,
+                "elapsed_ms": 12
+              },
+              {
+                "w": 27,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 61307,
+                "found": false,
+                "elapsed_ms": 17
+              },
+              {
+                "w": 28,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 97515,
+                "found": false,
+                "elapsed_ms": 28
+              },
+              {
+                "w": 29,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 140610,
+                "found": false,
+                "elapsed_ms": 41
+              },
+              {
+                "w": 30,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 239635,
+                "found": false,
+                "elapsed_ms": 64
+              },
+              {
+                "w": 31,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 368700,
+                "found": false,
+                "elapsed_ms": 93
+              },
+              {
+                "w": 32,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 542815,
+                "found": false,
+                "elapsed_ms": 139
+              },
+              {
+                "w": 33,
+                "tasks": 23,
+                "tasks_done": 23,
+                "nodes": 896240,
+                "found": false,
+                "elapsed_ms": 224
+              },
+              {
+                "w": 34,
+                "tasks": 23,
+                "tasks_done": 0,
+                "nodes": 34300,
+                "found": true,
+                "elapsed_ms": 12
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

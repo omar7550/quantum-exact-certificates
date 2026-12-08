@@ -1,6 +1,6 @@
 {
   "repository": "omar7550/quantum-exact-certificates",
-  "module_count": 7,
+  "module_count": 8,
   "modules": [
     {
       "folder": "coloring-game-quantum-value",
@@ -49,6 +49,14 @@
       "file_count": 13,
       "has_verify_sh": true,
       "has_checksums": false
+    },
+    {
+      "folder": "trivariate-tricycle-ccz",
+      "previous_repo": "omar7550/qc-lab",
+      "imported_commit": "32431ecdbc08e3377d823e8a1e41d3e444d66bc8",
+      "file_count": 32,
+      "has_verify_sh": true,
+      "has_checksums": true
     },
     {
       "folder": "weiner-state-discrimination-facets",
