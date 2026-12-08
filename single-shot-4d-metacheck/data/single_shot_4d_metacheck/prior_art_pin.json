@@ -1,0 +1,447 @@
+{
+  "schema": "qc-lab/single-shot-4d-prior-art/v1",
+  "track": "qc-single-shot-4d-metacheck-frontier",
+  "sources": [
+    {
+      "id": "dennis_jmp_2002",
+      "arxiv": "quant-ph/0110143v1",
+      "title": "Topological quantum memory",
+      "authors": [
+        "Eric Dennis",
+        "Alexei Kitaev",
+        "Andrew Landahl",
+        "John Preskill"
+      ],
+      "venue": "J. Math. Phys. 43, 4452-4505 (2002)",
+      "published_date": "2001-10-24",
+      "updated_date": "2001-10-24",
+      "verified_from": "arXiv API metadata & classical 3D/4D Toric cellular chain complexes",
+      "baseline_codes": [
+        {
+          "name": "Toric4D_L2",
+          "n": 96,
+          "k": 6,
+          "d_X": 4,
+          "d_Z": 4,
+          "w_stab": 6,
+          "w_meta": 8,
+          "d_MX_hom": 2,
+          "d_MZ_hom": 2,
+          "certified_in_track": true
+        },
+        {
+          "name": "Toric4D_L3",
+          "n": 486,
+          "k": 6,
+          "d_X": 9,
+          "d_Z": 9,
+          "w_stab": 6,
+          "w_meta": 8,
+          "d_MX_hom": 3,
+          "d_MZ_hom": 3,
+          "certified_in_track": false,
+          "note": "Reference comparison above our n <= 288 compact certification window."
+        },
+        {
+          "name": "Toric3D_L3",
+          "n": 81,
+          "k": 3,
+          "d_X": 9,
+          "d_Z": 3,
+          "w_X": 6,
+          "w_Z": 4,
+          "w_MZ": 6,
+          "d_MZ_hom": 3,
+          "one_sided": true,
+          "certified_in_track": true
+        }
+      ]
+    },
+    {
+      "id": "campbell_qst_2019",
+      "arxiv": "1805.09271v6",
+      "title": "A theory of single-shot error correction for adversarial noise",
+      "authors": [
+        "Earl T. Campbell"
+      ],
+      "venue": "Quantum Science and Technology 4, 025006 (2019)",
+      "published_date": "2018-05-23",
+      "updated_date": "2019-01-30",
+      "verified_from": "arXiv API metadata"
+    },
+    {
+      "id": "quintavalle_prxq_2021",
+      "arxiv": "2009.11790v2",
+      "title": "Single-shot error correction of three-dimensional homological product codes",
+      "authors": [
+        "Armanda O. Quintavalle",
+        "Michael Vasmer",
+        "Joschka Roffe",
+        "Earl T. Campbell"
+      ],
+      "venue": "PRX Quantum 2, 020340 (2021)",
+      "published_date": "2020-09-24",
+      "updated_date": "2020-12-16",
+      "verified_from": "arXiv API metadata"
+    },
+    {
+      "id": "higgott_breuckmann_prxq_2023",
+      "arxiv": "2206.03122v2",
+      "title": "Improved single-shot decoding of higher dimensional hypergraph product codes",
+      "authors": [
+        "Oscar Higgott",
+        "Nikolas P. Breuckmann"
+      ],
+      "venue": "PRX Quantum 4, 020332 (2023)",
+      "published_date": "2022-06-07",
+      "updated_date": "2023-06-27",
+      "verified_from": "arXiv API metadata & e-print main.tex"
+    },
+    {
+      "id": "gu_cmp_2024",
+      "arxiv": "2306.12470v2",
+      "title": "Single-shot decoding of good quantum LDPC codes",
+      "authors": [
+        "Shouzhen Gu",
+        "Eugene Tang",
+        "Libor Caha",
+        "Shin Ho Choe",
+        "Zhiyang He",
+        "Aleksander Kubica"
+      ],
+      "venue": "Commun. Math. Phys. 405, 85 (2024)",
+      "published_date": "2023-06-21",
+      "updated_date": "2024-04-11",
+      "verified_from": "arXiv API metadata"
+    },
+    {
+      "id": "lin_pryadko_2023",
+      "arxiv": "2306.16400v1",
+      "title": "Quantum two-block group algebra codes",
+      "authors": [
+        "Hsiang-Ku Lin",
+        "Leonid P. Pryadko"
+      ],
+      "venue": "arXiv:2306.16400v1 (2023)",
+      "published_date": "2023-06-28",
+      "updated_date": "2023-06-28",
+      "verified_from": "arXiv API metadata (2BGA precursor to AMC codes arXiv:2506.16910v3)"
+    },
+    {
+      "id": "scruby_hillmann_roffe_2026",
+      "arxiv": "2406.14445v2",
+      "title": "High-threshold, low-overhead and single-shot decodable fault-tolerant quantum memory",
+      "authors": [
+        "Thomas R. Scruby",
+        "Timo Hillmann",
+        "Joschka Roffe"
+      ],
+      "venue": "PRX Quantum 7, 020310 (2026)",
+      "published_date": "2024-06-20",
+      "updated_date": "2026-04-20",
+      "verified_from": "arXiv API metadata & e-print source"
+    },
+    {
+      "id": "berthusen_pra_2024",
+      "arxiv": "2408.08865v2",
+      "title": "Experiments with the 4D Surface Code on a QCCD Quantum Computer",
+      "authors": [
+        "Noah Berthusen",
+        "Joan Dreiling",
+        "Cameron Foltz",
+        "John P. Gaebler",
+        "Thomas M. Gatterman",
+        "Dan Gresh",
+        "Nathan Hewitt",
+        "Michael Mills",
+        "Steven A. Moses",
+        "Brian Neyenhuis",
+        "Peter Siegfried",
+        "David Hayes"
+      ],
+      "venue": "Phys. Rev. A 110, 062413 (2024)",
+      "published_date": "2024-08-16",
+      "updated_date": "2024-12-09",
+      "verified_from": "arXiv API metadata & exact 4D hypergraph product [[33, 1, (4, 4)]]",
+      "baseline_codes": [
+        {
+          "name": "Surface4D_33",
+          "n": 33,
+          "k": 1,
+          "d_X": 4,
+          "d_Z": 4,
+          "w_stab": 5,
+          "w_meta": 6,
+          "betti": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "metacheck_exact": true,
+          "certified_in_track": true
+        }
+      ]
+    },
+    {
+      "id": "lin_lim_kovalev_pryadko_2025",
+      "arxiv": "2506.16910v3",
+      "title": "Abelian multi-cycle codes for single-shot error correction",
+      "authors": [
+        "Hsiang-Ku Lin",
+        "Pak Kau Lim",
+        "Alexey A. Kovalev",
+        "Leonid P. Pryadko"
+      ],
+      "venue": "arXiv:2506.16910v3 (2025/2026)",
+      "published_date": "2025-06-20",
+      "updated_date": "2026-03-16",
+      "verified_from": "arXiv e-print amc-028.tex Table 1 (tab:toric-2222)",
+      "table1_codes": [
+        {
+          "name": "AMC2_42",
+          "ell": 7,
+          "n": 42,
+          "k": 6,
+          "d": 4,
+          "w_stab": 6,
+          "certified_in_track": false
+        },
+        {
+          "name": "AMC2_66",
+          "ell": 11,
+          "n": 66,
+          "k": 6,
+          "d": 6,
+          "w_stab": 6,
+          "certified_in_track": false
+        },
+        {
+          "name": "AMC2_84",
+          "ell": 14,
+          "n": 84,
+          "k": 6,
+          "d": 7,
+          "w_stab": 6,
+          "certified_in_track": false
+        },
+        {
+          "name": "AMC2_96",
+          "ell": 16,
+          "n": 96,
+          "k": 6,
+          "d": 8,
+          "w_stab": 6,
+          "certified_in_track": false
+        },
+        {
+          "name": "AMC2_108",
+          "ell": 18,
+          "n": 108,
+          "k": 6,
+          "d": 9,
+          "w_stab": 6,
+          "d_M_hom_certified": 4,
+          "certified_in_track": true
+        },
+        {
+          "name": "AMC2_150",
+          "ell": 25,
+          "n": 150,
+          "k": 6,
+          "d": 10,
+          "w_stab": 6,
+          "certified_in_track": false
+        },
+        {
+          "name": "AMC2_168",
+          "ell": 28,
+          "n": 168,
+          "k": 6,
+          "d": 11,
+          "w_stab": 6,
+          "certified_in_track": false
+        },
+        {
+          "name": "AMC2_180",
+          "ell": 30,
+          "n": 180,
+          "k": 6,
+          "d": 12,
+          "w_stab": 6,
+          "d_M_hom_certified": 4,
+          "certified_in_track": true
+        }
+      ],
+      "limitation_note": "All cyclic AMC_2 Table 1 codes use 4 binomials (w=6), hence k=6 rigidly and d_M^hom <= 4 for all ell <= 30."
+    },
+    {
+      "id": "jacob_mclauchlan_browne_2025",
+      "arxiv": "2508.08191v3",
+      "title": "Single-Shot Decoding and Fault-tolerant Gates with Trivariate Tricycle Codes",
+      "authors": [
+        "Abraham Jacob",
+        "Campbell McLauchlan",
+        "Dan E. Browne"
+      ],
+      "venue": "arXiv:2508.08191v3 (2025/2026)",
+      "published_date": "2025-08-11",
+      "updated_date": "2026-10-02",
+      "verified_from": "arXiv API metadata & e-print main.tex (3D one-sided metachecks)"
+    },
+    {
+      "id": "campbell_devon_2025",
+      "arxiv": "2509.06316v1",
+      "title": "Single-Shot Decoding of Biased-Tailored Quantum LDPC Codes",
+      "authors": [
+        "Devon Campbell"
+      ],
+      "venue": "IEEE QCE 2025 / arXiv:2509.06316v1",
+      "published_date": "2025-09-08",
+      "updated_date": "2025-09-08",
+      "verified_from": "arXiv API metadata"
+    },
+    {
+      "id": "mian_gwilliam_krastanov_2026",
+      "arxiv": "2601.18879v3",
+      "title": "Multivariate Multicycle Codes for Complete Single-Shot Decoding",
+      "authors": [
+        "Feroz Ahmed Mian",
+        "Owen Gwilliam",
+        "Stefan Krastanov"
+      ],
+      "venue": "arXiv:2601.18879v3 (2026)",
+      "published_date": "2026-01-26",
+      "updated_date": "2026-11-14",
+      "verified_from": "arXiv e-print main.tex Tables 1, 2, 3, 4, 5",
+      "table_audit": [
+        {
+          "name": "MM_w6_96_12_4",
+          "n": 96,
+          "k": 12,
+          "d": 4,
+          "w_stab": 6,
+          "tanner_connected": false,
+          "audit_finding": "Disconnected: 2 disjoint copies of [[48, 6, 4]] (4-binomial rigidity forces k=6 on connected components)."
+        },
+        {
+          "name": "MM_w6_144_6_8",
+          "n": 144,
+          "k": 6,
+          "d": 8,
+          "w_stab": 6,
+          "tanner_connected": true,
+          "d_M_hom_verified": 3,
+          "audit_finding": "Connected; dominated by AMC2_96 ([[96, 6, 8]], d_M=4)."
+        },
+        {
+          "name": "MM_w6_288_12_8",
+          "n": 288,
+          "k": 12,
+          "d": 8,
+          "w_stab": 6,
+          "tanner_connected": false,
+          "audit_finding": "Disconnected: 2 disjoint copies of [[144, 6, 8]]."
+        },
+        {
+          "name": "MM_w9_144",
+          "n": 144,
+          "k": 12,
+          "d": 12,
+          "w_stab": 9,
+          "w_meta": 12,
+          "tanner_connected": true,
+          "d_M_hom_certified": 4,
+          "certified_in_track": true
+        }
+      ],
+      "gap_note": "Mian-Gwilliam-Krastanov jumps directly from w=6 to w=9 and w=12, leaving w=7 and w=8 completely unexplored."
+    },
+    {
+      "id": "menon_quadcycle_2026",
+      "arxiv": "2610.10731v1",
+      "title": "Single-shot magic state factories for quantum LDPC codes",
+      "authors": [
+        "Varun Menon",
+        "Rohan Mehta",
+        "Andi Gu",
+        "Andrei C. Diaconu",
+        "Daniel Bochen Tan",
+        "Xiao Xiao",
+        "Michael J. Gullans",
+        "Qian Xu",
+        "Hengyun Zhou",
+        "Mikhail D. Lukin",
+        "J. Pablo Bonilla Ataides"
+      ],
+      "venue": "arXiv:2610.10731v1 (2026)",
+      "published_date": "2026-10-07",
+      "updated_date": "2026-10-07",
+      "verified_from": "arXiv e-print main.tex Table 2 (tab:codes) and Supplement Sections II (p. 19) & III (Figs. S1-S2)",
+      "table2_quadcycle_codes": [
+        {
+          "name": "Quadcycle_54",
+          "dims": [
+            3,
+            3
+          ],
+          "n": 54,
+          "k": 6,
+          "d": 6,
+          "d_exact_in_paper": true,
+          "w_stab": 6,
+          "w_meta": 8,
+          "d_M_hom_certified": 3,
+          "certified_in_track": true
+        },
+        {
+          "name": "Quadcycle_72",
+          "dims": [
+            3,
+            4
+          ],
+          "n": 72,
+          "k": 6,
+          "d": 8,
+          "d_exact_in_paper": true,
+          "w_stab": 8,
+          "w_meta": 10,
+          "d_M_hom_certified": 4,
+          "certified_in_track": true
+        },
+        {
+          "name": "Quadcycle_162",
+          "dims": [
+            3,
+            9
+          ],
+          "n": 162,
+          "k": 6,
+          "d": 14,
+          "d_exact_in_paper": false,
+          "w_stab": 8,
+          "w_meta": 10,
+          "d_M_hom_certified": 5,
+          "certified_in_track": true,
+          "note": "Dual-prover exact certification of d=14 and d_M^hom=5 (upgrading the Stern/Monte Carlo estimate reported in Table II for n>72)."
+        },
+        {
+          "name": "Quadcycle_228",
+          "dims": [
+            2,
+            19
+          ],
+          "n": 228,
+          "k": 6,
+          "d_ub_in_paper": 17,
+          "d_exact_in_paper": false,
+          "w_stab": 8,
+          "w_meta": 10,
+          "certified_in_track": false
+        }
+      ],
+      "gap_note": "Table II's five displayed escape-code examples have k=6 and do not certify homological metacheck distances; Supplement Section II (p. 19) and Supplement Section III Fig. S1 also document larger-block k>6 quadcycle examples ([[300, 12, 18]] over Z_2 x Z_25 and [[456, 24, 16]] over Z_4 x Z_19, both outside our n<=288 compact window), and Supplement Section III Fig. S2 plots Stern upper-bound search codes in the weight-7 (3,2,2,2) factor-weight profile without publishing explicit polynomials."
+    }
+  ]
+}

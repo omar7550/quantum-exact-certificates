@@ -1,6 +1,6 @@
 {
   "repository": "omar7550/quantum-exact-certificates",
-  "module_count": 10,
+  "module_count": 11,
   "modules": [
     {
       "folder": "bb-fold-transversal-clifford",
@@ -65,6 +65,14 @@
       "file_count": 13,
       "has_verify_sh": true,
       "has_checksums": false
+    },
+    {
+      "folder": "single-shot-4d-metacheck",
+      "previous_repo": "omar7550/qc-lab",
+      "imported_commit": "5a15cd15c2f0140854b705c4604d41b8150167a0",
+      "file_count": 71,
+      "has_verify_sh": true,
+      "has_checksums": true
     },
     {
       "folder": "trivariate-tricycle-ccz",

@@ -4,7 +4,7 @@ Consolidated repository of self-contained, exact-arithmetic quantum computing an
 
 Larger multi-phase quantum code repositories remain standalone: [`pure-t-msd-frontier`](https://github.com/omar7550/pure-t-msd-frontier), [`qudit-msd-frontier`](https://github.com/omar7550/qudit-msd-frontier), [`low-weight-qldpc-frontier`](https://github.com/omar7550/low-weight-qldpc-frontier), [`oqp35-ame-open-cases`](https://github.com/omar7550/oqp35-ame-open-cases), [`bell-polytope-complete-facets`](https://github.com/omar7550/bell-polytope-complete-facets), and [`stabilizer-codetables-records`](https://github.com/omar7550/stabilizer-codetables-records).
 
-**Total imported modules:** `10` · **License:** MIT · **Verification:** enter any directory and run `./verify.sh` (and `sha256sum -c --strict CHECKSUMS.sha256` where included).
+**Total imported modules:** `11` · **License:** MIT · **Verification:** enter any directory and run `./verify.sh` (and `sha256sum -c --strict CHECKSUMS.sha256` where included).
 
 | Folder | Files | `verify.sh` | Source Commit | Summary |
 | :--- | ---: | :---: | :--- | :--- |
@@ -16,6 +16,7 @@ Larger multi-phase quantum code repositories remain standalone: [`pure-t-msd-fro
 | [`grothendieck-kg3-bound/`](./grothendieck-kg3-bound) | 16 | yes | `cbe8fc9787` | Exact zero-float proof and certificate establishing K_G(3) < 1.4503918 (and < 1.4505072 without Krivine's bound) on pol406 |
 | [`qmaxcut-swap-level2-sparse/`](./qmaxcut-swap-level2-sparse) | 23 | yes | `24464065d0` | Exact rational LDL^T Level-2 swap-hierarchy Quantum MaxCut non-exactness certificates on non-complete 9-vertex graphs |
 | [`qudit-triorthogonal-15-1-4/`](./qudit-triorthogonal-15-1-4) | 13 | yes | `504605577d` | Certified [[15,1,4]]_7 qudit triorthogonal code, exact finite-field verifier, and pinned comparison data |
+| [`single-shot-4d-metacheck/`](./single-shot-4d-metacheck) | 71 | yes | `5a15cd15c2` | Two-sided single-shot 4D quadcycle & 5-term abelian metacheck CSS qLDPC frontier (`21` exact-certified codes: `9` baselines + `12` new frontier codes, `158/158` Engine 1 + single-threaded `exactB.c` agreement; `[[288,12,(16,16)]]` `d_M=5` `kd^2/n=10.667`, provably minimum-`n` `w=6` `d_M=5` `[[270,6,(15,15)]]`, metacheck-exact `[[231,7,(7,7)]]`, exact `AMC2` `sigma(3)=6` & 4-binomial rigidity audits) |
 | [`trivariate-tricycle-ccz/`](./trivariate-tricycle-ccz) | 32 | yes | `32431ecdbc` | Trivariate Tricycle (TT) CSS qLDPC constant-depth transversal CCZ frontier: 11 reproduced baselines (arXiv:2508.08191v3 & arXiv:2508.10714v2) + 8 mutually non-dominated dual-prover exact-certified records (`[[72,12,(7,4)]]` to `[[276,3,(34,8)]]`, 76/76 `exactB.c` agreement) |
 | [`weiner-state-discrimination-facets/`](./weiner-state-discrimination-facets) | 36 | yes | `3d051d4266` | Zero-float exact noncommutative SOS certificates, polytope censuses, and quantum/GPT bounds for Weiner's state-discrimination profile facets (n = 3, 4, 5). |
 
