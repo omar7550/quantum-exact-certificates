@@ -1,0 +1,297 @@
+{
+  "schema": "qc-lab/hyperbolic-floquet-prior-art-pin/v1",
+  "arxiv_api_verified_date": "2026-12-08",
+  "references": [
+    {
+      "arxiv_id": "2309.10033v4",
+      "title": "Fault-tolerant hyperbolic Floquet quantum error correcting codes",
+      "authors": [
+        "Ali Fahimniya",
+        "Hossein Dehghani",
+        "Kishor Bharti",
+        "Sheryl Mathew",
+        "Alicia J. Kollar",
+        "Alexey V. Gorshkov",
+        "Michael J. Gullans"
+      ],
+      "published": "2023-09-18T18:00:02Z",
+      "updated": "2025-08-25T17:42:42Z",
+      "journal_ref": "Quantum 9, 1849 (2025)",
+      "upstream_repo": "https://github.com/fahimniya/HyperbolicFloquetQECC",
+      "schedule_studied": "3-round Hastings-Haah XX/YY/ZZ weight-2 schedule on {8,3} Conder symmetric cubic lattices",
+      "distance_metric_reported": "instantaneous logical minimum weight d_ISG (even integers); phenomenological decoding simulated numerically without exact spacetime fault-distance certification",
+      "table_1_published": [
+        {
+          "code": "H16",
+          "unit_cells": 1,
+          "genus": 2,
+          "n": 16,
+          "k": 4,
+          "d_reported": 2
+        },
+        {
+          "code": "H64",
+          "unit_cells": 4,
+          "genus": 5,
+          "n": 64,
+          "k": 10,
+          "d_reported": 4
+        },
+        {
+          "code": "H144",
+          "unit_cells": 9,
+          "genus": 10,
+          "n": 144,
+          "k": 20,
+          "d_reported": 6
+        },
+        {
+          "code": "H400",
+          "unit_cells": 25,
+          "genus": 26,
+          "n": 400,
+          "k": 52,
+          "d_reported": 8
+        },
+        {
+          "code": "H2160",
+          "unit_cells": 135,
+          "genus": 136,
+          "n": 2160,
+          "k": 272,
+          "d_reported": 10
+        }
+      ],
+      "upstream_lattice_sha256": {
+        "H16": {
+          "red_adj_mat.txt": "e5f8af5309adcac01b6b4c7cb2aa7e1a43386aa7ea56b18795e5cdb863cdb42b",
+          "green_adj_mat.txt": "2eff2818b5d8e07d62d7985edd68358b9c72d9b04f90284612de9df1889472b5",
+          "blue_adj_mat.txt": "e517aa64db1f8e902e5a37e47e052b6a87a4cc3d82952ea4dcfca80531905cfd"
+        },
+        "H64": {
+          "red_adj_mat.txt": "1c8ffcff9fc0fa3ac5a066144f68c681862bbf959ebe6fa6d8e86281c26e3985",
+          "green_adj_mat.txt": "ba901d943e2790eeb243efce7faee112ad2d08b1ea44021ccf907d3adcf00f49",
+          "blue_adj_mat.txt": "5317d7757c3d5a8466d0268794b56e38c8aecef0740edc3fb4594d530e642466"
+        },
+        "H144": {
+          "red_adj_mat.txt": "e7fa057e9745eb4a6d676fa65fd90fae16c04d2d8b60bff258378e70a4c1bc24",
+          "green_adj_mat.txt": "63993d32c0f8d8f87600a18b31554799674c6d4dbdd73a3cac642325a2c32967",
+          "blue_adj_mat.txt": "3839e03fd8a8286bd080e699b0271dc9858d92edf7bc8f9787c3c323047bd40d"
+        },
+        "H400": {
+          "red_adj_mat.txt": "adf2cb6b5c7f0ceb38ec008f7313b6268d167c8c07b8e1e29d7fc1d4fda33c24",
+          "green_adj_mat.txt": "1424c9631f9ef339aae9afc6ae2fe7687d4bb9965053e2f6b50850466fa82664",
+          "blue_adj_mat.txt": "dfbc34ae27ad1bed52eb6118e62e759c130966bc8a87c15967dc50150627bce7"
+        }
+      }
+    },
+    {
+      "arxiv_id": "2308.03750v2",
+      "title": "Constructions and performance of hyperbolic and semi-hyperbolic Floquet codes",
+      "authors": [
+        "Oscar Higgott",
+        "Nikolas P. Breuckmann"
+      ],
+      "published": "2023-08-07T17:54:45Z",
+      "updated": "2024-11-22T18:55:45Z",
+      "journal_ref": "PRX Quantum 5 (4), 040327, 2024",
+      "schedule_studied": "3-round Hastings-Haah weight-2 schedule on Wythoff 8.8.8, 4.10.10, 4.8.10 and fine-grained semi-hyperbolic tilings",
+      "distance_metric_reported": "embedded 2D homological distance d_emb on restricted lattices T*_c, plus 16-round Stim shortest_graphlike_error circuit distances d_e (EM3) and d_s (SD6) where tractable",
+      "table_1_888_small_published": [
+        {
+          "n": 16,
+          "k": 4,
+          "d_emb": 2,
+          "d_e": 2,
+          "d_s": 2
+        },
+        {
+          "n": 32,
+          "k": 6,
+          "d_emb": 2,
+          "d_e": 2,
+          "d_s": 3
+        },
+        {
+          "n": 64,
+          "k": 10,
+          "d_emb": 2,
+          "d_e": 2,
+          "d_s": 4
+        },
+        {
+          "n": 256,
+          "k": 34,
+          "d_emb": 4,
+          "d_e": 4,
+          "d_s": 4
+        },
+        {
+          "n": 336,
+          "k": 44,
+          "d_emb": 4,
+          "d_e": 4,
+          "d_s": 6
+        }
+      ],
+      "table_1_41010_small_published": [
+        {
+          "n": 120,
+          "k": 8,
+          "d_emb": 3,
+          "d_e": 3,
+          "d_s": 4
+        },
+        {
+          "n": 160,
+          "k": 10,
+          "d_emb": 4,
+          "d_e": 4,
+          "d_s": 4
+        },
+        {
+          "n": 320,
+          "k": 18,
+          "d_emb": 5,
+          "d_e": 4,
+          "d_s": 6
+        },
+        {
+          "n": 600,
+          "k": 32,
+          "d_emb": 6,
+          "d_e": 6,
+          "d_s": 6
+        }
+      ],
+      "table_1_4810_small_published": [
+        {
+          "n": 240,
+          "k": 8,
+          "d_emb": 4,
+          "d_e": 4,
+          "d_s": 6
+        },
+        {
+          "n": 640,
+          "k": 18,
+          "d_emb": 6,
+          "d_e": 6,
+          "d_s": 8
+        }
+      ],
+      "table_2_bolza_semihyperbolic_small_published": [
+        {
+          "l": 1,
+          "n": 16,
+          "k": 4,
+          "d_emb": 2,
+          "d_s": 2
+        },
+        {
+          "l": 2,
+          "n": 64,
+          "k": 4,
+          "d_emb": 3,
+          "d_s": 4
+        },
+        {
+          "l": 3,
+          "n": 144,
+          "k": 4,
+          "d_emb": 4,
+          "d_s": 6
+        },
+        {
+          "l": 4,
+          "n": 256,
+          "k": 4,
+          "d_emb": 6,
+          "d_s": 8
+        }
+      ]
+    },
+    {
+      "arxiv_id": "2107.02194v2",
+      "title": "Dynamically Generated Logical Qubits",
+      "authors": [
+        "Matthew B. Hastings",
+        "Jeongwan Haah"
+      ],
+      "published": "2021-07-05T18:00:15Z",
+      "updated": "2021-10-12T16:21:22Z",
+      "journal_ref": "Quantum 5, 564 (2021)",
+      "schedule_studied": "Original 3-round weight-2 XX/YY/ZZ honeycomb {6,3} Floquet code"
+    },
+    {
+      "arxiv_id": "2210.02468v4",
+      "title": "Floquet codes without parent subsystem codes",
+      "authors": [
+        "Margarita Davydova",
+        "Nathanan Tantivasadakarn",
+        "Shankar Balasubramanian"
+      ],
+      "published": "2022-10-05T18:00:02Z",
+      "updated": "2023-10-25T01:28:47Z",
+      "journal_ref": "PRX Quantum 4, 020341 (2023)",
+      "schedule_studied": "6-round CSS weight-2 XX/ZZ Floquet schedule (rX -> gZ -> bX -> rZ -> gX -> bZ) with pure CSS ISG at every round"
+    },
+    {
+      "arxiv_id": "2212.00042v2",
+      "title": "Anyon condensation and the color code",
+      "authors": [
+        "Markus S. Kesselring",
+        "Julio C. Magdalena de la Fuente",
+        "Felix Thomsen",
+        "Jens Eisert",
+        "Stephen D. Bartlett",
+        "Benjamin J. Brown"
+      ],
+      "published": "2022-11-30T19:00:02Z",
+      "updated": "2024-03-13T11:03:11Z",
+      "journal_ref": "PRX Quantum 5, 010342 (2024)",
+      "schedule_studied": "CSS Floquet color code / anyon-condensation 6-round weight-2 measurement framework"
+    },
+    {
+      "arxiv_id": "2501.14029v3",
+      "title": "Distributed quantum error correction based on hyperbolic Floquet codes",
+      "authors": [
+        "Evan Sutcliffe",
+        "Bhargavi Jonnadula",
+        "Claire Le Gall",
+        "Alexandra E. Moylett",
+        "Coral M. Westoby"
+      ],
+      "published": "2025-01-23T19:00:07Z",
+      "journal_ref": "2025 IEEE International Conference on Quantum Computing and Engineering (QCE), Albuquerque, NM, USA, 2025, pp. 649-657",
+      "schedule_studied": "Distributed hyperbolic Floquet codes on existing {8,3} instances"
+    },
+    {
+      "arxiv_id": "2509.24110v1",
+      "title": "Hyperbolic Floquet code with graph-edge syndromes",
+      "authors": [
+        "Hideyuki Ozawa",
+        "Isamu Kudo",
+        "Yuki Takeuchi",
+        "Tsuyoshi Yoshida"
+      ],
+      "published": "2025-09-28T23:03:17Z",
+      "journal_ref": "",
+      "schedule_studied": "6-round CSS XZ schedule (HCF) on Fahimniya et al. H16/H64/H144/H400 with MWPM graph-edge syndromes; no exact phenomenological spacetime fault-distance certification"
+    },
+    {
+      "arxiv_id": "2603.29811v1",
+      "title": "Floquet Codes from Derived Semi-Regular Hyperbolic Tessellations on Orientable and Non-Orientable Surfaces",
+      "authors": [
+        "Douglas F. Copatti",
+        "Giuliano G. La Guardia",
+        "Waldir S. Soares",
+        "Edson D. Carvalho",
+        "Eduardo B. Silva"
+      ],
+      "published": "2026-03-31T14:39:35Z",
+      "journal_ref": "",
+      "schedule_studied": "Analytic hyperbolic-area/systole ceiling estimates on derived tessellations (no explicit finite quotient graphs; overestimates genus-2 {8,3} as d=3 vs exact Bolza H16 d_ISG=2)"
+    }
+  ]
+}
