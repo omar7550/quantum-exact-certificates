@@ -1,6 +1,6 @@
 {
   "repository": "omar7550/quantum-exact-certificates",
-  "module_count": 8,
+  "module_count": 9,
   "modules": [
     {
       "folder": "coloring-game-quantum-value",
@@ -9,6 +9,14 @@
       "file_count": 109,
       "has_verify_sh": true,
       "has_checksums": false
+    },
+    {
+      "folder": "css-surgery-bb-ancilla",
+      "previous_repo": "omar7550/qc-lab",
+      "imported_commit": "cb1f561dc094012dca13648375bbc52ce41b7e82",
+      "file_count": 28,
+      "has_verify_sh": true,
+      "has_checksums": true
     },
     {
       "folder": "exact-clifford-t-synthesis",

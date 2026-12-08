@@ -4,11 +4,12 @@ Consolidated repository of self-contained, exact-arithmetic quantum computing an
 
 Larger multi-phase quantum code repositories remain standalone: [`pure-t-msd-frontier`](https://github.com/omar7550/pure-t-msd-frontier), [`qudit-msd-frontier`](https://github.com/omar7550/qudit-msd-frontier), [`low-weight-qldpc-frontier`](https://github.com/omar7550/low-weight-qldpc-frontier), [`oqp35-ame-open-cases`](https://github.com/omar7550/oqp35-ame-open-cases), [`bell-polytope-complete-facets`](https://github.com/omar7550/bell-polytope-complete-facets), and [`stabilizer-codetables-records`](https://github.com/omar7550/stabilizer-codetables-records).
 
-**Total imported modules:** `8` · **License:** MIT · **Verification:** enter any directory and run `./verify.sh` (and `sha256sum -c --strict CHECKSUMS.sha256` where included).
+**Total imported modules:** `9` · **License:** MIT · **Verification:** enter any directory and run `./verify.sh` (and `sha256sum -c --strict CHECKSUMS.sha256` where included).
 
 | Folder | Files | `verify.sh` | Source Commit | Summary |
 | :--- | ---: | :---: | :--- | :--- |
 | [`coloring-game-quantum-value/`](./coloring-game-quantum-value) | 109 | yes | `74df1661b9` | Exact cyclotomic strategies, 19 rational NPA level-1+AB sum-of-squares certificates, and standalone verifier for the K_n quantum colouring game below p_th |
+| [`css-surgery-bb-ancilla/`](./css-surgery-bb-ancilla) | 28 | yes | `cb1f561dc0` | Low-ancilla distance-preserving CSS code surgery gadgets for IBM Gross `[[144,12,12]]` & BB qLDPC codes (`n_anc = 3`/tot `6` single-logical on Gross, `n_anc = 10`/tot `16` intra-code joint, optimal `n_anc = 0` BB72 & `n_anc = 1` BB108, Swaroop BB98 `17->3`; 60/60 single-threaded `exactB.c` + 30 `WORD` witnesses) |
 | [`exact-clifford-t-synthesis/`](./exact-clifford-t-synthesis) | 49 | yes | `e4b4d6275f` | Exact Clifford+T synthesis: AG-curve GF(2^m) multipliers, ATQ fixed-tensor records (`hamming_15_high_block8` T=95, `qcla_mod_7_block2` T=100), pre-measurement Hadamard-gadgetized `hwb8` (T=2698, h=1103), wrapped-cycle & degree-3/4 algebra optimality, and Farkas lower bounds |
 | [`five-setting-bell-facets/`](./five-setting-bell-facets) | 75 | yes | `821344bef1` | Exact-arithmetic quantum bounds for the facet classes of the (2,5,3,2) Bell scenario and a five-setting nonlocal quantum behaviour with local four-setting restrictions |
 | [`grothendieck-kg3-bound/`](./grothendieck-kg3-bound) | 16 | yes | `cbe8fc9787` | Exact zero-float proof and certificate establishing K_G(3) < 1.4503918 (and < 1.4505072 without Krivine's bound) on pol406 |

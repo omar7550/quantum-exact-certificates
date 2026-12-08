@@ -1,0 +1,245 @@
+{
+  "schema": "qc-lab/css-surgery-bb-prior-art-pin/v1",
+  "track": "Wave 10 Track 16 (qc-css-surgery-bb-ancilla-frontier)",
+  "sources": [
+    {
+      "ref_id": "bravyi_2024_nature",
+      "arxiv": "2308.07915",
+      "citation": "Bravyi, Cross, Gambetta, Maslov, Rall, & Yoder, Nature 627, 778-782 (2024)",
+      "role": "IBM Bivariate Bicycle base codes [[72,12,6]], [[90,8,10]], [[108,8,10]], [[144,12,12]], and naive CKBB surgery estimate (Sec. 9.4: 690 per ancilla system, 1380 for two systems)."
+    },
+    {
+      "ref_id": "cowtan_2024_ssip",
+      "arxiv": "2407.09423",
+      "citation": "Cowtan, SSIP: automated surgery with quantum LDPC codes (2024)",
+      "role": "Homological CSS surgery benchmarks on Gross [[144,12,12]] (single-qubit and same-block internal merges; distance upper-bounded via QDistRnd only)."
+    },
+    {
+      "ref_id": "cross_2024_qldpc_surgery",
+      "arxiv": "2407.18393",
+      "citation": "Cross, He, Rall, & Yoder, Improved QLDPC Surgery: Logical Measurements and Bridging Codes (2024)",
+      "role": "Mono-layer gauge-fixed surgery and 103-qubit combined ancilla system for 8 logical Pauli measurements on Gross [[144,12,12]] (CPLEX ILP)."
+    },
+    {
+      "ref_id": "williamson_yoder_2024_gauging",
+      "arxiv": "2410.02213",
+      "citation": "Williamson & Yoder, Low-overhead fault-tolerant quantum computation by gauging logical operators, Nature Physics (2024)",
+      "role": "Single-vertex gauging measurement on Gross [[144,12,12]] (n_anc=22 data, 41 total, w=(6,7), deg=7) and Two-Gross [[288,12,18]] (n_anc=34, 65 total) (CPLEX ILP)."
+    },
+    {
+      "ref_id": "ide_2024_homological",
+      "arxiv": "2410.02753",
+      "citation": "Ide, Gowda, Nadkarni, & Dauphinais, Fault-tolerant logical measurements via homological measurement (2024)",
+      "role": "Edge-expanded homological measurement framework establishing linear-in-weight ancilla scaling and Cheeger expansion sufficient conditions (benchmarked on LP/HGP codes)."
+    },
+    {
+      "ref_id": "swaroop_2024_adapters",
+      "arxiv": "2410.03628",
+      "citation": "Swaroop, Jochym-O'Connor, & Yoder, Universal adapters between quantum LDPC codes (2024)",
+      "role": "Auxiliary-graph gauging measurements on BB_1 [[98,6,12]] (Z_1 weight-14: n_anc=23, tot=47; Z_3 weight-12: n_anc=17, tot=35; w=(7,6), deg=7; CPLEX ILP)."
+    },
+    {
+      "ref_id": "yoder_2025_tour_de_gross",
+      "arxiv": "2506.03094",
+      "citation": "Yoder, Schoute, Rall, Pritchett, Gambetta, Cross, Carroll, & Beverland, Tour de gross: A modular quantum computer based on bivariate bicycle codes (2025)",
+      "role": "State-of-the-art published Gross [[144,12,12]] gauging LPU: n_anc=18 data (33 total for G_r, 35 total for G_l) per individual logical; 47 data / 90 total for combined in-module 15-Pauli LPU on selected logical pair incl. weight-24 Z_1 Z_7 (App. A.3, w<=7, deg<=7, CPLEX ILP)."
+    }
+  ],
+  "benchmarks": [
+    {
+      "benchmark_id": "bravyi_2024_gross_naive_ckbb",
+      "source_ref": "bravyi_2024_nature",
+      "base_code": "[[144,12,12]]",
+      "operation": "single ancilla system (30*(2d-1) at d=12; combined two-system total is 1380)",
+      "logical_weight": 12,
+      "n_anc_data": null,
+      "m_anc_checks": null,
+      "total_ancilla": 690,
+      "w_max": 7,
+      "deg_max": 7,
+      "distance_provenance": "analytic_23_layer_CKBB"
+    },
+    {
+      "benchmark_id": "cowtan_2024_ssip_gross_unprimed",
+      "source_ref": "cowtan_2024_ssip",
+      "base_code": "[[144,12,12]]",
+      "operation": "single_logical unprimed X or primed Z (depth r=3)",
+      "logical_weight": 12,
+      "n_anc_data": 78,
+      "m_anc_checks": 72,
+      "total_ancilla": 150,
+      "w_max": 7,
+      "deg_max": 7,
+      "distance_provenance": "probabilistic_QDistRnd_only"
+    },
+    {
+      "benchmark_id": "cowtan_2024_ssip_gross_primed",
+      "source_ref": "cowtan_2024_ssip",
+      "base_code": "[[144,12,12]]",
+      "operation": "single_logical primed X or unprimed Z (depth r=1)",
+      "logical_weight": 12,
+      "n_anc_data": 18,
+      "m_anc_checks": 12,
+      "total_ancilla": 30,
+      "w_max": 7,
+      "deg_max": 7,
+      "distance_provenance": "probabilistic_QDistRnd_only"
+    },
+    {
+      "benchmark_id": "cowtan_2024_ssip_gross_internal_r1",
+      "source_ref": "cowtan_2024_ssip",
+      "base_code": "[[144,12,12]]",
+      "operation": "same-block internal joint merge (3 disjoint Z pairs only, depth r=1)",
+      "logical_weight": 24,
+      "n_anc_data": 18,
+      "m_anc_checks": null,
+      "total_ancilla": null,
+      "w_max": 7,
+      "deg_max": 7,
+      "distance_provenance": "probabilistic_QDistRnd_only"
+    },
+    {
+      "benchmark_id": "cowtan_2024_ssip_gross_internal_r2",
+      "source_ref": "cowtan_2024_ssip",
+      "base_code": "[[144,12,12]]",
+      "operation": "same-block internal joint merge (depth r=2)",
+      "logical_weight": 24,
+      "n_anc_data": 48,
+      "m_anc_checks": null,
+      "total_ancilla": null,
+      "w_max": 7,
+      "deg_max": 7,
+      "distance_provenance": "probabilistic_QDistRnd_only"
+    },
+    {
+      "benchmark_id": "cross_2024_gross_lpu8",
+      "source_ref": "cross_2024_qldpc_surgery",
+      "base_code": "[[144,12,12]]",
+      "operation": "combined 8-measurement mono-layer LPU (X,Z,X',Z',Y,Y',XX',ZZ')",
+      "logical_weight": 12,
+      "n_anc_data": null,
+      "m_anc_checks": null,
+      "total_ancilla": 103,
+      "w_max": 8,
+      "deg_max": 8,
+      "distance_provenance": "single_prover_CPLEX_ILP"
+    },
+    {
+      "benchmark_id": "williamson_yoder_2024_gross_unprimed",
+      "source_ref": "williamson_yoder_2024_gauging",
+      "base_code": "[[144,12,12]]",
+      "operation": "single_logical X(alpha*f, 0) [unprimed gauging, 18+4 edges]",
+      "logical_weight": 12,
+      "n_anc_data": 22,
+      "m_anc_checks": 19,
+      "total_ancilla": 41,
+      "w_max": 7,
+      "deg_max": 7,
+      "distance_provenance": "single_prover_CPLEX_ILP"
+    },
+    {
+      "benchmark_id": "swaroop_2024_bb98_Z1",
+      "source_ref": "swaroop_2024_adapters",
+      "base_code": "[[98,6,12]]",
+      "operation": "single_logical Z_1 (weight 14)",
+      "logical_weight": 14,
+      "n_anc_data": 23,
+      "m_anc_checks": 24,
+      "total_ancilla": 47,
+      "w_max": 7,
+      "deg_max": 7,
+      "distance_provenance": "single_prover_CPLEX_ILP"
+    },
+    {
+      "benchmark_id": "swaroop_2024_bb98_Z3",
+      "source_ref": "swaroop_2024_adapters",
+      "base_code": "[[98,6,12]]",
+      "operation": "single_logical Z_3 (weight 12)",
+      "logical_weight": 12,
+      "n_anc_data": 17,
+      "m_anc_checks": 18,
+      "total_ancilla": 35,
+      "w_max": 7,
+      "deg_max": 7,
+      "distance_provenance": "single_prover_CPLEX_ILP"
+    },
+    {
+      "benchmark_id": "tour_de_gross_2025_single",
+      "source_ref": "yoder_2025_tour_de_gross",
+      "base_code": "[[144,12,12]]",
+      "operation": "single_logical G_r (X_7 or Z_1; 18 edges, 12 vertices, 3 cycles)",
+      "logical_weight": 12,
+      "n_anc_data": 18,
+      "m_anc_checks": 15,
+      "total_ancilla": 33,
+      "w_max": 7,
+      "deg_max": 7,
+      "distance_provenance": "single_prover_CPLEX_ILP"
+    },
+    {
+      "benchmark_id": "tour_de_gross_2025_single_gl",
+      "source_ref": "yoder_2025_tour_de_gross",
+      "base_code": "[[144,12,12]]",
+      "operation": "single_logical G_l (X_1 or Z_7; 18 edges, 12 vertices, 5 cycles)",
+      "logical_weight": 12,
+      "n_anc_data": 18,
+      "m_anc_checks": 17,
+      "total_ancilla": 35,
+      "w_max": 7,
+      "deg_max": 7,
+      "distance_provenance": "single_prover_CPLEX_ILP"
+    },
+    {
+      "benchmark_id": "tour_de_gross_2025_joint",
+      "source_ref": "yoder_2025_tour_de_gross",
+      "base_code": "[[144,12,12]]",
+      "operation": "combined in-module 15-Pauli LPU on pair incl. wt-24 Z_1 Z_7 (App. A.3, 18+18+11 edges)",
+      "logical_weight": 24,
+      "n_anc_data": 47,
+      "m_anc_checks": 43,
+      "total_ancilla": 90,
+      "w_max": 7,
+      "deg_max": 7,
+      "distance_provenance": "single_prover_CPLEX_ILP"
+    },
+    {
+      "benchmark_id": "baseline_1vert_bb72",
+      "source_ref": "williamson_yoder_2024_gauging",
+      "base_code": "[[72,12,6]]",
+      "operation": "1-vertex graph-like gauging floor (3*w/2 edges, w=6, distinct wt-2 overlaps)",
+      "logical_weight": 6,
+      "n_anc_data": 9,
+      "m_anc_checks": 6,
+      "total_ancilla": 15,
+      "w_max": 7,
+      "deg_max": 7,
+      "distance_provenance": "analytic_1vert_floor_verified"
+    },
+    {
+      "benchmark_id": "baseline_1vert_bb90",
+      "source_ref": "williamson_yoder_2024_gauging",
+      "base_code": "[[90,8,10]]",
+      "operation": "nominal 3*w/2 counting comparator (w=10; pinned support has 1 wt-4 overlap)",
+      "logical_weight": 10,
+      "n_anc_data": 15,
+      "m_anc_checks": 10,
+      "total_ancilla": 25,
+      "w_max": 7,
+      "deg_max": 7,
+      "distance_provenance": "nominal_3w_over_2_counting_comparator"
+    },
+    {
+      "benchmark_id": "baseline_1vert_bb108",
+      "source_ref": "williamson_yoder_2024_gauging",
+      "base_code": "[[108,8,10]]",
+      "operation": "1-vertex graph-like gauging floor (3*w/2 edges, w=10, distinct wt-2 overlaps)",
+      "logical_weight": 10,
+      "n_anc_data": 15,
+      "m_anc_checks": 12,
+      "total_ancilla": 27,
+      "w_max": 7,
+      "deg_max": 7,
+      "distance_provenance": "analytic_1vert_floor_verified"
+    }
+  ]
+}
