@@ -89,6 +89,14 @@
       "file_count": 36,
       "has_verify_sh": true,
       "has_checksums": true
+    },
+    {
+      "folder": "weight3-subsystem-qldpc",
+      "previous_repo": "omar7550/qc-lab",
+      "imported_commit": "2121030416927d6ca8099fa51d14fff4f8fd8745",
+      "file_count": 53,
+      "has_verify_sh": true,
+      "has_checksums": true
     }
   ]
 }

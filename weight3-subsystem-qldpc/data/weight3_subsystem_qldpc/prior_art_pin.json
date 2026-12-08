@@ -1,0 +1,378 @@
+{
+  "schema": "qc-lab/weight3-subsystem-qldpc-prior-art/v1",
+  "track": "qc-weight3-subsystem-qldpc-frontier",
+  "verified_on": "2026-12-08",
+  "papers": [
+    {
+      "id": "bacon_2006",
+      "arxiv": "quant-ph/0506023v4",
+      "title": "Operator Quantum Error Correcting Subsystems for Self-Correcting Quantum Memories",
+      "authors": [
+        "Dave Bacon"
+      ],
+      "venue": "Phys. Rev. A 73, 012340 (2006)",
+      "published_date": "2005-06-02",
+      "updated_date": "2005-07-04",
+      "verified_from": "arXiv export API live query (2026-12-08)",
+      "relevance": "Introduces 2D Bacon-Shor subsystem codes [[L^2, 1, (L-1)^2, L]] with weight-2 gauge checks and weight-2L stabilizers."
+    },
+    {
+      "id": "bacon_casaccino_2006",
+      "arxiv": "quant-ph/0610088v2",
+      "title": "Quantum Error Correcting Subsystem Codes From Two Classical Linear Codes",
+      "authors": [
+        "Dave Bacon",
+        "Andrea Casaccino"
+      ],
+      "venue": "arXiv:quant-ph/0610088v2 (2006)",
+      "published_date": "2006-10-11",
+      "updated_date": "2006-10-17",
+      "verified_from": "arXiv export API live query (2026-12-08)",
+      "relevance": "Introduces the subsystem product of two classical codes (later termed Subsystem Hypergraph Product, SHP)."
+    },
+    {
+      "id": "bravyi_2011",
+      "arxiv": "1008.1029v1",
+      "title": "Subsystem codes with spatially local generators",
+      "authors": [
+        "Sergey Bravyi"
+      ],
+      "venue": "Phys. Rev. A 83, 012320 (2011)",
+      "published_date": "2010-08-05",
+      "updated_date": "2010-08-05",
+      "verified_from": "arXiv export API live query (2026-12-08)",
+      "relevance": "Establishes 2D local subsystem code tradeoff bounds (kd <= O(n)) and Bravyi-Bacon-Shor subsystem codes."
+    },
+    {
+      "id": "bravyi_et_al_2013",
+      "arxiv": "1207.1443v2",
+      "title": "Subsystem surface codes with three-qubit check operators",
+      "authors": [
+        "Sergey Bravyi",
+        "Guillaume Duclos-Cianci",
+        "David Poulin",
+        "Martin Suchara"
+      ],
+      "venue": "Quant. Inf. Comp. Vol. 13, No. 11&12, pp0963-0985 (2013)",
+      "published_date": "2012-07-05",
+      "updated_date": "2013-12-17",
+      "verified_from": "arXiv export API + primary LaTeX source newcode-v4.tex Sections 2 & 4",
+      "relevance": "Introduces the weight-3 Subsystem Toric Code [[3L^2, 2, L^2, L]] and Planar Subsystem Surface Code [[3L^2-2L, 1, (L-1)^2, L]] with w_G=3 and w_S=6."
+    },
+    {
+      "id": "bombin_2015",
+      "arxiv": "1311.0879v6",
+      "title": "Gauge Color Codes: Optimal Transversal Gates and Gauge Fixing in Topological Stabilizer Codes",
+      "authors": [
+        "H. Bombin"
+      ],
+      "venue": "New J. Phys. 17 (2015) 083002",
+      "published_date": "2013-11-04",
+      "updated_date": "2015-08-06",
+      "verified_from": "arXiv export API live query (2026-12-08)",
+      "relevance": "3D Gauge Color Code using 4- and 6-qubit gauge measurements (w_G <= 6, Sections III-IV; contrasted against our strict w_G <= 3 requirement)."
+    },
+    {
+      "id": "li_compass_2019",
+      "arxiv": "1809.01193v2",
+      "title": "2-D Compass Codes",
+      "authors": [
+        "Muyuan Li",
+        "Daniel Miller",
+        "Michael Newman",
+        "Yukai Wu",
+        "Kenneth R. Brown"
+      ],
+      "venue": "Phys. Rev. X 9, 021041 (2019)",
+      "published_date": "2018-09-04",
+      "updated_date": "2018-11-19",
+      "verified_from": "arXiv export API live query (2026-12-08)",
+      "relevance": "Interpolates between Bacon-Shor and rotated surface codes via gauge fixing on 2D square lattices."
+    },
+    {
+      "id": "li_yoder_2020",
+      "arxiv": "2002.06257v1",
+      "title": "A Numerical Study of Bravyi-Bacon-Shor and Subsystem Hypergraph Product Codes",
+      "authors": [
+        "Muyuan Li",
+        "Theodore J. Yoder"
+      ],
+      "venue": "arXiv:2002.06257v1 (2020)",
+      "published_date": "2020-02-14",
+      "updated_date": "2020-02-14",
+      "verified_from": "arXiv export API + primary LaTeX source main.tex",
+      "relevance": "Analyzes Bravyi-Bacon-Shor [[21, 4, 3]] (w_G=2) and SHP [[49, 16, 3]] (w_G=4 from [7,4,3] Hamming); shows SHP stabilizer weights scale with distance."
+    },
+    {
+      "id": "higgott_breuckmann_2021",
+      "arxiv": "2010.09626v2",
+      "title": "Subsystem codes with high thresholds by gauge fixing and reduced qubit overhead",
+      "authors": [
+        "Oscar Higgott",
+        "Nikolas P. Breuckmann"
+      ],
+      "venue": "Phys. Rev. X 11, 031039 (2021)",
+      "published_date": "2020-10-19",
+      "updated_date": "2021-10-15",
+      "verified_from": "arXiv export API + primary LaTeX source topological_subsystem.tex Tables 1-6",
+      "relevance": "Constructs finite-rate weight-3 subsystem hyperbolic/semi-hyperbolic codes including [[384, 66, 4]] and [[8064, 338, 10]], and introduces gauge-fixing schedules."
+    },
+    {
+      "id": "kubica_vasmer_2022",
+      "arxiv": "2106.02621v1",
+      "title": "Single-shot quantum error correction with the three-dimensional subsystem toric code",
+      "authors": [
+        "Aleksander Kubica",
+        "Michael Vasmer"
+      ],
+      "venue": "Nature Communications 13, 6272 (2022)",
+      "published_date": "2021-06-04",
+      "updated_date": "2021-06-04",
+      "verified_from": "arXiv export API live query (2026-12-08)",
+      "relevance": "3D Subsystem Toric Code with weight-3 checks achieving single-shot QEC at zero asymptotic rate (n = Theta(L^3))."
+    },
+    {
+      "id": "novak_rengaswamy_2024",
+      "arxiv": "2404.18302v1",
+      "title": "GNarsil: Splitting Stabilizers into Gauges",
+      "authors": [
+        "Oskar Novak",
+        "Narayanan Rengaswamy"
+      ],
+      "venue": "arXiv:2404.18302v1 (2024)",
+      "published_date": "2024-04-28",
+      "updated_date": "2024-04-28",
+      "verified_from": "arXiv export API live query (2026-12-08)",
+      "relevance": "Introduces Subsystem Lifted Product (SLP) codes (Sec. III.C Eq. (16) & Sec. III.D, including Sec. III.D.1 Eq. (21)'s three-monomial-per-row circulant base), a [[775, 124, 20]] Tanner SLP code (weight-5 gauges with an exception noted in the abstract; stabilizer weights 120, 310, 465), and a [[9, 1, 2, 2]] weight-3 rotated surface subsystem code."
+    },
+    {
+      "id": "wang_liu_li_2026",
+      "arxiv": "2601.15446v1",
+      "title": "Check-weight-constrained quantum codes: Bounds and examples",
+      "authors": [
+        "Lily Wang",
+        "Andy Zeyi Liu",
+        "Ray Li",
+        "Aleksander Kubica",
+        "Shouzhen Gu"
+      ],
+      "venue": "arXiv:2601.15446v1 (2026)",
+      "published_date": "2026-01-21",
+      "updated_date": "2026-01-21",
+      "verified_from": "arXiv export API + primary LaTeX source paper.tex",
+      "relevance": "Studies check-weight-constrained stabilizer qLDPC codes (weight 6-16 Quantum Tanner examples); contrasts stabilizer check-weight bottlenecks against weight-3 subsystem gauges."
+    },
+    {
+      "id": "liang_chen_2026",
+      "arxiv": "2605.04151v1",
+      "title": "Topological subsystem bivariate bicycle codes with four-qubit check operators",
+      "authors": [
+        "Zijian Liang",
+        "Yu-An Chen"
+      ],
+      "venue": "arXiv:2605.04151v1 (2026)",
+      "published_date": "2026-05-05",
+      "updated_date": "2026-05-05",
+      "verified_from": "arXiv export API + primary LaTeX source main.tex Tables 1 & 2",
+      "relevance": "Constructs 3-block weight-4 Subsystem Bivariate Bicycle (SBB) codes up to [[108, 12, 6]] and [[126, 14, 6]] (kd^2/n <= 4.00, w_G=4, w_S=12); our weight-3 W3SLP frontier surpasses their kd^2/n at strictly lower w_G=3."
+    }
+  ],
+  "published_reference_codes": [
+    {
+      "name": "BaconShor_L4",
+      "source_id": "bacon_2006",
+      "family": "bacon_shor",
+      "n": 16,
+      "k": 1,
+      "g": 9,
+      "d_dressed": 4,
+      "w_g": 2,
+      "w_s_max": 8,
+      "kd2_over_n_str": "1.000",
+      "certified_in_track": true,
+      "note": "Exact-certified baseline BS_L4."
+    },
+    {
+      "name": "BaconShor_L5",
+      "source_id": "bacon_2006",
+      "family": "bacon_shor",
+      "n": 25,
+      "k": 1,
+      "g": 16,
+      "d_dressed": 5,
+      "w_g": 2,
+      "w_s_max": 10,
+      "kd2_over_n_str": "1.000",
+      "certified_in_track": true,
+      "note": "Exact-certified baseline BS_L5."
+    },
+    {
+      "name": "Bravyi_SSC_L3",
+      "source_id": "bravyi_et_al_2013",
+      "family": "bravyi_planar_ssc",
+      "n": 21,
+      "k": 1,
+      "g": 4,
+      "d_dressed": 3,
+      "w_g": 3,
+      "w_s_max": 6,
+      "kd2_over_n_str": "0.429",
+      "certified_in_track": true,
+      "note": "Exact-certified planar subsystem surface code [[3L^2-2L, 1, (L-1)^2, L]] at L=3."
+    },
+    {
+      "name": "Bravyi_SSC_L5",
+      "source_id": "bravyi_et_al_2013",
+      "family": "bravyi_planar_ssc",
+      "n": 65,
+      "k": 1,
+      "g": 16,
+      "d_dressed": 5,
+      "w_g": 3,
+      "w_s_max": 6,
+      "kd2_over_n_str": "0.385",
+      "certified_in_track": true,
+      "note": "Exact-certified planar subsystem surface code at L=5."
+    },
+    {
+      "name": "Bravyi_STC_L3",
+      "source_id": "bravyi_et_al_2013",
+      "family": "bravyi_stc",
+      "n": 27,
+      "k": 2,
+      "g": 9,
+      "d_dressed": 3,
+      "w_g": 3,
+      "w_s_max": 6,
+      "kd2_over_n_str": "0.667",
+      "certified_in_track": true,
+      "note": "Exact-certified subsystem toric code [[3L^2, 2, L^2, L]] at L=3."
+    },
+    {
+      "name": "Bravyi_STC_L5",
+      "source_id": "bravyi_et_al_2013",
+      "family": "bravyi_stc",
+      "n": 75,
+      "k": 2,
+      "g": 25,
+      "d_dressed": 5,
+      "w_g": 3,
+      "w_s_max": 6,
+      "kd2_over_n_str": "0.667",
+      "certified_in_track": true,
+      "note": "Exact-certified subsystem toric code at L=5."
+    },
+    {
+      "name": "SHP_Simplex7",
+      "source_id": "bacon_casaccino_2006",
+      "family": "shp_simplex7",
+      "n": 49,
+      "k": 9,
+      "g": 16,
+      "d_dressed": 4,
+      "w_g": 3,
+      "w_s_max": 12,
+      "kd2_over_n_str": "2.939",
+      "certified_in_track": true,
+      "note": "Track-instantiated weight-3 SHP baseline from Bacon-Casaccino Sec. IV / Li-Yoder Sec. III using dual [7,3,4] simplex factors (distinct from Li-Yoder Sec. III.C's [7,4,3] Hamming [[49,16,3]])."
+    },
+    {
+      "name": "HB_Hyp64_PGL25",
+      "source_id": "higgott_breuckmann_2021",
+      "family": "hb_hyp64_pgl25",
+      "n": 90,
+      "k": 12,
+      "g": 40,
+      "d_dressed": 3,
+      "w_g": 3,
+      "w_s_max": 9,
+      "kd2_over_n_str": "1.200",
+      "certified_in_track": true,
+      "note": "Track-instantiated compact {6,4} PGL(2,5) coset quotient baseline from Higgott-Breuckmann Sec. IV / Appendices B-D (distinct from the paper's published [[384,66,4]] and [[8064,338,10]])."
+    },
+    {
+      "name": "HB_Hyp84_384",
+      "source_id": "higgott_breuckmann_2021",
+      "family": "subsystem_hyperbolic",
+      "n": 384,
+      "k": 66,
+      "g": null,
+      "d_dressed": 4,
+      "w_g": 3,
+      "w_s_max": 12,
+      "kd2_over_n_str": "2.750",
+      "certified_in_track": false,
+      "note": "Published {8,4} weight-3 subsystem hyperbolic code (arXiv:2010.09626v2; above n<=250 exact window)."
+    },
+    {
+      "name": "HB_SemiHyp84_8064",
+      "source_id": "higgott_breuckmann_2021",
+      "family": "subsystem_semi_hyperbolic",
+      "n": 8064,
+      "k": 338,
+      "g": null,
+      "d_dressed": 10,
+      "w_g": 3,
+      "w_s_max": 12,
+      "kd2_over_n_str": "4.191",
+      "certified_in_track": false,
+      "note": "Published l=2 {8,4} weight-3 subsystem semi-hyperbolic code (arXiv:2010.09626v2; n=8064)."
+    },
+    {
+      "name": "LC_SBB_75",
+      "source_id": "liang_chen_2026",
+      "family": "subsystem_bb_w4",
+      "n": 75,
+      "k": 10,
+      "g": null,
+      "d_dressed": 5,
+      "w_g": 4,
+      "w_s_max": 12,
+      "kd2_over_n_str": "3.333",
+      "certified_in_track": false,
+      "note": "Published weight-4 SBB comparator (arXiv:2605.04151v1 Table 1; w_G=4 > 3)."
+    },
+    {
+      "name": "LC_SBB_108",
+      "source_id": "liang_chen_2026",
+      "family": "subsystem_bb_w4",
+      "n": 108,
+      "k": 12,
+      "g": null,
+      "d_dressed": 6,
+      "w_g": 4,
+      "w_s_max": 12,
+      "kd2_over_n_str": "4.000",
+      "certified_in_track": false,
+      "note": "Published weight-4 SBB comparator (arXiv:2605.04151v1 Table 1; w_G=4 > 3)."
+    },
+    {
+      "name": "LC_SBB_126",
+      "source_id": "liang_chen_2026",
+      "family": "subsystem_bb_w4",
+      "n": 126,
+      "k": 14,
+      "g": null,
+      "d_dressed": 6,
+      "w_g": 4,
+      "w_s_max": 12,
+      "kd2_over_n_str": "4.000",
+      "certified_in_track": false,
+      "note": "Published weight-4 SBB comparator (arXiv:2605.04151v1 Table 1; w_G=4 > 3)."
+    },
+    {
+      "name": "NR_Tanner_SLP_775",
+      "source_id": "novak_rengaswamy_2024",
+      "family": "subsystem_lifted_product_w5",
+      "n": 775,
+      "k": 124,
+      "g": null,
+      "d_dressed": 20,
+      "w_g": 5,
+      "w_s_max": null,
+      "kd2_over_n_str": "64.000",
+      "certified_in_track": false,
+      "note": "Published weight-5 Tanner SLP comparator (arXiv:2404.18302v1; w_G=5 > 3 and n=775)."
+    }
+  ]
+}

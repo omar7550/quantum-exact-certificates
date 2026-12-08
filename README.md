@@ -4,7 +4,7 @@ Consolidated repository of self-contained, exact-arithmetic quantum computing an
 
 Larger multi-phase quantum code repositories remain standalone: [`pure-t-msd-frontier`](https://github.com/omar7550/pure-t-msd-frontier), [`qudit-msd-frontier`](https://github.com/omar7550/qudit-msd-frontier), [`low-weight-qldpc-frontier`](https://github.com/omar7550/low-weight-qldpc-frontier), [`oqp35-ame-open-cases`](https://github.com/omar7550/oqp35-ame-open-cases), [`bell-polytope-complete-facets`](https://github.com/omar7550/bell-polytope-complete-facets), and [`stabilizer-codetables-records`](https://github.com/omar7550/stabilizer-codetables-records).
 
-**Total imported modules:** `11` · **License:** MIT · **Verification:** enter any directory and run `./verify.sh` (and `sha256sum -c --strict CHECKSUMS.sha256` where included).
+**Total imported modules:** `12` · **License:** MIT · **Verification:** enter any directory and run `./verify.sh` (and `sha256sum -c --strict CHECKSUMS.sha256` where included).
 
 | Folder | Files | `verify.sh` | Source Commit | Summary |
 | :--- | ---: | :---: | :--- | :--- |
@@ -19,6 +19,7 @@ Larger multi-phase quantum code repositories remain standalone: [`pure-t-msd-fro
 | [`single-shot-4d-metacheck/`](./single-shot-4d-metacheck) | 71 | yes | `5a15cd15c2` | Two-sided single-shot 4D quadcycle & 5-term abelian metacheck CSS qLDPC frontier (`21` exact-certified codes: `9` baselines + `12` new frontier codes, `158/158` Engine 1 + single-threaded `exactB.c` agreement; `[[288,12,(16,16)]]` `d_M=5` `kd^2/n=10.667`, provably minimum-`n` `w=6` `d_M=5` `[[270,6,(15,15)]]`, metacheck-exact `[[231,7,(7,7)]]`, exact `AMC2` `sigma(3)=6` & 4-binomial rigidity audits) |
 | [`trivariate-tricycle-ccz/`](./trivariate-tricycle-ccz) | 32 | yes | `32431ecdbc` | Trivariate Tricycle (TT) CSS qLDPC constant-depth transversal CCZ frontier: 11 reproduced baselines (arXiv:2508.08191v3 & arXiv:2508.10714v2) + 8 mutually non-dominated dual-prover exact-certified records (`[[72,12,(7,4)]]` to `[[276,3,(34,8)]]`, 76/76 `exactB.c` agreement) |
 | [`weiner-state-discrimination-facets/`](./weiner-state-discrimination-facets) | 36 | yes | `3d051d4266` | Zero-float exact noncommutative SOS certificates, polytope censuses, and quantum/GPT bounds for Weiner's state-discrimination profile facets (n = 3, 4, 5). |
+| [`weight3-subsystem-qldpc/`](./weight3-subsystem-qldpc) | 53 | yes | `2121030416` | Exact dual-prover Weight-3 Gauge CSS Subsystem qLDPC frontier (`20` exact-certified codes: `8` baselines + `12` mutually non-dominated new strictly `w_G = 3` W3SLP codes across `n = 45..192`, `80/80` Engine 1 sectors + `160/160` single-threaded `exactB.c` runs; `W3SLP_Q8_72 [[72,10,g=28,d=6]]` `kd^2/n = 5.000`, `W3SLP_C12_192 [[192,16,g=96,d_dr=8,d_br=9]]` `kd^2/n = 5.333`, `5` exact depth-1 fold-transversal Hadamards) |
 
 ## Quick Integrity Check
 
